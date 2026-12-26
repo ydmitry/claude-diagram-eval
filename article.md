@@ -62,13 +62,13 @@ For 24 of the claims there was a list of details the diagram should show, 119 in
 | Opus 5.6 | $0.54 | 1.1 min | 119 of 119 |
 | Fable 5.2 | $0.93 | 1.1 min | 118 of 119 |
 
+Fable cost more than Opus on every one of the 33 claims.
+
 **A gap of one detail between Opus and Fable is noise.** If the facts are all you need, Sonnet showed 115 of the 119 for $0.22.
 
 The list also misses mistakes a person would catch. This Haiku diagram got full marks, although its "unopened" arrow starts from a box that says "opened":
 
 {{one refund low-haiku55}}
-
-So the checklist can't separate the two models, but the blind picks and the price do. Fable cost more on every one of the 33 claims.
 
 ## How it was run
 

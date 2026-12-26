@@ -59,10 +59,10 @@ nav{font-size:.92rem;line-height:2;max-width:60rem}nav a{margin-right:.8rem;whit
 <h2>A checklist calls it a draw</h2>
 <p>For 24 of the claims there was a list of details the diagram should show, 119 in all. Fable 5.2 read every picture and ticked them off, without being told which model drew it.</p>
 <div class="scroll"><table><thead><tr><th>All 33 claims, low effort</th><th>Cost per diagram</th><th>Time</th><th>Details shown</th></tr></thead><tbody><tr><td>Haiku 5.5</td><td>$0.02</td><td>1.0 min</td><td>110 of 119</td></tr><tr><td>Sonnet 5.6</td><td>$0.22</td><td>0.7 min</td><td>115 of 119</td></tr><tr><td>Opus 5.6</td><td>$0.54</td><td>1.1 min</td><td>119 of 119</td></tr><tr><td>Fable 5.2</td><td>$0.93</td><td>1.1 min</td><td>118 of 119</td></tr></tbody></table></div>
+<p>Fable cost more than Opus on every one of the 33 claims.</p>
 <p><strong>A gap of one detail between Opus and Fable is noise.</strong> If the facts are all you need, Sonnet showed 115 of the 119 for $0.22.</p>
 <p>The list also misses mistakes a person would catch. This Haiku diagram got full marks, although its "unopened" arrow starts from a box that says "opened":</p>
 <div class="plate one"><p class="label" id="example-8">Example 8</p><figure class="card haiku55"><a href="fig/refund-low-haiku55.svg"><img src="fig/refund-low-haiku55.webp" width="567" height="217" alt="Haiku 5.5&#x27;s diagram, low effort, for the claim: An unopened item gets the money back within 14 days and a voucher after that; an opened one gets a repair if it is faulty and nothing if it is not." loading=lazy></a><figcaption><b>Haiku 5.5</b><span>low effort, $0.02</span></figcaption></figure></div>
-<p>So the checklist can't separate the two models, but the blind picks and the price do. Fable cost more on every one of the 33 claims.</p>
 <h2>How it was run</h2>
 <p>Each diagram was one Claude Code session (<code>claude -p</code>). It got a short text and my <a href="https://github.com/ydmitry/explain-skills/tree/main/skills/draw-figures">draw-figures</a> skill, and wrote an SVG. The skill sets the colours and suggests a shape for each kind of claim, so results without it could differ.</p>
 <p>The skill normally tells Haiku to hand the job to a stronger model. These sessions had no way to do that, so the Haiku diagrams are Haiku's own.</p>
