@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 276" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="400" height="276">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- areas in proportion 12 : 9 : 5. API box 62,36 d 168 (centre 146,120 r 84);
+       dashboard box 139,47 d 146 (centre 212,120 r 73); the outlines cross at x 192, y 120 ± 70.2 -->
+  <defs>
+    <style>
+      #fig-1 .lbl { font-size: 13px; }
+      #fig-1 .both { fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .set { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .lens { fill: var(--info); fill-opacity: .16; }
+      #fig-1 .one { fill: var(--muted); }
+      #fig-1 .two { fill: var(--info); }
+      #fig-1 .link { stroke: var(--info); stroke-width: 2; }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+    </style>
+  </defs>
+  <path class="lens" d="M192 49.8 A84 84 0 0 1 192 190.2 A73 73 0 0 1 192 49.8 Z"/>
+  <circle class="set" cx="146" cy="120" r="84"/>
+  <circle class="set" cx="212" cy="120" r="73"/>
+  <line class="link" x1="192" y1="191" x2="192" y2="240"/>
+
+  <!-- API only: 7 -->
+  <circle class="one" cx="85" cy="96" r="6"/>
+  <circle class="one" cx="85" cy="120" r="6"/>
+  <circle class="one" cx="85" cy="144" r="6"/>
+  <circle class="one" cx="113" cy="72" r="6"/>
+  <circle class="one" cx="113" cy="104" r="6"/>
+  <circle class="one" cx="113" cy="136" r="6"/>
+  <circle class="one" cx="113" cy="168" r="6"/>
+  <!-- both: 5 -->
+  <circle class="two" cx="170" cy="98" r="6"/>
+  <circle class="two" cx="199" cy="98" r="6"/>
+  <circle class="two" cx="184.5" cy="120" r="6"/>
+  <circle class="two" cx="170" cy="142" r="6"/>
+  <circle class="two" cx="199" cy="142" r="6"/>
+  <!-- dashboard only: 4 -->
+  <circle class="one" cx="248" cy="80" r="6"/>
+  <circle class="one" cx="260" cy="107" r="6"/>
+  <circle class="one" cx="260" cy="133" r="6"/>
+  <circle class="one" cx="248" cy="160" r="6"/>
+
+  <text class="lbl" x="14" y="24">Twelve customers use the API</text>
+  <text class="lbl" x="386" y="24" text-anchor="end">nine use the dashboard</text>
+  <text class="lbl both" x="182" y="229" text-anchor="end">five use both</text>
+  <text class="lbl both" x="202" y="229">half of the revenue</text>
+
+  <!-- revenue: fill 124 of 248 = half, centred under the link -->
+  <rect class="track" x="130" y="240" width="248" height="20" rx="3"/>
+  <rect class="two" x="130" y="240" width="124" height="20" rx="3"/>
+</svg>

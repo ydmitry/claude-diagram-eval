@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 270" role="img"
+     aria-label="The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it." width="400" height="270">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- scale: 8 units per 1%, 16 units per minute; rule 5% = baseline - 40; ten minutes = x 121 to 280 -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .dim   { fill: var(--muted-ink); }
+      #fig-1 .fire  { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .base  { stroke: var(--muted-line); }
+      #fig-1 .rule  { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .rate  { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .span  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .zone  { fill: var(--error); }
+    </style>
+  </defs>
+
+  <!-- TOP: stays above the rule for the whole span -->
+  <rect class="zone" x="121" y="52" width="159" height="32" fill-opacity="0.16"/>
+  <line class="base" x1="24" y1="124" x2="376" y2="124"/>
+  <line class="rule" x1="24" y1="84" x2="376" y2="84"/>
+  <path class="span" d="M121 50 V44 H280"/>
+  <line x1="280" y1="44" x2="280" y2="124" style="stroke:var(--error)" stroke-width="1.5"/>
+  <path class="rate" d="M24 108 L60 104 L96 110 L116 100 L128 66 L160 60 L200 64 L240 58 L280 62 L320 60 L376 64"/>
+  <circle cx="280" cy="62" r="6" style="fill:var(--error); stroke:var(--surface)" stroke-width="2"/>
+  <text class="lbl" x="24" y="24">error rate</text>
+  <text class="lbl dim" x="24" y="78">5%</text>
+  <text class="lbl dim" x="200" y="36" text-anchor="middle">ten minutes</text>
+  <text class="lbl fire" x="290" y="36">alert fires</text>
+
+  <!-- BOTTOM: a spike falls back before the span ends -->
+  <rect class="zone" x="121" y="182" width="45" height="32" fill-opacity="0.16"/>
+  <line class="base" x1="24" y1="254" x2="376" y2="254"/>
+  <line class="rule" x1="24" y1="214" x2="376" y2="214"/>
+  <path class="span" d="M121 180 V174 H166 V180"/>
+  <path class="span" d="M166 174 H280 V254" stroke-dasharray="3 4"/>
+  <path class="rate" d="M24 238 L60 234 L96 240 L116 230 L128 196 L144 190 L160 196 L172 232 L200 238 L240 234 L280 238 L320 236 L376 238"/>
+  <circle cx="280" cy="238" r="6" style="fill:var(--surface); stroke:var(--muted)" stroke-width="2"/>
+  <text class="lbl dim" x="24" y="208">5%</text>
+  <text class="lbl" x="144" y="166" text-anchor="middle">shorter spike</text>
+  <text class="lbl dim" x="290" y="166">does not fire</text>
+</svg>

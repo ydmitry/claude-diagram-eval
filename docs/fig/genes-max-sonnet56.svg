@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 360 240" role="img"
+     aria-label="When both parents carry the gene, each child has one chance in four of being ill, two in four of being a healthy carrier and one in four of not having the gene." width="360" height="240">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .head  { font-size: 13px; fill: var(--text-dim); }
+      #fig-1 .name  { font-size: 14px; font-weight: 700; }
+      #fig-1 .share { font-size: 13px; fill: var(--text); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .inf-i { fill: var(--info-ink); }
+      #fig-1 .mut-i { fill: var(--muted-ink); }
+      #fig-1 .cut   { stroke: var(--surface); stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- pie: top-left box 108,40 and 144 wide, so centre 180,112 and radius 72; the stroke of a circle
+       with r 36 and width 72 fills the disc; slices run clockwise from 12 o'clock -->
+  <g transform="translate(180 112) rotate(-90)" style="fill:none; stroke-width:72">
+    <circle r="36" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="0"   data-value="1" data-of="4" style="stroke:var(--error)"/>
+    <circle r="36" pathLength="100" stroke-dasharray="50 100" stroke-dashoffset="-25" data-value="2" data-of="4" style="stroke:var(--info)"/>
+    <circle r="36" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-75" data-value="1" data-of="4" style="stroke:var(--muted)"/>
+  </g>
+  <!-- cuts at 12, 3 and 9 o'clock keep the slices apart without colour -->
+  <path class="cut" d="M180 40 V112 M108 112 H252"/>
+
+  <text class="head" x="180" y="24" text-anchor="middle">each child</text>
+
+  <!-- top right quarter -->
+  <text x="258" y="64"><tspan class="name err-i" x="258">ill</tspan>
+    <tspan class="share" x="258" dy="18">one in four</tspan></text>
+
+  <!-- bottom half -->
+  <text x="180" y="208" text-anchor="middle"><tspan class="name inf-i" x="180">healthy carrier</tspan>
+    <tspan class="share" x="180" dy="18">two in four</tspan></text>
+
+  <!-- top left quarter -->
+  <text x="102" y="64" text-anchor="end"><tspan class="name mut-i" x="102">not having</tspan>
+    <tspan class="name mut-i" x="102" dy="18">the gene</tspan>
+    <tspan class="share" x="102" dy="18">one in four</tspan></text>
+</svg>

@@ -1,0 +1,101 @@
+<!-- One scale: x = 35 + 6.6 for each minute after the release, so 09:00 is 35, 09:20 is 167, 09:41 is 305.6, 09:50 is 365.
+     Bands from the top: label at 24 · bracket 36 to 44 · track 52 to 84 · ticks to 94 · times at 110 · words at 127 and 144 · H 160 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 160" role="img"
+     aria-label="Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41." width="400" height="160">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text   { font-size: 13px; }
+      #fig-1 .bold  { font-weight: 700; }
+      #fig-1 .mid   { text-anchor: middle; }
+      #fig-1 .quiet { fill: var(--muted-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .span  { fill: var(--bg); font-size: 16px; font-weight: 700; }
+      #fig-1 .rule  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .whole { fill: var(--error); fill-opacity: .2; stroke: var(--error-line); }
+      #fig-1 .part  { fill: var(--error); }
+      #fig-1 .err-s { fill: none; stroke: var(--error); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      #fig-1 .ok-s  { fill: none; stroke: var(--ok); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      #fig-1 .disc  { fill: var(--bg); }
+    </style>
+  </defs>
+
+  <!-- the whole: a bracket as long as the track, with the number of the whole -->
+  <text class="mid" x="200" y="24">errors ran for <tspan class="bold">50 minutes</tspan></text>
+  <path class="rule" d="M35 44 V36 H365 V44"/>
+
+  <!-- the track, 50 x 6.6 = 330 long, and the band in it, 21 x 6.6 = 138.6 long -->
+  <rect class="whole" x="35" y="52" width="330" height="32" data-value="50"/>
+  <rect class="part" x="167" y="52" width="138.6" height="32" data-value="21"/>
+  <!-- the middle of the band: 167 + 138.6 / 2 -->
+  <text class="span mid" x="236.3" y="68" dy=".35em">21 minutes</text>
+
+  <!-- the ticks, each at its minute -->
+  <line class="rule" x1="35" y1="84" x2="35" y2="94"/>
+  <line class="err-s" x1="167" y1="84" x2="167" y2="94" data-value="20"/>
+  <line class="ok-s" x1="305.6" y1="84" x2="305.6" y2="94" data-value="41"/>
+  <line class="rule" x1="365" y1="84" x2="365" y2="94" data-value="50"/>
+
+  <!-- the wrong step and the found cause: discs of 20 on the two ends of the band, their boxes at 157,58 and 295.6,58 -->
+  <circle class="disc err-s" cx="167" cy="68" r="10"/>
+  <path class="err-s" d="M163 64 l8 8 m0 -8 l-8 8"/>
+  <circle class="disc ok-s" cx="305.6" cy="68" r="10"/>
+  <path class="ok-s" d="M301.1 68.5 l3.2 3.5 l5.8 -7.5"/>
+
+  <!-- the times in one row, each centred under its tick -->
+  <text class="mid quiet" x="35" y="110">09:00<tspan x="35" dy="17">release</tspan></text>
+  <text class="mid err-i" x="167" y="110"><tspan class="bold">09:20</tspan><tspan x="167" dy="17">wrong service</tspan><tspan x="167" dy="17">rolled back</tspan></text>
+  <text class="mid ok-i" x="305.6" y="110"><tspan class="bold">09:41</tspan><tspan x="305.6" dy="17">config flag</tspan><tspan x="305.6" dy="17">found</tspan></text>
+  <text class="mid quiet" x="365" y="110">09:50</text>
+</svg>

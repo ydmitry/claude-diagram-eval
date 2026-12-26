@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 350" role="img"
+     aria-label="Of every 100 units of fuel, 28 do useful work at home: 62 are lost at the plant, 3 on the grid and 7 on standby." width="400" height="350">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- one scale: 1 unit of fuel = 2 px of band width.
+       at the left edge, from the top: useful 46-102, standby 102-116, grid 116-122, plant 122-246 (200 px in all).
+       each loss turns down through a quarter ring, so its band keeps its width: plant 82-206, grid 250-256, standby 330-344 -->
+  <defs>
+    <style>
+      #fig-1 .loss   { fill: var(--muted); fill-opacity: .42; }
+      #fig-1 .end    { fill: var(--muted); }
+      #fig-1 .useful { fill: var(--info); }
+      #fig-1 .whole  { fill: var(--text); }
+      #fig-1 .lbl    { font-size: 13px; }
+      #fig-1 .num    { font-size: 22px; font-weight: 700; }
+      #fig-1 .ink-i  { fill: var(--info-ink); }
+      #fig-1 .ink-m  { fill: var(--muted-ink); }
+    </style>
+  </defs>
+
+  <!-- the bands -->
+  <path class="loss" d="M28 122 H72 A134 134 0 0 1 206 256 V286 H82 V256 A10 10 0 0 0 72 246 H28 Z"/>
+  <path class="loss" d="M28 116 H238 A18 18 0 0 1 256 134 V286 H250 V134 A12 12 0 0 0 238 122 H28 Z"/>
+  <path class="loss" d="M28 102 H318 A26 26 0 0 1 344 128 V286 H330 V128 A12 12 0 0 0 318 116 H28 Z"/>
+  <path class="useful" d="M28 46 H372 V102 H28 Z"/>
+
+  <!-- the ends, each as long as its number -->
+  <rect class="whole"  x="20"  y="46" width="8" height="200" data-value="100" data-scale="stream"/>
+  <rect class="useful" x="372" y="46" width="8" height="56"  data-value="28"  data-scale="stream"/>
+  <rect class="end" x="82"  y="286" width="124" height="8" data-value="62" data-scale="loss"/>
+  <rect class="end" x="250" y="286" width="6"   height="8" data-value="3"  data-scale="loss"/>
+  <rect class="end" x="330" y="286" width="14"  height="8" data-value="7"  data-scale="loss"/>
+
+  <text class="lbl" x="20" y="34"><tspan class="num">100</tspan> units of fuel</text>
+  <text class="lbl ink-i" x="380" y="34" text-anchor="end"><tspan class="num">28</tspan> useful work</text>
+  <text class="lbl ink-m" x="144" y="318" text-anchor="middle"><tspan class="num">62</tspan> <tspan x="144" dy="18">lost at the plant</tspan></text>
+  <text class="lbl ink-m" x="253" y="318" text-anchor="middle"><tspan class="num">3</tspan> <tspan x="253" dy="18">on the grid</tspan></text>
+  <text class="lbl ink-m" x="337" y="318" text-anchor="middle"><tspan class="num">7</tspan> <tspan x="337" dy="18">on standby</tspan></text>
+</svg>

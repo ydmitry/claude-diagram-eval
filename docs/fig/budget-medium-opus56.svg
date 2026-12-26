@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 168" role="img"
+     aria-label="The renovation was budgeted at 12,000 and came to 15,500; all of the overrun is plumbing, which cost 4,800 against the 1,300 planned." width="400" height="168">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- scale 0.023 per unit from x=20: 12000 is 276, 15500 is 356.5, 1300 is 29.9, 4800 is 110.4;
+       plumbing starts at 266.1 in both bars, the budget ends at 296 -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .plumb-i { font-size: 13px; font-weight: 700; fill: var(--info-ink); }
+      #fig-1 .bill { fill: var(--muted-zone); stroke: var(--muted); }
+      #fig-1 .plumb { fill: var(--info); }
+      #fig-1 .same { stroke: var(--muted-line); }
+      #fig-1 .rule { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      #fig-1 .span { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    </style>
+  </defs>
+  <line class="same" x1="266.1" y1="64" x2="266.1" y2="104"/>
+
+  <text class="lbl" x="20" y="28">budgeted 12,000</text>
+  <text class="plumb-i" x="266.1" y="28">plumbing 1,300</text>
+  <rect class="bill" x="20" y="36" width="276" height="28" data-value="12000"/>
+  <rect class="plumb" x="266.1" y="36" width="29.9" height="28" data-value="1300"/>
+
+  <text class="plumb-i" x="336.3" y="86" text-anchor="middle">overrun</text>
+  <path class="span" d="M299 99 V93 H376.5 V99"/>
+
+  <rect class="bill" x="20" y="104" width="356.5" height="28" data-value="15500"/>
+  <rect class="plumb" x="266.1" y="104" width="110.4" height="28" data-value="4800"/>
+  <text class="lbl" x="20" y="152">came to 15,500</text>
+  <text class="plumb-i" x="266.1" y="152">plumbing 4,800</text>
+
+  <line class="rule" x1="296" y1="36" x2="296" y2="138" data-value="12000"/>
+</svg>

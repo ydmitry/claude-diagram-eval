@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 360 276" role="img"
+     aria-label="The museum was closed on 8 of the month's 30 days: the five Mondays, and the 10th to the 12th because of the flood." width="360" height="276">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 12px; font-weight: 700; }
+      #fig-1 .open { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .shut { fill: var(--error); stroke: var(--error); }
+      #fig-1 .x    { fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- label of the first column: the Mondays -->
+  <text class="lbl" x="2" y="16" style="fill:var(--muted-ink)">Mondays</text>
+  <text class="lbl" x="358" y="16" text-anchor="end" style="fill:var(--text)">8 of 30 days</text>
+
+  <!-- 30 days in a calendar of 7 columns; the month begins on a Monday. Closed days carry data-on and a cross -->
+  <g id="fig-1-days" data-value="8" data-of="30">
+    <!-- week 1: days 1-7 -->
+    <rect class="shut" data-on="" x="2"   y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="54"  y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="106" y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="158" y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="210" y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="262" y="24" width="44" height="44" rx="6"/>
+    <rect class="open" x="314" y="24" width="44" height="44" rx="6"/>
+
+    <!-- week 2: days 8-14 -->
+    <rect class="shut" data-on="" x="2"   y="76" width="44" height="44" rx="6"/>
+    <rect class="open" x="54"  y="76" width="44" height="44" rx="6"/>
+    <rect class="shut" data-on="" x="106" y="76" width="44" height="44" rx="6"/>
+    <rect class="shut" data-on="" x="158" y="76" width="44" height="44" rx="6"/>
+    <rect class="shut" data-on="" x="210" y="76" width="44" height="44" rx="6"/>
+    <rect class="open" x="262" y="76" width="44" height="44" rx="6"/>
+    <rect class="open" x="314" y="76" width="44" height="44" rx="6"/>
+
+    <!-- week 3: days 15-21 -->
+    <rect class="shut" data-on="" x="2"   y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="54"  y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="106" y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="158" y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="210" y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="262" y="128" width="44" height="44" rx="6"/>
+    <rect class="open" x="314" y="128" width="44" height="44" rx="6"/>
+
+    <!-- week 4: days 22-28 -->
+    <rect class="shut" data-on="" x="2"   y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="54"  y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="106" y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="158" y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="210" y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="262" y="180" width="44" height="44" rx="6"/>
+    <rect class="open" x="314" y="180" width="44" height="44" rx="6"/>
+
+    <!-- week 5: days 29-30 -->
+    <rect class="shut" data-on="" x="2"   y="232" width="44" height="44" rx="6"/>
+    <rect class="open" x="54"  y="232" width="44" height="44" rx="6"/>
+  </g>
+  <!-- crosses mark the closed days as a second channel to colour -->
+  <path class="x" d="M17 39 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M17 91 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M121 91 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M173 91 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M225 91 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M17 143 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M17 195 l14 14 m0 -14 l-14 14"/>
+  <path class="x" d="M17 247 l14 14 m0 -14 l-14 14"/>
+</svg>

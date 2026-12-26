@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 192" role="img"
+     aria-label="The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it." width="400" height="192">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- scale: y = 176 - 13 per percent, so the limit of 5 sits at y=111 and zero at y=176;
+       11 units per minute, so ten minutes = 110 units, x 226 to 336; the spike is 33 units, x 140 to 173 -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .bold  { font-size: 13px; font-weight: 700; }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .mut-i { fill: var(--muted-ink); }
+      #fig-1 .axis  { stroke: var(--muted-line); stroke-width: 1; }
+      #fig-1 .rule  { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .rate  { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .fire  { stroke: var(--error); stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- the area above the limit: muted for the spike, error for the ten minutes -->
+  <g>
+    <path d="M140 111 L152 66.8 L160 72 L173 111 Z" fill-opacity="0.16" style="fill:var(--muted)"/>
+    <path d="M226 111 L240 79.8 L254 87.6 L268 73.3 L282 83.7 L296 69.4 L310 81.1 L324 74.6 L336 78.5 L336 111 Z"
+          fill-opacity="0.22" style="fill:var(--error)"/>
+  </g>
+
+  <!-- zero line and the limit -->
+  <line class="axis" x1="56" y1="176" x2="376" y2="176"/>
+  <line class="rule" x1="56" y1="111" x2="376" y2="111"/>
+  <text class="bold mut-i" x="48" y="111" dy=".35em" text-anchor="end">5%</text>
+
+  <!-- the moment the ten minutes are full -->
+  <line class="fire" x1="336" y1="54" x2="336" y2="111"/>
+
+  <!-- the error rate over time -->
+  <polyline class="rate" points="56,150 70,146.1 84,152.6 98,147.4 112,151.3 128,147.4 140,111 152,66.8 160,72 173,111 184,146.1 196,151.3 210,147.4 226,111 240,79.8 254,87.6 268,73.3 282,83.7 296,69.4 310,81.1 324,74.6 336,78.5 350,72 364,81.1 376,77.2"/>
+  <text class="lbl mut-i" x="56" y="169">error rate</text>
+
+  <!-- time above the limit, as lengths on the rule: 33 against 110 -->
+  <rect x="140" y="108.5" width="33" height="5" style="fill:var(--muted)"/>
+  <rect x="226" y="108.5" width="110" height="5" style="fill:var(--error)"/>
+  <text class="bold err-i" x="281" y="131" text-anchor="middle">ten minutes</text>
+
+  <!-- the spike: a crossed bell, 20 wide, centred on x=156 -->
+  <text class="lbl mut-i" x="156" y="22" text-anchor="middle">does not fire</text>
+  <g transform="translate(146,30)">
+    <path d="M10 2 C6 2 4 5 4 9 V13 L2 16 H18 L16 13 V9 C16 5 14 2 10 2 Z" fill="none" style="stroke:var(--muted)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8 18 a2 2 0 0 0 4 0 Z" style="fill:var(--muted)"/>
+    <line x1="2" y1="1" x2="18" y2="20" style="stroke:var(--surface)" stroke-width="5"/>
+    <line x1="2" y1="1" x2="18" y2="20" style="stroke:var(--muted)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- the long stay: a ringing bell at the end of the ten minutes, centred on x=336 -->
+  <text class="bold err-i" x="336" y="22" text-anchor="middle">alert fires</text>
+  <g transform="translate(326,30)">
+    <path d="M10 2 C6 2 4 5 4 9 V13 L2 16 H18 L16 13 V9 C16 5 14 2 10 2 Z" style="fill:var(--error); stroke:var(--error)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8 18 a2 2 0 0 0 4 0 Z" style="fill:var(--error)"/>
+    <path d="M0 4 Q-3 9 0 14 M20 4 Q23 9 20 14" fill="none" style="stroke:var(--error)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

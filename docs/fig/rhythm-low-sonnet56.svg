@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 140" role="img" aria-label="In a bar of six beats the right hand strikes on 1, 3 and 5 and the left on 1 and 4, so the hands meet only on beat 1." width="400" height="140">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs><style>
+    #fig-1 text { font-size: 13px; }
+    #fig-1 .hit { fill: var(--info); }
+    #fig-1 .rest { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    #fig-1 .lane { stroke: var(--muted-line); }
+  </style></defs>
+  <rect x="92" y="14" width="36" height="92" rx="18" style="fill:none; stroke:var(--text)" stroke-width="1.5"/>
+  <line class="lane" x1="128" y1="38" x2="388" y2="38"/>
+  <line class="lane" x1="128" y1="82" x2="388" y2="82"/>
+  <text x="12" y="42">right hand</text>
+  <text x="12" y="86">left hand</text>
+  <!-- beats stand at x = 110 + 52 * (beat - 1) -->
+  <circle class="hit" cx="110" cy="38" r="10"/>
+  <circle class="rest" cx="162" cy="38" r="4"/>
+  <circle class="hit" cx="214" cy="38" r="10"/>
+  <circle class="rest" cx="266" cy="38" r="4"/>
+  <circle class="hit" cx="318" cy="38" r="10"/>
+  <circle class="rest" cx="370" cy="38" r="4"/>
+  <circle class="hit" cx="110" cy="82" r="10"/>
+  <circle class="rest" cx="162" cy="82" r="4"/>
+  <circle class="rest" cx="214" cy="82" r="4"/>
+  <circle class="hit" cx="266" cy="82" r="10"/>
+  <circle class="rest" cx="318" cy="82" r="4"/>
+  <circle class="rest" cx="370" cy="82" r="4"/>
+  <text x="12" y="128">beat</text>
+  <text x="110" y="128" text-anchor="middle">1</text>
+  <text x="214" y="128" text-anchor="middle">3</text>
+  <text x="266" y="128" text-anchor="middle">4</text>
+  <text x="318" y="128" text-anchor="middle">5</text>
+</svg>

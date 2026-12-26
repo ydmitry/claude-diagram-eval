@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 360" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="400" height="360">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: pw.R → otc.B | otc.R → code.T | code.R → tok-idp.B | tok-idp.R → tok-app.T | tok-app.R → tok-api.T -->
+  <defs>
+    <style>
+      #fig-1 .lane  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .name  { font-size: 13px; font-weight: 700; }
+      #fig-1 .lbl   { font-size: 13px; text-anchor: middle; }
+      #fig-1 .step  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .tok   { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .tok-i { fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .edge  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .no    { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .x     { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- lanes: x 8, w 384, h 80, step 88; the name on the top strip, the steps on the row below it.
+       lane tops y 8, 96, 184, 272; step tops = lane + 32; step centres y 58, 146, 234, 322 -->
+  <rect class="lane" x="8" y="8"   width="384" height="80" rx="6"/>
+  <rect class="lane" x="8" y="96"  width="384" height="80" rx="6"/>
+  <rect class="lane" x="8" y="184" width="384" height="80" rx="6"/>
+  <rect class="lane" x="8" y="272" width="384" height="80" rx="6"/>
+  <text class="name" x="20" y="29">browser</text>
+  <text class="name" x="20" y="117">identity provider</text>
+  <text class="name" x="20" y="205">app server</text>
+  <text class="name" x="20" y="293">API</text>
+
+  <!-- ruled out: the password to the app server, the token to the browser -->
+  <path class="no" d="M106 164 V222"/>
+  <path class="x"  d="M100 228 l12 12 m0 -12 l-12 12"/>
+  <path class="no" d="M268 128 V70"/>
+  <path class="x"  d="M262 52 l12 12 m0 -12 l-12 12"/>
+
+  <!-- steps: h 36; each centre further right than the step before it -->
+  <rect class="step" data-name="pw" x="68" y="128" width="76" height="36" rx="6"/>
+  <text class="lbl" x="106" y="146" dy=".35em">password</text>
+  <rect class="step" data-name="otc" x="108" y="40" width="104" height="36" rx="6"/>
+  <text class="lbl" x="160" y="58" dy=".35em">one-time code</text>
+  <rect class="step" data-name="code" x="202" y="216" width="52" height="36" rx="6"/>
+  <text class="lbl" x="228" y="234" dy=".35em">code</text>
+  <rect class="tok" data-name="tok-idp" x="240" y="128" width="56" height="36" rx="6"/>
+  <text class="lbl tok-i" x="268" y="146" dy=".35em">token</text>
+  <rect class="tok" data-name="tok-app" x="282" y="216" width="56" height="36" rx="6"/>
+  <text class="lbl tok-i" x="310" y="234" dy=".35em">token</text>
+  <rect class="tok" data-name="tok-api" x="324" y="304" width="56" height="36" rx="6"/>
+  <text class="lbl tok-i" x="352" y="322" dy=".35em">token</text>
+
+  <!-- every arrow stops 3 short of the port it enters -->
+  <g class="edge">
+    <path d="M144 146 H160 V79"  marker-end="url(#fig-1-arrow)"/>
+    <path d="M212 58 H228 V213"  marker-end="url(#fig-1-arrow)"/>
+    <path d="M254 234 H268 V167" marker-end="url(#fig-1-arrow)"/>
+    <path d="M296 146 H310 V213" marker-end="url(#fig-1-arrow)"/>
+    <path d="M338 234 H352 V301" marker-end="url(#fig-1-arrow)"/>
+  </g>
+</svg>

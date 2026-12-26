@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 228" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="228">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--muted);stroke-width:1.6"/>
+    </pattern>
+  </defs>
+  <text x="8" y="20" font-size="12" style="fill:var(--muted-ink)">weeks</text>
+  <text x="140.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">1</text>
+  <text x="161.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">2</text>
+  <text x="182.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">3</text>
+  <text x="203.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">4</text>
+  <text x="224.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">5</text>
+  <text x="245.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">6</text>
+  <text x="266.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">7</text>
+  <text x="287.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">8</text>
+  <text x="308.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">9</text>
+  <text x="329.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">10</text>
+  <text x="350.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">11</text>
+  <text x="371.5" y="20" font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">12</text>
+  <line x1="382" y1="26" x2="382" y2="200" style="stroke:var(--text);stroke-width:2"/>
+  <text x="8" y="45" font-size="12" font-weight="700">Design</text>
+  <rect x="130" y="32" width="40" height="18" rx="3" style="fill:var(--info)"/>
+  <text x="8" y="73" font-size="12" font-weight="700">API</text>
+  <rect x="172" y="60" width="82" height="18" rx="3" style="fill:var(--info)"/>
+  <text x="8" y="101" font-size="12">mobile</text>
+  <rect x="172" y="88" width="61" height="18" rx="3" style="fill:var(--muted)"/>
+  <rect x="235" y="88" width="19" height="18" rx="3" fill="url(#fig-1-hatch)" style="stroke:var(--muted)" stroke-dasharray="3 2"/>
+  <text x="8" y="129" font-size="12" font-weight="700">Integration</text>
+  <rect x="256" y="116" width="61" height="18" rx="3" style="fill:var(--info)"/>
+  <text x="8" y="157" font-size="12">security review</text>
+  <rect x="256" y="144" width="40" height="18" rx="3" style="fill:var(--muted)"/>
+  <rect x="298" y="144" width="19" height="18" rx="3" fill="url(#fig-1-hatch)" style="stroke:var(--muted)" stroke-dasharray="3 2"/>
+  <text x="8" y="185" font-size="12" font-weight="700">Launch preparation</text>
+  <rect x="319" y="172" width="61" height="18" rx="3" style="fill:var(--info)"/>
+  <text x="382" y="217" font-size="12" font-weight="700" text-anchor="end">launch</text>
+</svg>

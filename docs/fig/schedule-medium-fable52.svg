@@ -1,0 +1,86 @@
+<!-- X0=88 track start, WK=50 per week, 6 weeks: track 88..388; lanes at y=34,70,106, bar 20 high; H=106+20+14 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 140" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="400" height="140">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .wk   { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .lane { font-size: 13px; font-weight: 700; }
+      #fig-1 .bar  { fill: var(--muted); }
+      #fig-1 .wait { fill: none; stroke: var(--info-line); stroke-dasharray: 4 4; }
+      #fig-1 .go   { fill: var(--info); }
+    </style>
+  </defs>
+
+  <!-- week rails: start of week 1 and end of week 6 -->
+  <line x1="88" y1="28" x2="88" y2="132" style="stroke:var(--muted-line)"/>
+  <line x1="388" y1="28" x2="388" y2="132" style="stroke:var(--muted-line)"/>
+  <text class="wk" x="113" y="20" text-anchor="middle">week 1</text>
+  <text x="213" y="20" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--info-ink)">week 3</text>
+  <text class="wk" x="363" y="20" text-anchor="middle">week 6</text>
+
+  <text class="lane" x="78" y="49" text-anchor="end">design</text>
+  <text class="lane" x="78" y="85" text-anchor="end">backend</text>
+  <text class="lane" x="78" y="121" text-anchor="end">frontend</text>
+
+  <rect class="bar" x="88" y="34" width="150" height="20" rx="3"/>
+  <rect class="bar" x="88" y="70" width="300" height="20" rx="3"/>
+
+  <!-- frontend: nothing runs before design is done -->
+  <rect class="wait" x="88.5" y="106.5" width="149" height="19" rx="3"/>
+  <path d="M157 110 l12 12 m0 -12 l-12 12" fill="none" style="stroke:var(--info); stroke-width:2; stroke-linecap:round"/>
+  <rect class="go" x="238" y="106" width="150" height="20" rx="3"/>
+
+  <!-- the line frontend waits for: design done, end of week 3 -->
+  <line x1="238" y1="26" x2="238" y2="132" style="stroke:var(--info); stroke-width:2.5"/>
+</svg>

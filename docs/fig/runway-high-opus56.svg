@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 344" role="img"
+     aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="400" height="344">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- one scale for everything: K = 2.4 units per thousand, up in the chart and along in the bars below.
+       quarter i at x = 36 + 40i; y(v) = 230 - 2.4v; every gap bar is |revenue - costs| x 2.4 long, 16 thick -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .q     { font-size: 12px; fill: var(--muted-ink); text-anchor: middle; }
+      #fig-1 .b     { font-weight: 700; }
+      #fig-1 .rev-i { fill: var(--info-ink); }
+      #fig-1 .cost-i{ fill: var(--muted-ink); }
+      #fig-1 .loss  { fill: var(--error); }
+      #fig-1 .gain  { fill: var(--ok); }
+      #fig-1 .loss-i{ fill: var(--error-ink); }
+      #fig-1 .gain-i{ fill: var(--ok-ink); }
+      #fig-1 .cut   { stroke: var(--surface); stroke-width: 1.5; }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+    </style>
+  </defs>
+
+  <!-- the zero line, and a guide from Q6 up to the crossing -->
+  <line x1="28" y1="230" x2="324" y2="230" style="stroke:var(--muted-line)"/>
+  <line x1="236" y1="120" x2="236" y2="230" style="stroke:var(--muted-line)" stroke-dasharray="4 4"/>
+
+  <!-- each quarter's gap: 25, 24, 22, 17, 9 lost, then 2, 10, 21 earned -->
+  <g class="loss">
+    <rect x="28"  y="122"   width="16" height="60"/>
+    <rect x="68"  y="114.8" width="16" height="57.6"/>
+    <rect x="108" y="105.2" width="16" height="52.8"/>
+    <rect x="148" y="100.4" width="16" height="40.8"/>
+    <rect x="188" y="98"    width="16" height="21.6"/>
+  </g>
+  <g class="gain">
+    <rect x="228" y="90.8"  width="16" height="4.8"/>
+    <rect x="268" y="62"    width="16" height="24"/>
+    <rect x="308" y="26"    width="16" height="50.4"/>
+  </g>
+
+  <!-- costs, then revenue on top -->
+  <polyline points="36,122 76,114.8 116,105.2 156,100.4 196,98 236,95.6 276,86 316,76.4"
+            fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="36,182 76,172.4 116,158 156,141.2 196,119.6 236,90.8 276,62 316,26"
+            fill="none" style="stroke:var(--info)" stroke-width="3" stroke-linejoin="round"/>
+
+  <text class="lbl b rev-i"  x="332" y="30">Revenue</text>
+  <text class="lbl b cost-i" x="332" y="81">Costs</text>
+  <text class="lbl b rev-i"  x="238" y="80" text-anchor="end">58</text>
+  <text class="lbl b cost-i" x="236" y="113" text-anchor="middle">56</text>
+
+  <text class="q" x="36"  y="248">Q1</text>
+  <text class="q" x="76"  y="248">Q2</text>
+  <text class="q" x="116" y="248">Q3</text>
+  <text class="q" x="156" y="248">Q4</text>
+  <text class="q" x="196" y="248">Q5</text>
+  <text class="q b" x="236" y="248">Q6</text>
+  <text class="q" x="276" y="248">Q7</text>
+  <text class="q" x="316" y="248">Q8</text>
+
+  <!-- the same gaps laid end to end: 97 x 2.4 = 232.8, 33 x 2.4 = 79.2 -->
+  <rect class="loss" x="28" y="276" width="232.8" height="16" data-value="97"/>
+  <line class="cut" x1="88"    y1="276" x2="88"    y2="292"/>
+  <line class="cut" x1="145.6" y1="276" x2="145.6" y2="292"/>
+  <line class="cut" x1="198.4" y1="276" x2="198.4" y2="292"/>
+  <line class="cut" x1="239.2" y1="276" x2="239.2" y2="292"/>
+  <text class="lbl b loss-i" x="272" y="288.5">lost 97</text>
+
+  <rect class="track" x="28" y="304" width="232.8" height="16"/>
+  <rect class="gain" x="28" y="304" width="79.2" height="16" data-value="33" data-of="97"/>
+  <line class="cut" x1="32.8" y1="304" x2="32.8" y2="320"/>
+  <line class="cut" x1="56.8" y1="304" x2="56.8" y2="320"/>
+  <text class="lbl b gain-i" x="272" y="316.5">earned back 33</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 200" role="img"
+     aria-label="Of every 100 units of fuel, 28 do useful work at home: 62 are lost at the plant, 3 on the grid and 7 on standby." width="400" height="200">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- W 400. The pie: R 80 in the box (32,20) to (192,180), centre (112,100); H = 20 + 160 + 20 = 200.
+       The labels: keys at x 216 (the pie's edge 192 + 24), numbers end at x 264, names start at x 270.
+       Baselines: the whole on 54, the parts on 82, 106, 130, 154, so the block is centred on y 100. -->
+  <defs>
+    <style>
+      #fig-1 text      { font-size: 14px; }
+      #fig-1 .num      { font-weight: 700; font-variant-numeric: tabular-nums; }
+      #fig-1 .whole    { fill: var(--text-dim); }
+      #fig-1 .use-ink  { fill: var(--ok-ink); }
+      #fig-1 .lost-ink { fill: var(--error-ink); }
+      #fig-1 .slice    { fill: none; stroke-width: 80; }
+      #fig-1 .use      { stroke: var(--ok); }
+      #fig-1 .lost     { stroke: color-mix(in srgb, var(--error) 26%, var(--surface)); }
+      #fig-1 .rim      { fill: none; stroke: var(--error); stroke-width: 1.5; }
+      #fig-1 .k-use    { fill: var(--ok); }
+      #fig-1 .k-lost   { fill: color-mix(in srgb, var(--error) 26%, var(--surface)); stroke: var(--error); stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- the pie: each slice is one thick stroke of a circle (r 40 and stroke 80 fill the disc of R 80);
+       pathLength 100 makes one unit of the dash one unit of fuel; the slices start at 0, 28, 90 and 93,
+       clockwise from the top. What does useful work is solid; what is lost is a pale tint -->
+  <g transform="translate(112 100) rotate(-90)">
+    <circle class="slice use"  r="40" pathLength="100" stroke-dasharray="28 100" stroke-dashoffset="0"   data-value="28" data-of="100"/>
+    <circle class="slice lost" r="40" pathLength="100" stroke-dasharray="62 100" stroke-dashoffset="-28" data-value="62" data-of="100"/>
+    <circle class="slice lost" r="40" pathLength="100" stroke-dasharray="3 100"  stroke-dashoffset="-90" data-value="3"  data-of="100"/>
+    <circle class="slice lost" r="40" pathLength="100" stroke-dasharray="7 100"  stroke-dashoffset="-93" data-value="7"  data-of="100"/>
+    <!-- the outline of what is lost: its rim from 28 round to 100, the outer edge on R 80, and a line
+         where one lost slice ends and the next begins, at 90 (324 degrees) and at 93 (334.8 degrees) -->
+    <circle class="rim" r="79.25" pathLength="100" stroke-dasharray="72 100" stroke-dashoffset="-28"/>
+    <line class="rim" x1="0" y1="0" x2="64.72" y2="-47.02"/>
+    <line class="rim" x1="0" y1="0" x2="72.39" y2="-34.06"/>
+  </g>
+
+  <!-- the whole, then its parts in the order of the slices; each part has the key of its slice -->
+  <text class="whole" y="54"><tspan class="num" x="264" text-anchor="end">100</tspan> <tspan x="270">units of fuel</tspan></text>
+
+  <rect class="k-use" x="216" y="71" width="12" height="12" rx="2"/>
+  <text y="82"><tspan class="num use-ink" x="264" text-anchor="end">28</tspan> <tspan x="270">do useful work</tspan></text>
+
+  <rect class="k-lost" x="216.75" y="95.75" width="10.5" height="10.5" rx="2"/>
+  <text y="106"><tspan class="num lost-ink" x="264" text-anchor="end">62</tspan> <tspan x="270">lost at the plant</tspan></text>
+
+  <rect class="k-lost" x="216.75" y="119.75" width="10.5" height="10.5" rx="2"/>
+  <text y="130"><tspan class="num lost-ink" x="264" text-anchor="end">3</tspan> <tspan x="270">on the grid</tspan></text>
+
+  <rect class="k-lost" x="216.75" y="143.75" width="10.5" height="10.5" rx="2"/>
+  <text y="154"><tspan class="num lost-ink" x="264" text-anchor="end">7</tspan> <tspan x="270">on standby</tspan></text>
+</svg>

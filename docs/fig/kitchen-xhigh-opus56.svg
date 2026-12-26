@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 228" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="228">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- PAD 16; scale: 2 units a degree, 63 at y 56, 5 at y 56 + 58 * 2 = 172; safe bands 40 high
+       time: 56 units an hour from x 104, so the wall stands at 104 + 112 = 216; right edge 384
+       H = 16 + 40 + 116 + 40 + 16 = 228 -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .bold  { font-size: 13px; font-weight: 700; }
+      #fig-1 .ok-z  { fill: var(--ok); fill-opacity: .16; }
+      #fig-1 .wrn-z { fill: var(--warn); fill-opacity: .16; }
+      #fig-1 .err-z { fill: var(--error); fill-opacity: .16; }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .wrn-i { fill: var(--warn-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .rule  { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .wall  { stroke: var(--error); stroke-width: 4; }
+      #fig-1 .glyph { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- zones -->
+  <rect class="ok-z"  x="104" y="16"  width="280" height="40"/>
+  <rect class="wrn-z" x="104" y="56"  width="112" height="116"/>
+  <rect class="err-z" x="216" y="56"  width="168" height="116"/>
+  <rect class="ok-z"  x="104" y="172" width="280" height="40"/>
+
+  <!-- the wall where the two hours are up, then the two boundaries of the scale -->
+  <line class="wall" x1="216" y1="56" x2="216" y2="172"/>
+  <line class="rule" x1="96" y1="56"  x2="384" y2="56"/>
+  <line class="rule" x1="96" y1="172" x2="384" y2="172"/>
+  <text class="lbl" x="90" y="56"  dy=".35em" text-anchor="end">63 degrees</text>
+  <text class="lbl" x="90" y="172" dy=".35em" text-anchor="end">5 degrees</text>
+
+  <!-- safe, above and below: centre of the band, x 244 -->
+  <path class="glyph" d="M219 36 l5 6 9 -12" style="stroke:var(--ok)"/>
+  <text class="bold ok-i" x="241" y="36" dy=".35em">safe</text>
+  <path class="glyph" d="M219 192 l5 6 9 -12" style="stroke:var(--ok)"/>
+  <text class="bold ok-i" x="241" y="192" dy=".35em">safe</text>
+
+  <!-- between: a clock, centre x 104 + 56 = 160 -->
+  <circle class="glyph" cx="160" cy="100" r="13" style="stroke:var(--warn)"/>
+  <path class="glyph" d="M160 92 V100 H166" style="stroke:var(--warn)"/>
+  <text class="bold wrn-i" x="160" y="136" text-anchor="middle">two hours</text>
+
+  <!-- past the wall: a cross, centre x 216 + 84 = 300 -->
+  <path class="glyph" d="M290 90 l20 20 m0 -20 l-20 20" style="stroke:var(--error); stroke-width:4"/>
+  <text class="bold err-i" x="300" y="136" text-anchor="middle">must not be kept</text>
+</svg>

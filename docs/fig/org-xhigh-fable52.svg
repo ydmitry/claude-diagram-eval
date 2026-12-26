@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 168" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="168">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- constants: W 400, PAD 16, node height 40, team 60 wide with a gutter of 24, outline padding 12
+       head   x 58..226  y 16..56   centre 142, over the middle team
+       teams  x 28..88, 112..172, 196..256  y 100..140  centres 58, 142, 226
+       group  x 16..268  y 88..152  (teams -12 and +12)
+       own    x 296..384 y 100..140 centre 340, 28 right of the group
+       bus y 76; H = 152 + PAD = 168. No arrowheads: reporting lines, so no edge manifest -->
+  <defs>
+    <style>
+      #fig-1 .lbl      { font-size: 13px; }
+      #fig-1 .line     { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .group    { fill: none; stroke: var(--muted-line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .node     { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .own-line { fill: none; stroke: var(--info); stroke-width: 2; }
+      #fig-1 .own      { fill: var(--info-zone); stroke: var(--info); stroke-width: 2; }
+      #fig-1 .own-ink  { fill: var(--info-ink); font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- decoration first: the outline of the group, then the reporting lines, under the nodes -->
+  <rect class="group" x="16" y="88" width="252" height="64" rx="10"/>
+  <!-- the teams: head.B down to the bus at y 76, the bus to each team's top -->
+  <path class="line" d="M142 56 V100 M58 100 V82 Q58 76 64 76 H220 Q226 76 226 82 V100"/>
+  <!-- the security engineer: its own line, head.R to its top, touching no team -->
+  <path class="own-line" d="M226 36 H332 Q340 36 340 44 V100"/>
+
+  <!-- the head: a person, so a pill -->
+  <rect class="node" data-name="head" x="58" y="16" width="168" height="40" rx="20"/>
+  <text class="lbl" x="142" y="36" dy=".35em" text-anchor="middle">head of engineering</text>
+
+  <!-- three teams: boxes, inside the group -->
+  <rect class="node" data-name="team-a" x="28" y="100" width="60" height="40" rx="6"/>
+  <text class="lbl" x="58" y="120" dy=".35em" text-anchor="middle">team</text>
+  <rect class="node" data-name="team-b" x="112" y="100" width="60" height="40" rx="6"/>
+  <text class="lbl" x="142" y="120" dy=".35em" text-anchor="middle">team</text>
+  <rect class="node" data-name="team-c" x="196" y="100" width="60" height="40" rx="6"/>
+  <text class="lbl" x="226" y="120" dy=".35em" text-anchor="middle">team</text>
+
+  <!-- the security engineer: a person, outside the group; two lines centred on y 112 and 128 -->
+  <rect class="own" data-name="security" x="296" y="100" width="88" height="40" rx="20"/>
+  <text class="lbl own-ink" x="340" y="112" dy=".35em" text-anchor="middle">security<tspan x="340" dy="16">engineer</tspan></text>
+</svg>

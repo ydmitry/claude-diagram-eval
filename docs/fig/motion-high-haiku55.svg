@@ -1,0 +1,75 @@
+<!-- threshold meter, no arrows. Scale 0 to 90 votes on a 320-wide track from x=40: one vote is 3.556 units; 58 gives 206.2, 60 gives 213.3, so the rule sits at x=253.3 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 130" role="img"
+     aria-label="The motion needed two thirds of the 90 votes, which is 60; it got 58 and failed by two." width="400" height="130">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .fail  { fill: var(--error); }
+      #fig-1 .rule  { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .xg    { fill: none; stroke: var(--error); stroke-width: 2; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- the limit: needed 60 of 90, drawn as a rule across the track -->
+  <text class="lbl" x="253.3" y="30" text-anchor="middle" style="fill:var(--muted-ink)">needed 60 of 90</text>
+  <rect class="track" x="40" y="44" width="320" height="16" rx="3"/>
+  <!-- the result: 58 of 90, stops short of the rule; the verdict is fail, so the error tone -->
+  <rect class="fail" x="40" y="44" width="206.2" height="16" rx="3" data-value="58"/>
+  <line class="rule" x1="253.3" y1="36" x2="253.3" y2="100" data-value="60"/>
+  <text class="lbl" x="40" y="84" style="fill:var(--error-ink)">got 58</text>
+  <!-- the fail verdict is doubled with an X glyph beside its words -->
+  <path class="xg" d="M1 1 L9 9 M9 1 L1 9" transform="translate(196,108)"/>
+  <text class="lbl" x="212" y="118" style="fill:var(--error-ink)">failed by two</text>
+</svg>

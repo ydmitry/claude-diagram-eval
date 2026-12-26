@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 226" role="img"
+     aria-label="The motion needed two thirds of the 90 votes, which is 60; it got 58 and failed by two." width="400" height="226">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- one cell is one vote, filled column by column, 6 to a column: the limit of 60 falls on the edge after column 10 -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .b    { font-weight: 700; }
+      #fig-1 .got  { fill: var(--info); }
+      #fig-1 .miss { fill: var(--error-zone); stroke: var(--error); stroke-width: 2; stroke-dasharray: 4 3; }
+      #fig-1 .rest { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .rule { stroke: var(--text); stroke-width: 2; }
+      #fig-1 .i-got  { fill: var(--info-ink); }
+      #fig-1 .i-miss { fill: var(--error-ink); }
+      #fig-1 .i-rest { fill: var(--muted-ink); }
+    </style>
+  </defs>
+  <line class="rule" x1="260" y1="36" x2="260" y2="190"/>
+  <g data-value="58" data-of="90">
+    <rect class="got" data-on="" x="23" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="23" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="23" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="23" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="23" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="23" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="47" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="71" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="95" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="119" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="143" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="167" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="191" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="116" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="140" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="215" y="164" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="239" y="44" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="239" y="68" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="239" y="92" width="18" height="18" rx="3"/>
+    <rect class="got" data-on="" x="239" y="116" width="18" height="18" rx="3"/>
+    <rect class="miss" x="239" y="140" width="18" height="18" rx="3"/>
+    <rect class="miss" x="239" y="164" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="44" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="68" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="92" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="116" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="140" width="18" height="18" rx="3"/>
+    <rect class="rest" x="263" y="164" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="44" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="68" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="92" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="116" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="140" width="18" height="18" rx="3"/>
+    <rect class="rest" x="287" y="164" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="44" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="68" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="92" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="116" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="140" width="18" height="18" rx="3"/>
+    <rect class="rest" x="311" y="164" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="44" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="68" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="92" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="116" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="140" width="18" height="18" rx="3"/>
+    <rect class="rest" x="335" y="164" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="44" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="68" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="92" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="116" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="140" width="18" height="18" rx="3"/>
+    <rect class="rest" x="359" y="164" width="18" height="18" rx="3"/>
+  </g>
+  <text class="lbl b i-got" x="23" y="28">got 58</text>
+  <text class="lbl b" x="260" y="28" text-anchor="middle">needed two thirds: 60</text>
+  <text class="lbl b i-miss" x="248" y="210" text-anchor="middle">failed by two</text>
+  <text class="lbl i-rest" x="377" y="210" text-anchor="end">90 votes</text>
+</svg>

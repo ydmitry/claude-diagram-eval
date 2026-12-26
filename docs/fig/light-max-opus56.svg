@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 187" role="img"
+     aria-label="Sunlight reaches Earth in 8 minutes and Neptune in 4 hours, but the nearest star is 4 years away." width="400" height="187">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- Two linear scales, both from the Sun.
+       Near line: 240 minutes on 330 units from x=43, so Earth (8) stands at 54 and Neptune (240) at 373.
+       Far line: 4 years on 334.5 units from x=35. The 4 hours to Neptune are 0.04 of a unit there, so the
+       callout narrows to a point; the dot marks that place, its size is not to scale. -->
+  <defs>
+    <style>
+      #fig-1 .place   { font-size: 13px; }
+      #fig-1 .time    { font-size: 14px; font-weight: 700; }
+      #fig-1 .light   { font-size: 13px; fill: var(--info-ink); }
+      #fig-1 .callout { fill: var(--info-zone); stroke: var(--info-line); stroke-linejoin: round; }
+      #fig-1 .near    { fill: var(--info); }
+      #fig-1 .far     { fill: var(--muted); }
+      #fig-1 .body    { fill: var(--text); }
+      #fig-1 .on-zone { stroke: var(--info-zone); stroke-width: 3; paint-order: stroke; }
+      #fig-1 .gap     { fill: var(--surface); }
+      #fig-1 .rays    { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
+      #fig-1 .leader  { stroke: var(--muted); stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- the callout: all that stands in it is the one dot it narrows to, (35,167) -->
+  <path class="callout" d="M18 8H382Q392 8 392 18V77Q392 87 382.24 89.19L35 167L11.2 96.47Q8 87 8 77V18Q8 8 18 8Z"/>
+
+  <!-- far line: the dot, then nothing, then the star (ten points around (369.5,167), radii 9 and 4),
+       with a round gap before it like the one around each planet -->
+  <rect class="far" x="35" y="165.5" width="334.5" height="3" data-value="4" data-scale="years"/>
+  <circle class="near" cx="35" cy="167" r="3.5"/>
+  <circle class="gap" cx="369.5" cy="167" r="10"/>
+  <polygon class="body" points="369.5,158 371.85,163.76 378.06,164.22 373.3,168.24 374.79,174.28 369.5,171 364.21,174.28 365.7,168.24 360.94,164.22 367.15,163.76"/>
+  <text class="place" x="378" y="130" text-anchor="end">nearest star<tspan class="time" x="378" dy="17">4 years</tspan></text>
+
+  <!-- near line: seven rays around the Sun, and in the place of the eighth the light runs on to Neptune -->
+  <circle class="body" cx="35" cy="63" r="6"/>
+  <path class="rays" d="M41.01 69.01L42.78 70.78M35 71.5V74M28.99 69.01L27.22 70.78M26.5 63H24M28.99 56.99L27.22 55.22M35 54.5V52M41.01 56.99L42.78 55.22"/>
+  <rect class="near" x="43" y="61.5" width="330" height="3" rx="1.5" data-value="240" data-scale="minutes"/>
+  <circle class="body on-zone" cx="54" cy="63" r="3"/>
+  <line class="leader" x1="54" y1="52" x2="54" y2="58" data-value="8" data-scale="minutes"/>
+  <circle class="body on-zone" cx="373" cy="63" r="4.5"/>
+  <text class="place" x="51" y="30">Earth<tspan class="time" x="51" dy="17">8 minutes</tspan></text>
+  <text class="light" x="213.5" y="80" text-anchor="middle">sunlight</text>
+  <text class="place" x="378" y="30" text-anchor="end">Neptune<tspan class="time" x="378" dy="17">4 hours</tspan></text>
+</svg>

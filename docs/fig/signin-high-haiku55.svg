@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 296" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="720" height="296">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: sign-in.R → sends.L | sends.R → password.L | password.R → code.L | code.R → hands.L | hands.R → trades.L | trades.R → calls.L -->
+  <defs>
+    <style>
+      #fig-1 .lane     { fill: none; stroke: var(--muted-line); }
+      #fig-1 .node     { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .pw       { fill: var(--info-zone); stroke: var(--info); }
+      #fig-1 .lbl      { font-size: 12px; fill: var(--text); }
+      #fig-1 .lane-lbl { font-size: 12px; font-weight: 700; fill: var(--muted-ink); }
+      #fig-1 .edge     { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .gone     { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .cut      { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+      #fig-1 .cut-lbl  { font-size: 12px; font-weight: 700; fill: var(--error-ink); }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration first: the four lanes, each 64 high, 72 apart -->
+  <g class="decor">
+    <rect class="lane" x="8" y="8"   width="704" height="64" rx="6"/>
+    <rect class="lane" x="8" y="80"  width="704" height="64" rx="6"/>
+    <rect class="lane" x="8" y="152" width="704" height="64" rx="6"/>
+    <rect class="lane" x="8" y="224" width="704" height="64" rx="6"/>
+  </g>
+
+  <!-- edges under the nodes: each ends 3 short of the port it enters -->
+  <g class="edges">
+    <path class="edge" d="M100 48 H111 V120 H119"  marker-end="url(#fig-1-arrow)"/>
+    <path class="edge" d="M198 120 H209 V192 H217" marker-end="url(#fig-1-arrow)"/>
+    <path class="edge" d="M296 192 H315"           marker-end="url(#fig-1-arrow)"/>
+    <path class="edge" d="M394 192 H405 V48 H413"  marker-end="url(#fig-1-arrow)"/>
+    <path class="edge" d="M492 48 H503 V120 H511"  marker-end="url(#fig-1-arrow)"/>
+    <path class="edge" d="M590 120 H601 V264 H609" marker-end="url(#fig-1-arrow)"/>
+  </g>
+
+  <!-- items: lane names, steps, and the ruled-out token -->
+  <g class="items">
+    <text class="lane-lbl" x="20" y="26">browser</text>
+    <text class="lane-lbl" x="20" y="98">app server</text>
+    <text class="lane-lbl" x="20" y="170">identity provider</text>
+    <text class="lane-lbl" x="20" y="242">API</text>
+
+    <rect class="node" data-name="sign-in" x="24" y="28" width="76" height="40" rx="6"/>
+    <text class="lbl" x="62" y="52" text-anchor="middle">1 sign in</text>
+
+    <rect class="node" data-name="sends" x="122" y="100" width="76" height="40" rx="6"/>
+    <text class="lbl" x="160" y="117" text-anchor="middle">2 sends<tspan x="160" dy="14">browser</tspan></text>
+
+    <rect class="pw" data-name="password" x="220" y="172" width="76" height="40" rx="6"/>
+    <text class="lbl" x="258" y="189" text-anchor="middle">3 types<tspan x="258" dy="14">password</tspan></text>
+
+    <rect class="node" data-name="code" x="318" y="172" width="76" height="40" rx="6"/>
+    <text class="lbl" x="356" y="189" text-anchor="middle">4 one-time<tspan x="356" dy="14">code</tspan></text>
+
+    <rect class="node" data-name="hands" x="416" y="28" width="76" height="40" rx="6"/>
+    <text class="lbl" x="454" y="45" text-anchor="middle">5 hands<tspan x="454" dy="14">code</tspan></text>
+
+    <rect class="node" data-name="trades" x="514" y="100" width="76" height="40" rx="6"/>
+    <text class="lbl" x="552" y="117" text-anchor="middle">6 trades<tspan x="552" dy="14">code</tspan></text>
+
+    <rect class="node" data-name="calls" x="612" y="244" width="76" height="40" rx="6"/>
+    <text class="lbl" x="650" y="261" text-anchor="middle">7 calls<tspan x="650" dy="14">API</tspan></text>
+
+    <!-- the token is ruled out in the browser lane: dashed, no arrowhead, a cross at its end -->
+    <path class="gone" d="M552 100 V56"/>
+    <path class="cut" d="M548 44 l8 8 m0 -8 l-8 8"/>
+    <text class="cut-lbl" x="566" y="52">token</text>
+  </g>
+</svg>

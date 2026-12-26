@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 270" role="img"
+     aria-label="The hall opens to the living room, the bedroom and the bathroom, but the kitchen can be reached only through the living room." width="400" height="270">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .room  { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+      #fig-1 .label { font-size: 13px; text-anchor: middle; fill: var(--text); }
+      #fig-1 .door  { stroke: var(--muted); stroke-width: 2; fill: none; }
+      #fig-1 .only  { stroke: var(--info); stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- the hall's three direct openings: to the bedroom, the living room, the bathroom -->
+  <line class="door" x1="105" y1="110" x2="105" y2="70"/>
+  <line class="door" x1="190" y1="135" x2="230" y2="135"/>
+  <line class="door" x1="105" y1="160" x2="105" y2="200"/>
+
+  <!-- the only way into the kitchen: through the living room -->
+  <line class="only" x1="305" y1="160" x2="305" y2="200"/>
+
+  <!-- rooms: top-left x,y; the hall, bedroom and bathroom are 170 wide, the living room and kitchen 150 -->
+  <g transform="translate(20,20)">
+    <rect class="room" width="170" height="50" rx="4"/>
+    <text class="label" x="85" y="30">Bedroom</text>
+  </g>
+  <g transform="translate(20,110)">
+    <rect class="room" width="170" height="50" rx="4"/>
+    <text class="label" x="85" y="30">Hall</text>
+  </g>
+  <g transform="translate(20,200)">
+    <rect class="room" width="170" height="50" rx="4"/>
+    <text class="label" x="85" y="30">Bathroom</text>
+  </g>
+  <g transform="translate(230,110)">
+    <rect class="room" width="150" height="50" rx="4"/>
+    <text class="label" x="75" y="30">Living room</text>
+  </g>
+  <g transform="translate(230,200)">
+    <rect class="room" width="150" height="50" rx="4"/>
+    <text class="label" x="75" y="30">Kitchen</text>
+  </g>
+</svg>

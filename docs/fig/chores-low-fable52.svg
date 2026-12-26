@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 288" role="img"
+     aria-label="The tax form is urgent and important, the dentist important but not urgent, the parcel urgent but not important, and the shelf neither." width="400" height="288">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .cell  { fill: none; stroke: var(--border); }
+      #fig-1 .focus { fill: var(--info); fill-opacity: .12; stroke: var(--info-line); }
+      #fig-1 .axis  { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .ttl   { font-size: 12px; font-weight: 600; fill: var(--muted-ink); }
+      #fig-1 .card  { fill: var(--bg); stroke: var(--border); }
+      #fig-1 .cardf { fill: var(--bg); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .job   { font-size: 14px; font-weight: 600; }
+      #fig-1 .jobf  { font-size: 14px; font-weight: 700; fill: var(--info-ink); }
+    </style>
+  </defs>
+  <!-- cells: 160 x 110, columns at x 56 and 216, rows at y 44 and 154 -->
+  <rect class="cell focus" x="56"  y="44"  width="160" height="110"/>
+  <rect class="cell"       x="216" y="44"  width="160" height="110"/>
+  <rect class="cell"       x="56"  y="154" width="160" height="110"/>
+  <rect class="cell"       x="216" y="154" width="160" height="110"/>
+  <line class="axis" x1="56"  y1="154" x2="376" y2="154"/>
+  <line class="axis" x1="216" y1="44"  x2="216" y2="264"/>
+  <!-- column and row titles, at cell centres -->
+  <text class="ttl" x="136" y="32" text-anchor="middle">urgent</text>
+  <text class="ttl" x="296" y="32" text-anchor="middle">not urgent</text>
+  <text class="ttl" x="40" y="99"  text-anchor="middle" transform="rotate(-90 40 99)">important</text>
+  <text class="ttl" x="40" y="209" text-anchor="middle" transform="rotate(-90 40 209)">not important</text>
+  <!-- one job per cell: card 104 x 36 centred in its cell -->
+  <rect class="cardf" x="84"  y="81"  width="104" height="36" rx="8"/>
+  <text class="jobf" x="136" y="99" dy=".35em" text-anchor="middle">tax form</text>
+  <rect class="card" x="244" y="81"  width="104" height="36" rx="8"/>
+  <text class="job" x="296" y="99" dy=".35em" text-anchor="middle">dentist</text>
+  <rect class="card" x="84"  y="191" width="104" height="36" rx="8"/>
+  <text class="job" x="136" y="209" dy=".35em" text-anchor="middle">parcel</text>
+  <rect class="card" x="244" y="191" width="104" height="36" rx="8"/>
+  <text class="job" x="296" y="209" dy=".35em" text-anchor="middle">shelf</text>
+</svg>

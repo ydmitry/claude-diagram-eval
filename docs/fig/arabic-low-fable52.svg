@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 104" role="img"
+     aria-label="يمر الطلب بثلاث مراحل: يستلمه المتجر، ثم يجهزه المخزن، ثم يوصله السائق." width="400" height="104">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: store.L → warehouse.R | warehouse.L → driver.R -->
+  <defs>
+    <style>
+      #fig-1 .node { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .name { font-size: 15px; font-weight: 700; }
+      #fig-1 .verb { font-size: 13px; font-weight: 400; fill: var(--text-dim); }
+      #fig-1 .num  { font-size: 13px; font-weight: 700; fill: var(--muted-ink); }
+      #fig-1 .edge { stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+  <!-- W 400, PAD 12, node 104 x 60, gutter 32; node x: 12, 148, 284; number band 20, nodes y 32 to 92 -->
+  <line class="edge" x1="284" y1="62" x2="255" y2="62" marker-end="url(#fig-1-arrow)"/>
+  <line class="edge" x1="148" y1="62" x2="119" y2="62" marker-end="url(#fig-1-arrow)"/>
+
+  <text class="num" x="336" y="24" text-anchor="middle">1</text>
+  <rect class="node" data-name="store" x="284" y="32" width="104" height="60" rx="8"/>
+  <text class="name" x="336" y="58" text-anchor="middle">المتجر<tspan class="verb" x="336" dy="20">يستلمه</tspan></text>
+
+  <text class="num" x="200" y="24" text-anchor="middle">2</text>
+  <rect class="node" data-name="warehouse" x="148" y="32" width="104" height="60" rx="8"/>
+  <text class="name" x="200" y="58" text-anchor="middle">المخزن<tspan class="verb" x="200" dy="20">يجهزه</tspan></text>
+
+  <text class="num" x="64" y="24" text-anchor="middle">3</text>
+  <rect class="node" data-name="driver" x="12" y="32" width="104" height="60" rx="8"/>
+  <text class="name" x="64" y="58" text-anchor="middle">السائق<tspan class="verb" x="64" dy="20">يوصله</tspan></text>
+</svg>

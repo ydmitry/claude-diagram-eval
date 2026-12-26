@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 306" role="img"
+     aria-label="Two paths lead from outside to the database: users pass the load balancer and the web app, and an administrator passes the bastion; the load balancer itself cannot reach the data zone." width="400" height="306">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: users.B → lb.T | lb.B → webapp.T | webapp.B → database.T | administrator.B → bastion.T | bastion.B → database.T -->
+  <!-- geometry: W 400, PAD 12. Bands run from x 12 to x 388, each 72 high and 16 apart:
+       public y 46, private y 134 (it ends at x 240, 14 past the web app), data y 222; H = 294 + 12 = 306.
+       Nodes are 36 high and stand 18 below the top of their band. The two paths run down x 184 and x 332.
+       The wall is the top edge of the data zone, open 20 wide around each path.
+       The dashed line from the load balancer is no edge: it stops in a cross above the wall, so the manifest does not list it. -->
+  <defs>
+    <style>
+      #fig-1 .tier  { font-size: 12px; font-weight: 700; fill: var(--muted-ink); }
+      #fig-1 .name  { font-size: 13px; }
+      #fig-1 .zone  { fill: var(--muted); fill-opacity: 0.1; stroke: var(--muted-line); }
+      #fig-1 .tint  { fill: var(--muted); fill-opacity: 0.1; }
+      #fig-1 .rim   { fill: none; stroke: var(--muted-line); }
+      #fig-1 .wall  { fill: none; stroke: var(--muted); stroke-width: 3; }
+      #fig-1 .node  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .pass  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .stop  { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
+      #fig-1 .cross { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- the zones, drawn first so the edges and the nodes stand on them: sharp frames, a tint and an outline each -->
+  <g>
+    <rect class="zone" x="12" y="46" width="376" height="72"/>
+    <rect class="zone" x="12" y="134" width="228" height="72"/>
+    <rect class="tint" x="12" y="222" width="376" height="72"/>
+    <path class="rim" d="M12 222 V294 H388 V222"/>
+    <!-- the wall: three stretches, open from x 174 to 194 and from x 322 to 342 -->
+    <path class="wall" d="M11.5 222 H174 M194 222 H322 M342 222 H388.5"/>
+  </g>
+
+  <!-- the edges that pass: each starts at a port and ends 3 short of the port it enters -->
+  <g class="pass">
+    <line x1="184" y1="34" x2="184" y2="61" marker-end="url(#fig-1-arrow)"/>
+    <line x1="184" y1="100" x2="184" y2="149" marker-end="url(#fig-1-arrow)"/>
+    <line x1="184" y1="188" x2="184" y2="237" marker-end="url(#fig-1-arrow)"/>
+    <line x1="332" y1="34" x2="332" y2="61" marker-end="url(#fig-1-arrow)"/>
+    <line x1="332" y1="100" x2="332" y2="237" marker-end="url(#fig-1-arrow)"/>
+  </g>
+
+  <!-- the reach that is ruled out: from the right port of the load balancer, down beside the private zone,
+       to a cross centred on x 264, y 211, which ends 3 above the wall -->
+  <path class="stop" d="M244 82 H264 V211"/>
+  <path class="cross" d="M259 206 l10 10 m0 -10 l-10 10"/>
+
+  <!-- the nodes: soft cards, each label centred on its card -->
+  <rect class="node" data-name="lb" x="124" y="64" width="120" height="36" rx="6"/>
+  <text class="name" x="184" y="82" dy=".35em" text-anchor="middle">load balancer</text>
+  <rect class="node" data-name="bastion" x="290" y="64" width="84" height="36" rx="6"/>
+  <text class="name" x="332" y="82" dy=".35em" text-anchor="middle">bastion</text>
+  <rect class="node" data-name="webapp" x="142" y="152" width="84" height="36" rx="6"/>
+  <text class="name" x="184" y="170" dy=".35em" text-anchor="middle">web app</text>
+  <rect class="node" data-name="database" x="124" y="240" width="250" height="36" rx="6"/>
+  <text class="name" x="249" y="258" dy=".35em" text-anchor="middle">database</text>
+
+  <!-- the band labels on one anchor line, x 24; outside has no frame -->
+  <text class="tier" x="24" y="26">outside</text>
+  <text class="tier" x="24" y="82" dy=".35em">public zone</text>
+  <text class="tier" x="24" y="170" dy=".35em">private zone</text>
+  <text class="tier" x="24" y="258" dy=".35em">data zone</text>
+
+  <!-- who starts each path, above the node they enter -->
+  <text class="name" x="184" y="26" text-anchor="middle">users</text>
+  <text class="name" x="332" y="26" text-anchor="middle">administrator</text>
+</svg>

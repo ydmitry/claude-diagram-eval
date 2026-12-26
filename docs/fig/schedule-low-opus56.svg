@@ -1,0 +1,95 @@
+<!-- x = 88 + 48 per week: week 1 is 88 to 136, week 3 ends at 232, week 6 ends at 376; lanes 28 high, 48 apart -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 392 184" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="392" height="184">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: design.R → frontend.T -->
+  <defs>
+    <style>
+      #fig-1 .lane { font-size: 13px; font-weight: 700; }
+      #fig-1 .week { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .grid { stroke: var(--border); }
+      #fig-1 .gate { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .bar  { fill: var(--muted-zone); stroke: var(--muted); }
+      #fig-1 .key  { fill: var(--info); stroke: var(--info); }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+  <g>
+    <line class="grid" x1="88" y1="36" x2="88" y2="176"/>
+    <line class="grid" x1="136" y1="36" x2="136" y2="176"/>
+    <line class="grid" x1="184" y1="36" x2="184" y2="176"/>
+    <line class="gate" x1="232" y1="36" x2="232" y2="176"/>
+    <line class="grid" x1="280" y1="36" x2="280" y2="176"/>
+    <line class="grid" x1="328" y1="36" x2="328" y2="176"/>
+    <line class="grid" x1="376" y1="36" x2="376" y2="176"/>
+  </g>
+  <text class="week" x="112" y="26" text-anchor="middle">week 1</text>
+  <text class="week" x="208" y="26" text-anchor="middle">week 3</text>
+  <text class="week" x="352" y="26" text-anchor="middle">week 6</text>
+
+  <text class="lane" x="16" y="58" dy=".35em">backend</text>
+  <rect class="bar" data-name="backend" x="88" y="44" width="288" height="28" rx="4"/>
+
+  <text class="lane" x="16" y="106" dy=".35em">design</text>
+  <rect class="key" data-name="design" x="88" y="92" width="144" height="28" rx="4"/>
+
+  <text class="lane" x="16" y="154" dy=".35em">frontend</text>
+  <!-- ruled out: no frontend work before design is done -->
+  <line x1="92" y1="154" x2="228" y2="154" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M153 147 l14 14 m0 -14 l-14 14" fill="none" style="stroke:var(--error)" stroke-width="2.4" stroke-linecap="round"/>
+  <rect class="bar" data-name="frontend" x="232" y="140" width="144" height="28" rx="4"/>
+
+  <path d="M232 106 H256 V137" fill="none" style="stroke:var(--info)" stroke-width="1.5" marker-end="url(#fig-1-arrow)"/>
+</svg>

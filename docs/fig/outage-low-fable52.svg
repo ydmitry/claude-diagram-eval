@@ -1,0 +1,95 @@
+<!-- 50 minutes on a 350-wide track from x=30: 7 units a minute; 09:20 at 170, 09:41 at 317, 09:50 at 380 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 138" role="img"
+     aria-label="Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41." width="400" height="138">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text { font-size: 13px; }
+      #fig-1 .dim { fill: var(--muted-ink); }
+      #fig-1 .err { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .num { font-variant-numeric: tabular-nums; }
+      #fig-1 .track { fill: var(--error-zone); stroke: var(--error-line); }
+      #fig-1 .tick { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .edge { stroke: var(--error); stroke-width: 2.5; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill:var(--error-zone)"/>
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--error); stroke-width:2.5"/>
+    </pattern>
+  </defs>
+
+  <!-- span labels above the track -->
+  <text class="dim" x="30" y="26">50 minutes</text>
+  <text class="err" x="243.5" y="26" text-anchor="middle">21 minutes</text>
+
+  <!-- the whole period, then the span that matters -->
+  <rect class="track" x="30" y="38" width="350" height="20" rx="3"/>
+  <rect x="170" y="38" width="147" height="20" style="fill:url(#fig-1-hatch)"/>
+
+  <!-- ticks: plain at the ends, heavy at the two ends of the span -->
+  <line class="tick" x1="30" y1="58" x2="30" y2="66"/>
+  <line class="tick" x1="380" y1="58" x2="380" y2="66"/>
+  <line class="edge" x1="170" y1="32" x2="170" y2="66"/>
+  <line class="edge" x1="317" y1="32" x2="317" y2="66"/>
+
+  <!-- date labels under their ticks -->
+  <text class="dim num" x="30" y="84" text-anchor="middle">09:00
+    <tspan x="30" dy="17">release</tspan></text>
+  <text class="err num" x="170" y="84" text-anchor="middle">09:20
+    <tspan x="170" dy="17">wrong service</tspan>
+    <tspan x="170" dy="17">rolled back</tspan></text>
+  <text class="err num" x="317" y="84" text-anchor="middle">09:41
+    <tspan x="317" dy="17">config flag</tspan>
+    <tspan x="317" dy="17">found</tspan></text>
+  <text class="dim num" x="380" y="84" text-anchor="middle">09:50</text>
+</svg>

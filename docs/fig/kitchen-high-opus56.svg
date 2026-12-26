@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 268" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="268">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- PAD 16; plot x 100 to 384; bands 48 + 140 + 48; 140 units for 58 degrees, so 63 is y 64 and 5 is y 204;
+       the wall stands at x 230 and only in the middle band -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .b     { font-weight: 700; }
+      #fig-1 .ok-z  { fill: var(--ok-zone); }
+      #fig-1 .warn-z{ fill: var(--warn-zone); }
+      #fig-1 .err-z { fill: var(--error-zone); }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .warn-i{ fill: var(--warn-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .limit { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .wall  { stroke: var(--error); stroke-width: 3; }
+      #fig-1 .keep  { stroke-width: 3; }
+    </style>
+  </defs>
+
+  <!-- zones -->
+  <rect class="ok-z"   x="100" y="16"  width="284" height="48"/>
+  <rect class="warn-z" x="100" y="64"  width="130" height="140"/>
+  <rect class="err-z"  x="230" y="64"  width="154" height="140"/>
+  <rect class="ok-z"   x="100" y="204" width="284" height="48"/>
+
+  <!-- the two temperature limits, and the wall between them -->
+  <line class="limit" x1="94" y1="64"  x2="384" y2="64"/>
+  <line class="limit" x1="94" y1="204" x2="384" y2="204"/>
+  <line class="wall"  x1="230" y1="66" x2="230" y2="202"/>
+  <text class="lbl" x="88" y="64"  dy=".35em" text-anchor="end">63 degrees</text>
+  <text class="lbl" x="88" y="204" dy=".35em" text-anchor="end">5 degrees</text>
+
+  <!-- above: kept on and on -->
+  <circle cx="114" cy="50" r="4" style="fill:var(--ok)"/>
+  <line class="keep" x1="114" y1="50" x2="384" y2="50" style="stroke:var(--ok)"/>
+  <path d="M111 31 l4 5 7 -9" fill="none" style="stroke:var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl b ok-i" x="129" y="36">safe</text>
+
+  <!-- between: stops at the wall -->
+  <circle cx="114" cy="134" r="4" style="fill:var(--warn)"/>
+  <line class="keep" x1="114" y1="134" x2="220" y2="134" style="stroke:var(--warn)"/>
+  <text class="lbl b warn-i" x="165" y="122" text-anchor="middle">two hours</text>
+  <circle cx="230" cy="134" r="10" style="fill:var(--error)"/>
+  <path d="M226 130 l8 8 m0 -8 l-8 8" fill="none" style="stroke:var(--bg)" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="lbl b err-i" x="312" y="134" dy=".35em" text-anchor="middle">must not be kept</text>
+
+  <!-- below: kept on and on -->
+  <circle cx="114" cy="238" r="4" style="fill:var(--ok)"/>
+  <line class="keep" x1="114" y1="238" x2="384" y2="238" style="stroke:var(--ok)"/>
+  <path d="M111 219 l4 5 7 -9" fill="none" style="stroke:var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl b ok-i" x="129" y="224">safe</text>
+</svg>

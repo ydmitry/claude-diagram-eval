@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 288" role="img"
+     aria-label="The tax form is urgent and important, the dentist important but not urgent, the parcel urgent but not important, and the shelf neither." width="400" height="288">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- PAD 16; label gutter 100; cells 134x112 from (116,48); H = 48 + 2*112 + PAD -->
+  <style>
+    #fig-1 .band { fill: var(--info); fill-opacity: .16; }
+    #fig-1 .grid { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    #fig-1 .icon { fill: var(--bg); stroke: var(--text); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+    #fig-1 .axis { font-size: 13px; fill: var(--muted-ink); }
+    #fig-1 .name { font-size: 14px; font-weight: 600; }
+  </style>
+  <!-- the two qualities: a column and a row, each reaching over its own label -->
+  <rect class="band" x="116" y="16" width="134" height="256" rx="8"/>
+  <rect class="band" x="16" y="48" width="368" height="112" rx="8"/>
+  <line class="grid" x1="250" y1="48" x2="250" y2="272"/>
+  <line class="grid" x1="116" y1="160" x2="384" y2="160"/>
+
+  <text class="axis" x="183" y="37" text-anchor="middle">urgent</text>
+  <text class="axis" x="317" y="37" text-anchor="middle">not urgent</text>
+  <text class="axis" x="106" y="104" dy=".35em" text-anchor="end">important</text>
+  <text class="axis" x="106" y="216" dy=".35em" text-anchor="end">not important</text>
+
+  <g class="icon" transform="translate(183,92)">
+    <path d="M-16 -21 H7 L16 -12 V21 H-16 Z"/>
+    <path d="M7 -21 V-12 H16 M-9 -4 H9 M-9 4 H9 M-9 12 H2"/>
+  </g>
+  <text class="name" x="183" y="140" text-anchor="middle">tax form</text>
+
+  <g class="icon" transform="translate(317,92)">
+    <path d="M0 -15 C-6 -21 -18 -20 -18 -7 C-18 3 -13 6 -11 17 C-10 22 -5 22 -4 16 C-3 9 -2 6 0 6 C2 6 3 9 4 16 C5 22 10 22 11 17 C13 6 18 3 18 -7 C18 -20 6 -21 0 -15 Z"/>
+  </g>
+  <text class="name" x="317" y="140" text-anchor="middle">dentist</text>
+
+  <g class="icon" transform="translate(183,204)">
+    <path d="M-21 -8 L-14 -19 H14 L21 -8 V20 H-21 Z"/>
+    <path d="M-21 -8 H21 M-4 -19 L-6 -8 V3 H6 V-8 L4 -19"/>
+  </g>
+  <text class="name" x="183" y="252" text-anchor="middle">parcel</text>
+
+  <g class="icon" transform="translate(317,204)">
+    <path d="M-17 11 V21 L-7 11 M17 11 V21 L7 11"/>
+    <rect x="-26" y="6" width="52" height="5"/>
+    <rect x="-19" y="-16" width="8" height="22"/>
+    <rect x="-11" y="-11" width="7" height="17"/>
+    <rect x="-4" y="-19" width="8" height="25"/>
+    <path d="M10 -5 H21 L19 6 H12 Z"/>
+  </g>
+  <text class="name" x="317" y="252" text-anchor="middle">shelf</text>
+</svg>

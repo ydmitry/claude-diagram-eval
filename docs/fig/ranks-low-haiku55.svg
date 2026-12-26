@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="50 0 300 200" role="img"
+     aria-label="Echo rose from fifth to first, and each of the other four, Alba, Boreas, Corvus and Delta, fell one place." width="300" height="200">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .head  { font-size: 12px; font-weight: 700; }
+      #fig-1 .name  { font-size: 13px; }
+      #fig-1 .hi    { font-size: 13px; font-weight: 700; fill: var(--ok-ink); }
+      #fig-1 .ghost { stroke: var(--muted); fill: var(--muted); opacity: 0.5; }
+      #fig-1 .dot   { fill: var(--muted); opacity: 0.5; }
+    </style>
+  </defs>
+
+  <!-- column headers -->
+  <text class="head" x="120" y="16" text-anchor="middle" style="fill:var(--muted)">Last season</text>
+  <text class="head" x="280" y="16" text-anchor="middle" style="fill:var(--muted)">This season</text>
+
+  <!-- ghosted: Alba, Boreas, Corvus, Delta -->
+  <g class="ghost" stroke-width="1.5">
+    <line x1="120" y1="40"  x2="280" y2="76"/>   <!-- Alba 1 to 2 -->
+    <line x1="120" y1="76"  x2="280" y2="112"/>  <!-- Boreas 2 to 3 -->
+    <line x1="120" y1="112" x2="280" y2="148"/>  <!-- Corvus 3 to 4 -->
+    <line x1="120" y1="148" x2="280" y2="184"/>  <!-- Delta 4 to 5 -->
+  </g>
+  <circle class="dot" cx="120" cy="40" r="3"/><circle class="dot" cx="280" cy="76" r="3"/>
+  <circle class="dot" cx="120" cy="76" r="3"/><circle class="dot" cx="280" cy="112" r="3"/>
+  <circle class="dot" cx="120" cy="112" r="3"/><circle class="dot" cx="280" cy="148" r="3"/>
+  <circle class="dot" cx="120" cy="148" r="3"/><circle class="dot" cx="280" cy="184" r="3"/>
+
+  <!-- highlighted: Echo rose from 5 to 1 -->
+  <line x1="120" y1="184" x2="280" y2="40" style="stroke:var(--ok)" stroke-width="2.5"/>
+  <circle cx="120" cy="184" r="3" style="fill:var(--ok)"/>
+  <circle cx="280" cy="40"  r="3" style="fill:var(--ok)"/>
+
+  <!-- left names, last season -->
+  <text class="name" x="112" y="44"  text-anchor="end" style="fill:var(--text)">Alba</text>
+  <text class="name" x="112" y="80"  text-anchor="end" style="fill:var(--text)">Boreas</text>
+  <text class="name" x="112" y="116" text-anchor="end" style="fill:var(--text)">Corvus</text>
+  <text class="name" x="112" y="152" text-anchor="end" style="fill:var(--text)">Delta</text>
+  <text class="hi"   x="112" y="188" text-anchor="end">Echo</text>
+
+  <!-- right names, this season -->
+  <text class="hi"   x="288" y="44">Echo</text>
+  <text class="name" x="288" y="80"  style="fill:var(--text)">Alba</text>
+  <text class="name" x="288" y="116" style="fill:var(--text)">Boreas</text>
+  <text class="name" x="288" y="152" style="fill:var(--text)">Corvus</text>
+  <text class="name" x="288" y="188" style="fill:var(--text)">Delta</text>
+</svg>

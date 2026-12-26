@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 300 232" role="img"
+     aria-label="Most of the money went to rent; food and travel shared what was left, food taking the larger part of it." width="300" height="232">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- slice sizes are illustrative: the text gives only the order rent, food, travel.
+       Pie box: top-left (70,24), size 160, so centre (150,104), radius 80 -->
+  <defs>
+    <style>
+      #fig-1 .slice { stroke: var(--surface); stroke-width: 3; stroke-linejoin: round; }
+      #fig-1 .name  { font-size: 14px; }
+      #fig-1 .note  { font-size: 13px; fill: var(--muted-ink); }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill:var(--muted-zone)"/>
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--muted); stroke-width:3"/>
+    </pattern>
+  </defs>
+  <path class="slice" d="M150 104 L150 24 A80 80 0 1 1 103 168.7 Z" style="fill:var(--info)"/>
+  <path class="slice" d="M150 104 L103 168.7 A80 80 0 0 1 85.3 57 Z" style="fill:var(--muted)"/>
+  <path class="slice" d="M150 104 L85.3 57 A80 80 0 0 1 150 24 Z" style="fill:url(#fig-1-hatch)"/>
+  <text class="name" x="238" y="133" font-weight="700">rent</text>
+  <text class="name" x="62" y="121" text-anchor="end">food</text>
+  <text class="name" x="102" y="30" text-anchor="end">travel</text>
+  <text class="note" x="150" y="212" text-anchor="middle">no exact figures</text>
+</svg>

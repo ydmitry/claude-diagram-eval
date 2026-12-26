@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 128" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="128">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl { font-size: 13px; font-weight: 700; }
+      #fig-1 .rule { stroke: var(--text); stroke-width: 1.5; }
+      #fig-1 .ok { fill: var(--ok); }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--warn)" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <text class="lbl" x="20" y="28" style="fill:var(--ok-ink)">safe</text>
+  <text class="lbl" x="173.0" y="28" text-anchor="middle" style="fill:var(--warn-ink)">not more than two hours</text>
+  <text class="lbl" x="380" y="28" text-anchor="end" style="fill:var(--ok-ink)">safe</text>
+  <rect data-value="5" class="ok" x="20" y="44" width="22.5" height="36"/>
+  <rect x="42.5" y="44" width="261.0" height="36" fill="url(#fig-1-hatch)" style="stroke:var(--warn)"/>
+  <rect class="ok" x="303.5" y="44" width="76.5" height="36"/>
+  <line class="rule" x1="42.5" y1="36" x2="42.5" y2="92" data-value="5"/>
+  <line class="rule" x1="303.5" y1="36" x2="303.5" y2="92" data-value="63"/>
+  <text class="lbl" x="42.5" y="112" text-anchor="middle">5 degrees</text>
+  <text class="lbl" x="303.5" y="112" text-anchor="middle">63 degrees</text>
+</svg>

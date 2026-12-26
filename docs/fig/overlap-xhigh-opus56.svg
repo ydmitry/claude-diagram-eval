@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 352 404" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="352" height="404">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- Areas in proportion to the counts: API r = 100, dashboard r = 100 * sqrt(9/12) = 86.6,
+       overlap = 5/12 of the API circle, which puts the centres 78.27 apart.
+       API centre (144,172), dashboard centre (222.27,172); the circles cross at x = 199.1, y = 172 -/+ 83.45.
+       One dot is one customer: 7 + 5 + 4, on a grid of 28 by 28. -->
+  <defs>
+    <style>
+      #fig-1 .big    { font-size: 18px; font-weight: 700; }
+      #fig-1 .small  { font-size: 13px; font-weight: 400; }
+      #fig-1 .five   { fill: var(--info-ink); }
+      #fig-1 .ground { fill: var(--bg); }
+      #fig-1 .ring   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .lens   { fill: var(--info-zone); stroke: var(--info); stroke-width: 2.5; stroke-linejoin: round; }
+      #fig-1 .tie    { stroke: var(--info); stroke-width: 2.5; }
+      #fig-1 .other  { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .both   { fill: var(--info); stroke: var(--info); stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- the two sets, the overlap, and the line from the overlap to its half -->
+  <g id="fig-1-sets">
+    <circle class="ground" cx="144" cy="172" r="100"/>
+    <circle class="ground" cx="222.27" cy="172" r="86.6"/>
+    <circle class="ring" cx="144" cy="172" r="100"/>
+    <circle class="ring" cx="222.27" cy="172" r="86.6"/>
+    <path class="lens" d="M199.1 88.55 A100 100 0 0 1 199.1 255.45 A86.6 86.6 0 0 1 199.1 88.55 Z"/>
+    <line class="tie" x1="199.1" y1="255.45" x2="199.1" y2="292"/>
+  </g>
+
+  <!-- API only -->
+  <g id="fig-1-api-only">
+    <circle class="other" cx="76" cy="144" r="8"/>
+    <circle class="other" cx="104" cy="144" r="8"/>
+    <circle class="other" cx="62" cy="172" r="8"/>
+    <circle class="other" cx="90" cy="172" r="8"/>
+    <circle class="other" cx="118" cy="172" r="8"/>
+    <circle class="other" cx="76" cy="200" r="8"/>
+    <circle class="other" cx="104" cy="200" r="8"/>
+  </g>
+  <!-- both -->
+  <g id="fig-1-both">
+    <circle class="both" cx="176" cy="116" r="8"/>
+    <circle class="both" cx="204" cy="116" r="8"/>
+    <circle class="both" cx="162" cy="144" r="8"/>
+    <circle class="both" cx="190" cy="144" r="8"/>
+    <circle class="both" cx="218" cy="144" r="8"/>
+  </g>
+  <!-- dashboard only -->
+  <g id="fig-1-dashboard-only">
+    <circle class="other" cx="276" cy="144" r="8"/>
+    <circle class="other" cx="262" cy="172" r="8"/>
+    <circle class="other" cx="290" cy="172" r="8"/>
+    <circle class="other" cx="276" cy="200" r="8"/>
+  </g>
+
+  <!-- the revenue: one bar of 88, its upper 44 solid -->
+  <g id="fig-1-revenue">
+    <rect class="other" x="175" y="292" width="48" height="88"/>
+    <rect class="both" x="175" y="292" width="48" height="44"/>
+  </g>
+
+  <text class="big" x="44" y="40">Twelve <tspan class="small">customers</tspan><tspan class="small" x="44" dy="18">use the API</tspan></text>
+  <text class="big" x="309" y="40" text-anchor="end">Nine<tspan class="small" x="309" dy="18">use the dashboard</tspan></text>
+  <text class="big five" x="190" y="186" text-anchor="middle">Five<tspan class="small" x="190" dy="18">use both</tspan></text>
+  <text class="big five" x="235" y="312">Half<tspan class="small" x="235" dy="18">of the revenue</tspan></text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 190" role="img"
+     aria-label="The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it." width="400" height="190">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- W=400 PAD=24; plot x 24..376; rule (5%) y=100; low level y~140; high level y~68; baseline y=176
+       crossings of the rule: spike 84.1 and 99.9; long crossing 206.7; span ends at 328 -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .dim   { fill: var(--muted-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .rule  { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .trace { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .hot   { fill: none; stroke: var(--error); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .span  { fill: none; stroke: var(--error); stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- decoration: baseline and the areas above the rule -->
+  <line x1="24" y1="176" x2="376" y2="176" style="stroke:var(--muted-line)"/>
+  <polygon points="84.1,100 88,62 96,62 99.9,100" fill-opacity="0.25" style="fill:var(--muted)"/>
+  <polygon points="206.7,100 212,70 240,66 270,72 300,67 328,70 376,68 376,100" fill-opacity="0.16" style="fill:var(--error)"/>
+
+  <!-- the limit -->
+  <line class="rule" x1="24" y1="100" x2="376" y2="100"/>
+  <text class="lbl" x="24" y="92" font-weight="700">5%</text>
+
+  <!-- the error rate over time -->
+  <polyline class="trace" points="24,142 50,138 80,140 88,62 96,62 104,140 130,137 160,141 190,138 200,138 206.7,100"/>
+  <polyline class="hot" points="206.7,100 212,70 240,66 270,72 300,67 328,70 376,68"/>
+  <text class="lbl dim" x="24" y="164">error rate</text>
+
+  <!-- the spike: over the rule, and back under it too soon -->
+  <text class="lbl dim" x="92" y="34" text-anchor="middle">shorter spike
+    <tspan x="92" dy="16">does not fire</tspan></text>
+
+  <!-- the span the rate must stay above the rule -->
+  <path class="span" d="M206.7 112 V120 H328 V112"/>
+  <text class="lbl err-i" x="267.4" y="138" text-anchor="middle">ten minutes</text>
+
+  <!-- the alert, at the end of the span -->
+  <line x1="328" y1="32" x2="328" y2="112" style="stroke:var(--error)" stroke-width="1.5"/>
+  <circle cx="328" cy="70" r="5" style="fill:var(--error); stroke:var(--surface)" stroke-width="2"/><!-- plotted point on the trace -->
+  <text class="lbl err-i" x="328" y="24" text-anchor="middle">alert fires</text>
+</svg>

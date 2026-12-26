@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 668 356" role="img"
+     aria-label="A failed step undoes the steps before it in reverse order: no courier means refund and then release, a declined card means release only, and both end as cancelled." width="668" height="356">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: a-reserved.B → a-charged.L | a-charged.B → a-no-courier.L | a-no-courier.R → a-refunded.B | a-refunded.R → a-released.B | a-released.R → cancelled.T | b-reserved.B → b-declined.L | b-declined.R → b-released.B | b-released.R → cancelled.B -->
+  <!-- constants: lanes x 8, width 528, height 48, pitch 54; bands start at y 8 and y 192;
+       node height 30, 9 below its lane's top; step width 88, failed step 120 and 104;
+       each next node stands 34 right of the port the edge leaves; edges end 3 short -->
+  <defs>
+    <style>
+      #fig-1 .lane  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .name  { font-size: 13px; font-weight: 700; }
+      #fig-1 .lbl   { font-size: 13px; text-anchor: middle; }
+      #fig-1 .step  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .fail  { fill: var(--error-zone); stroke: var(--error); stroke-width: 1.5; }
+      #fig-1 .undo  { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .end   { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+      #fig-1 .err-i { fill: var(--error-ink); font-size: 13px; font-weight: 700; }
+      #fig-1 .undo-i { fill: var(--info-ink); }
+      #fig-1 .end-i { font-weight: 700; }
+      #fig-1 .cross { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+      #fig-1 .fwd   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .back  { fill: none; stroke: var(--info); stroke-width: 2; }
+    </style>
+    <marker id="fig-1-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- lanes, upper band: the courier fails -->
+  <rect class="lane" x="8" y="8"   width="528" height="48" rx="6"/>
+  <rect class="lane" x="8" y="62"  width="528" height="48" rx="6"/>
+  <rect class="lane" x="8" y="116" width="528" height="48" rx="6"/>
+  <text class="name" x="20" y="32"  dy=".35em">stock</text>
+  <text class="name" x="20" y="86"  dy=".35em">card</text>
+  <text class="name" x="20" y="140" dy=".35em">courier</text>
+
+  <!-- lanes, lower band: the card fails -->
+  <rect class="lane" x="8" y="192" width="528" height="48" rx="6"/>
+  <rect class="lane" x="8" y="246" width="528" height="48" rx="6"/>
+  <rect class="lane" x="8" y="300" width="528" height="48" rx="6"/>
+  <text class="name" x="20" y="216" dy=".35em">stock</text>
+  <text class="name" x="20" y="270" dy=".35em">card</text>
+  <text class="name" x="20" y="324" dy=".35em">courier</text>
+
+  <!-- edges forward, and the two that end the order -->
+  <g class="fwd">
+    <path d="M136 47 V86 H167"    marker-end="url(#fig-1-fwd)"/>
+    <path d="M214 101 V140 H245"  marker-end="url(#fig-1-fwd)"/>
+    <path d="M524 32 H610 V106"   marker-end="url(#fig-1-fwd)"/>
+    <path d="M136 231 V270 H167"  marker-end="url(#fig-1-fwd)"/>
+    <path d="M352 216 H610 V142"  marker-end="url(#fig-1-fwd)"/>
+  </g>
+  <!-- edges back: the mirror of the edges forward -->
+  <g class="back">
+    <path d="M368 140 H402 V104"  marker-end="url(#fig-1-back)"/>
+    <path d="M446 86 H480 V50"    marker-end="url(#fig-1-back)"/>
+    <path d="M274 270 H308 V234"  marker-end="url(#fig-1-back)"/>
+  </g>
+
+  <!-- upper band: reserved, charged, no courier, then refunded and released -->
+  <rect class="step" data-name="a-reserved" x="92" y="17" width="88" height="30" rx="6"/>
+  <text class="lbl" x="136" y="32" dy=".35em">reserved</text>
+  <rect class="step" data-name="a-charged" x="170" y="71" width="88" height="30" rx="6"/>
+  <text class="lbl" x="214" y="86" dy=".35em">charged</text>
+  <rect class="fail" data-name="a-no-courier" x="248" y="125" width="120" height="30" rx="6"/>
+  <path class="cross" d="M261 135 l10 10 m0 -10 l-10 10"/>
+  <text class="err-i" x="281" y="140" dy=".35em">no courier</text>
+  <rect class="undo" data-name="a-refunded" x="358" y="71" width="88" height="30" rx="6"/>
+  <text class="lbl undo-i" x="402" y="86" dy=".35em">refunded</text>
+  <rect class="undo" data-name="a-released" x="436" y="17" width="88" height="30" rx="6"/>
+  <text class="lbl undo-i" x="480" y="32" dy=".35em">released</text>
+
+  <!-- lower band: reserved, declined, then released -->
+  <rect class="step" data-name="b-reserved" x="92" y="201" width="88" height="30" rx="6"/>
+  <text class="lbl" x="136" y="216" dy=".35em">reserved</text>
+  <rect class="fail" data-name="b-declined" x="170" y="255" width="104" height="30" rx="6"/>
+  <path class="cross" d="M183 265 l10 10 m0 -10 l-10 10"/>
+  <text class="err-i" x="203" y="270" dy=".35em">declined</text>
+  <rect class="undo" data-name="b-released" x="264" y="201" width="88" height="30" rx="6"/>
+  <text class="lbl undo-i" x="308" y="216" dy=".35em">released</text>
+
+  <!-- the one end of both bands, outside the lanes -->
+  <rect class="end" data-name="cancelled" x="560" y="109" width="100" height="30" rx="15"/>
+  <text class="lbl end-i" x="610" y="124" dy=".35em">cancelled</text>
+</svg>

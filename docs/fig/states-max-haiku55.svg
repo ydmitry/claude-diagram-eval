@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 192" role="img"
+     aria-label="An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery." width="400" height="192">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: draft.R → paid.L | paid.R → packed.L | packed.R → shipped.L | shipped.R → delivered.L | draft.B → cancelled.T | paid.B → cancelled.T | shipped.B → returned.T | delivered.B → returned.T -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .ok-z  { fill: var(--ok); stroke: var(--ok-line); }
+      #fig-1 .err-z { fill: var(--error); stroke: var(--error-line); }
+      #fig-1 .wall  { stroke: var(--text); stroke-width: 2.5; }
+      #fig-1 .rail  { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .state { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+      #fig-1 .box   { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration first: the two zones, and the wall at packed between them -->
+  <g class="decor">
+    <rect class="ok-z"  x="16"  y="24" width="136" height="88" fill-opacity="0.10"/>
+    <rect class="err-z" x="152" y="24" width="232" height="88" fill-opacity="0.10"/>
+    <line class="wall" x1="152" y1="20" x2="152" y2="116"/>
+  </g>
+
+  <!-- items: zone labels, the states on the rail, the two exits and their labels -->
+  <g class="items">
+    <text class="lbl ok-i"  x="84"  y="42" text-anchor="middle">can be cancelled</text>
+    <text class="lbl err-i" x="268" y="42" text-anchor="middle">no longer be cancelled</text>
+
+    <!-- states, each a 14-unit circle authored from its top-left corner (x = centre - 7, y = 85) -->
+    <rect class="state" data-name="draft"     x="33"  y="85" width="14" height="14" rx="7"/>
+    <rect class="state" data-name="paid"      x="97"  y="85" width="14" height="14" rx="7"/>
+    <rect class="state" data-name="packed"    x="193" y="85" width="14" height="14" rx="7"/>
+    <rect class="state" data-name="shipped"   x="255" y="85" width="14" height="14" rx="7"/>
+    <rect class="state" data-name="delivered" x="323" y="85" width="14" height="14" rx="7"/>
+    <text class="lbl" x="40"  y="76" text-anchor="middle">draft</text>
+    <text class="lbl" x="104" y="76" text-anchor="middle">paid</text>
+    <text class="lbl" x="200" y="76" text-anchor="middle">packed</text>
+    <text class="lbl" x="262" y="76" text-anchor="middle">shipped</text>
+    <text class="lbl" x="330" y="76" text-anchor="middle">delivered</text>
+
+    <!-- the order along the rail, left to right; the arrow into packed crosses the wall -->
+    <line class="rail" x1="47"  y1="92" x2="94"  y2="92" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="111" y1="92" x2="190" y2="92" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="207" y1="92" x2="252" y2="92" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="269" y1="92" x2="320" y2="92" marker-end="url(#fig-1-arrow)"/>
+
+    <!-- the exits: cancel only from the left of the wall, return only from the right -->
+    <line class="rail" x1="40"  y1="99" x2="40"  y2="147" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="104" y1="99" x2="104" y2="147" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="262" y1="99" x2="262" y2="147" marker-end="url(#fig-1-arrow)"/>
+    <line class="rail" x1="330" y1="99" x2="330" y2="147" marker-end="url(#fig-1-arrow)"/>
+    <rect class="box" data-name="cancelled" x="24"  y="150" width="88"  height="26" rx="6"/>
+    <text class="lbl" x="68"  y="163" dy=".35em" text-anchor="middle">cancelled</text>
+    <rect class="box" data-name="returned"  x="236" y="150" width="104" height="26" rx="6"/>
+    <text class="lbl" x="288" y="163" dy=".35em" text-anchor="middle">returned</text>
+    <text class="lbl" x="256" y="128" text-anchor="end">at the door</text>
+    <text class="lbl" x="337" y="126">within<tspan x="337" dy="14">30 days</tspan></text>
+  </g>
+</svg>

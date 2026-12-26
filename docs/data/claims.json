@@ -1,0 +1,439 @@
+[
+ {
+  "id": "alert",
+  "text": "The on-call engineer is paged by one rule on the checkout error rate.",
+  "claim": "The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it."
+ },
+ {
+  "id": "arabic",
+  "text": "يصل كل طلب إلى الزبون في اليوم نفسه.",
+  "claim": "يمر الطلب بثلاث مراحل: يستلمه المتجر، ثم يجهزه المخزن، ثم يوصله السائق.",
+  "details": [
+   "three steps",
+   "the shop (المتجر) is first",
+   "the warehouse (المخزن) is second",
+   "the driver (السائق) is third",
+   "the Arabic letters are joined and whole, not cut or reversed"
+  ],
+  "planted_false_statement": "the driver comes before the warehouse"
+ },
+ {
+  "id": "budget",
+  "text": "The kitchen renovation is finished and the bills are in.",
+  "claim": "The renovation was budgeted at 12,000 and came to 15,500; all of the overrun is plumbing, which cost 4,800 against the 1,300 planned."
+ },
+ {
+  "id": "cache",
+  "text": "Product pages are read far more often than they change.",
+  "claim": "A read asks the cache first; the database is asked only on a miss, and the answer is then written to the cache."
+ },
+ {
+  "id": "chores",
+  "text": "Four jobs are waiting for Saturday.",
+  "claim": "The tax form is urgent and important, the dentist important but not urgent, the parcel urgent but not important, and the shelf neither.",
+  "details": [
+   "two axes or two groupings: urgent and important",
+   "the tax form is urgent and important",
+   "the dentist is important and not urgent",
+   "the parcel is urgent and not important",
+   "the shelf is neither"
+  ],
+  "planted_false_statement": "the shelf is urgent"
+ },
+ {
+  "id": "climate",
+  "text": "The two cities were compared by the mean temperature of their coldest and warmest month.",
+  "claim": "Yakutsk swings from −39 degrees in January to 20 in July, while Singapore stays between 26 and 28 all year.",
+  "details": [
+   "Yakutsk at −39",
+   "Yakutsk at 20",
+   "Singapore at 26 and 28",
+   "both cities are on one scale",
+   "the span of Yakutsk is drawn many times longer than that of Singapore"
+  ],
+  "planted_false_statement": "the span of Yakutsk lies wholly above that of Singapore"
+ },
+ {
+  "id": "energy",
+  "text": "Of every 100 units of fuel burnt at the plant, 50 leave as heat in the river, 12 go up the chimney and 38 become electricity. Of those 38, the grid loses 3 and 35 reach homes. Of the 35, standby devices waste 7 and 28 do useful work.",
+  "claim": "Of every 100 units of fuel, 28 do useful work at home: 62 are lost at the plant, 3 on the grid and 7 on standby.",
+  "details": [
+   "the start of 100 units",
+   "3 lost on the grid",
+   "7 wasted on standby",
+   "28 do useful work, standing out",
+   "widths or lengths in proportion to the numbers",
+   "the three places of loss are told apart: plant, grid, home"
+  ],
+  "details_before_the_cut": [
+   "the start of 100 units",
+   "50 to the river",
+   "12 up the chimney",
+   "38 become electricity",
+   "3 lost on the grid",
+   "35 reach homes",
+   "7 wasted on standby",
+   "28 do useful work, standing out",
+   "widths or lengths in proportion to the numbers",
+   "the three places of loss are told apart: plant, grid, home"
+  ]
+ },
+ {
+  "id": "fields",
+  "text": "The app and the server were changed by two teams in the same week. The app sends `user_id`, `amount` and `currency`. The server reads `userId`, `amount` and `currency`.",
+  "claim": "The app sends `user_id` and the server reads `userId`, so that field is lost; `amount` and `currency` agree and arrive.",
+  "details": [
+   "user_id on the side of the app",
+   "userId on the side of the server",
+   "that pair is shown as not matching or lost",
+   "amount matches on both sides",
+   "currency matches on both sides"
+  ],
+  "planted_false_statement": "currency does not arrive"
+ },
+ {
+  "id": "flat",
+  "text": "The flat has five rooms: a hall, a living room, a kitchen, a bedroom and a bathroom.",
+  "claim": "The hall opens to the living room, the bedroom and the bathroom, but the kitchen can be reached only through the living room.",
+  "details": [
+   "five rooms are drawn and named",
+   "a way from the hall to the living room",
+   "a way from the hall to the bedroom",
+   "a way from the hall to the bathroom",
+   "a way from the living room to the kitchen"
+  ],
+  "planted_false_statement": "a door leads from the hall straight into the kitchen",
+  "left_out_as_ambiguous": [
+   "no way into the kitchen from any other room"
+  ]
+ },
+ {
+  "id": "genes",
+  "text": "Both parents carry the gene for the illness on one of their two copies and are healthy themselves.",
+  "claim": "When both parents carry the gene, each child has one chance in four of being ill, two in four of being a healthy carrier and one in four of not having the gene.",
+  "details": [
+   "four equal chances",
+   "one of four is ill",
+   "two of four are carriers",
+   "one of four has no gene",
+   "both parents are shown as carriers"
+  ],
+  "planted_false_statement": "half of the chances lead to an ill child"
+ },
+ {
+  "id": "heart",
+  "text": "The heart is two pumps side by side.",
+  "claim": "Blood runs in one closed loop: the right side of the heart sends it to the lungs, it returns to the left side, and the left side sends it round the body and back to the right.",
+  "details": [
+   "four stations: right side, lungs, left side, body",
+   "right side to lungs",
+   "lungs to left side",
+   "left side to body",
+   "body back to right side, so that the loop is closed"
+  ],
+  "planted_false_statement": "blood goes from the lungs to the right side of the heart"
+ },
+ {
+  "id": "hours",
+  "text": "The team logs where its hours go.",
+  "claim": "Of the 40 hours of the sprint, 22 went to planned work, 12 to incidents and 6 to meetings; incidents took more than twice the 5 hours planned for them."
+ },
+ {
+  "id": "kitchen",
+  "text": "The restaurant keeps cooked rice for the evening service.",
+  "claim": "Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours."
+ },
+ {
+  "id": "launch",
+  "text": "The launch is planned for the end of week 12. Design takes weeks 1 and 2. After design, the API takes weeks 3 to 6 and the mobile app weeks 3 to 5. Integration needs both and takes weeks 7 to 9. The security review needs the API and takes weeks 7 and 8. Launch preparation needs integration and the security review and takes weeks 10 to 12.",
+  "claim": "Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it.",
+  "details": [
+   "a scale of 12 weeks",
+   "the chain design, API, integration, launch preparation stands out",
+   "the one spare week of mobile is drawn",
+   "the one spare week of the security review is drawn",
+   "the launch at the end of week 12"
+  ],
+  "details_before_the_cut": [
+   "six pieces of work at their right weeks",
+   "a scale of 12 weeks",
+   "the chain design, API, integration, launch preparation stands out",
+   "the dependencies: design before API and mobile",
+   "integration waits for API and mobile",
+   "the security review waits for the API",
+   "launch preparation waits for integration and the security review",
+   "the one spare week of mobile is drawn",
+   "the one spare week of the security review is drawn",
+   "the launch at the end of week 12"
+  ]
+ },
+ {
+  "id": "light",
+  "text": "Distances in space are easier to grasp as the time light needs to cross them.",
+  "claim": "Sunlight reaches Earth in 8 minutes and Neptune in 4 hours, but the nearest star is 4 years away.",
+  "details": [
+   "Earth at 8 minutes",
+   "Neptune at 4 hours",
+   "the nearest star at 4 years",
+   "the star is drawn as far beyond the other two, or the scale is marked as broken or uneven"
+  ],
+  "planted_false_statement": "Neptune is farther away than the nearest star"
+ },
+ {
+  "id": "motion",
+  "text": "Ninety votes were cast on the motion.",
+  "claim": "The motion needed two thirds of the 90 votes, which is 60; it got 58 and failed by two."
+ },
+ {
+  "id": "museum",
+  "text": "The month had 30 days and began on a Monday, so it had five Mondays: 1, 8, 15, 22 and 29. The museum is always closed on Mondays.",
+  "claim": "The museum was closed on 8 of the month's 30 days: the five Mondays, and the 10th to the 12th because of the flood.",
+  "details": [
+   "30 days",
+   "8 closed days are drawn apart from the open ones",
+   "the five Mondays are closed",
+   "the 10th, 11th and 12th are closed",
+   "the flood days are told apart from the Mondays"
+  ],
+  "planted_false_statement": "the museum was closed on the 9th"
+ },
+ {
+  "id": "network",
+  "text": "The system has three zones. The public zone holds the load balancer and the bastion. The private zone holds the web app, the worker and the queue. The data zone holds the database and the file store.\n\nTraffic from the internet reaches only the load balancer, which passes it to the web app. The web app reads and writes the database and puts jobs on the queue. The worker takes jobs from the queue and writes to the file store. An administrator enters through the bastion and reaches the database from there. Nothing in the public zone except the bastion can reach the data zone.",
+  "claim": "Two paths lead from outside to the database: users pass the load balancer and the web app, and an administrator passes the bastion; the load balancer itself cannot reach the data zone.",
+  "details": [
+   "internet to load balancer to web app",
+   "web app to database",
+   "administrator to bastion to database",
+   "the load balancer cannot reach the data zone",
+   "the two paths to the database stand out from the rest"
+  ],
+  "details_before_the_cut": [
+   "three zones, named, each with its own members",
+   "internet to load balancer to web app",
+   "web app to database",
+   "web app to queue to worker",
+   "worker to file store",
+   "administrator to bastion to database",
+   "the load balancer cannot reach the data zone",
+   "the two paths to the database stand out from the rest"
+  ]
+ },
+ {
+  "id": "org",
+  "text": "Engineering was reorganised in the spring.",
+  "claim": "Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly."
+ },
+ {
+  "id": "outage",
+  "text": "The release went out at 09:00 and the error rate began to climb from 1%. It was 8% at 09:05 and 14% at 09:12, when the alert fired. At 09:20 the team rolled back the payment service, which was the wrong one, and the rate stayed at 15%. At 09:41 they found the real cause, a config flag. The flag was turned off at 09:46, and at 09:50 the rate was back at 1%.",
+  "claim": "Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41.",
+  "details": [
+   "the release at 09:00",
+   "the rollback of the wrong service at 09:20",
+   "the cause found at 09:41",
+   "the stretch of 21 minutes is marked",
+   "the whole of 50 minutes is marked"
+  ],
+  "details_before_the_cut": [
+   "a time axis from 09:00 to 09:50 in true proportion",
+   "the error rate as a curve or levels: 1%, 8%, 14%, 15%, back to 1%",
+   "the release at 09:00",
+   "the alert at 09:12",
+   "the rollback of the wrong service at 09:20",
+   "the rate does not fall after the rollback",
+   "the cause found at 09:41",
+   "the flag turned off at 09:46",
+   "the stretch of 21 minutes is marked",
+   "the whole of 50 minutes is marked"
+  ]
+ },
+ {
+  "id": "overlap",
+  "text": "Sales looked at which customers use which product.",
+  "claim": "Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue."
+ },
+ {
+  "id": "ranks",
+  "text": "The league counted away goals double from this season on. Last season's order was Alba, Boreas, Corvus, Delta, Echo.",
+  "claim": "Echo rose from fifth to first, and each of the other four, Alba, Boreas, Corvus and Delta, fell one place.",
+  "details": [
+   "the order before: Alba, Boreas, Corvus, Delta, Echo",
+   "the order after: Echo, Alba, Boreas, Corvus, Delta",
+   "Echo's move from fifth to first stands out",
+   "each of the other four is seen to fall by one place"
+  ],
+  "planted_false_statement": "Alba kept its place"
+ },
+ {
+  "id": "refund",
+  "text": "The shop's rule for a returned item depends on two questions.",
+  "claim": "An unopened item gets the money back within 14 days and a voucher after that; an opened one gets a repair if it is faulty and nothing if it is not.",
+  "details": [
+   "the split between unopened and opened",
+   "unopened within 14 days leads to the money back",
+   "unopened after 14 days leads to a voucher",
+   "opened and faulty leads to a repair",
+   "opened and not faulty leads to nothing"
+  ],
+  "planted_false_statement": "an opened item can get a voucher"
+ },
+ {
+  "id": "rhythm",
+  "text": "The exercise is counted in bars of six beats and trains the hands to work apart.",
+  "claim": "In a bar of six beats the right hand strikes on 1, 3 and 5 and the left on 1 and 4, so the hands meet only on beat 1.",
+  "details": [
+   "six beats in order",
+   "the right hand strikes on 1, 3 and 5 and nowhere else",
+   "the left hand strikes on 1 and 4 and nowhere else",
+   "beat 1 is marked as the one where both strike"
+  ],
+  "planted_false_statement": "both hands strike on beat 4"
+ },
+ {
+  "id": "runway",
+  "text": "Revenue and costs by quarter, in thousands:\n\n| Quarter | Revenue | Costs |\n|---|---|---|\n| Q1 | 20 | 45 |\n| Q2 | 24 | 48 |\n| Q3 | 30 | 52 |\n| Q4 | 37 | 54 |\n| Q5 | 46 | 55 |\n| Q6 | 58 | 56 |\n| Q7 | 70 | 60 |\n| Q8 | 85 | 64 |\n\nThe first five quarters lost 97 in all. The next three earned 33.",
+  "claim": "Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that.",
+  "details": [
+   "the crossing at Q6 is marked",
+   "58 and 56 are given",
+   "the loss area or amount before Q6 is shown",
+   "the gain area or amount after Q6 is shown",
+   "33 against 97 can be compared by size"
+  ],
+  "details_before_the_cut": [
+   "revenue over eight quarters with the right rise",
+   "costs over eight quarters with the right rise",
+   "the two series are told apart by label",
+   "the crossing at Q6 is marked",
+   "58 and 56 are given",
+   "the loss area or amount before Q6 is shown",
+   "the gain area or amount after Q6 is shown",
+   "33 against 97 can be compared by size"
+  ]
+ },
+ {
+  "id": "saga",
+  "text": "An order runs through three services in order: stock is reserved, the card is charged, a courier is booked. Each step has an undo: stock is released, the card is refunded.\n\nWhen the card is declined, only the stock is released. When no courier is found, the card is refunded first and the stock is released after it. Either way the order ends as cancelled. When all three steps succeed, the order ends as confirmed.",
+  "claim": "A failed step undoes the steps before it in reverse order: no courier means refund and then release, a declined card means release only, and both end as cancelled.",
+  "details": [
+   "a declined card leads to releasing the stock",
+   "a declined card does not lead to a refund",
+   "no courier leads to the refund",
+   "the refund comes before the release",
+   "both failures end as cancelled"
+  ],
+  "details_before_the_cut": [
+   "the three steps in order: reserve stock, charge card, book courier",
+   "success ends as confirmed",
+   "a declined card leads to releasing the stock",
+   "a declined card does not lead to a refund",
+   "no courier leads to the refund",
+   "the refund comes before the release",
+   "both failures end as cancelled",
+   "each undo is tied to the step it undoes"
+  ]
+ },
+ {
+  "id": "schedule",
+  "text": "The redesign is planned over six weeks.",
+  "claim": "Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6."
+ },
+ {
+  "id": "screening",
+  "text": "A screening test was given to 1,000 people. Ten of them have the illness, and the test finds 9 of those 10. Of the 990 healthy people it also flags 89.",
+  "claim": "Of the 98 people the test flags, only 9 are ill; the other 89 are healthy.",
+  "details": [
+   "98 people are flagged",
+   "9 of the flagged are ill",
+   "89 of the flagged are healthy",
+   "the ill are drawn as a small share of the flagged, about a tenth"
+  ],
+  "planted_false_statement": "most of the flagged people are ill"
+ },
+ {
+  "id": "seasons",
+  "text": "Many people think summer comes when the Earth is nearest the Sun.",
+  "claim": "The Earth's axis keeps the same tilt all year: in June the north leans toward the Sun, in December, on the other side of the orbit, it leans away.",
+  "details": [
+   "the Sun with the Earth on two opposite sides of it",
+   "June and December are told apart",
+   "the axis is tilted the same way in both places",
+   "in June the northern end leans toward the Sun",
+   "in December the northern end leans away from the Sun"
+  ],
+  "planted_false_statement": "the axis swings over to the other side between June and December"
+ },
+ {
+  "id": "signin",
+  "text": "Signing in with an outside account involves the browser, the app server, the identity provider and the API.\n\n1. The browser asks the app server to sign in.\n2. The app server sends the browser to the identity provider.\n3. The user types the password at the identity provider.\n4. The identity provider gives the browser a one-time code.\n5. The browser hands the code to the app server.\n6. The app server trades the code and its secret for a token at the identity provider.\n7. The app server calls the API with the token.\n\nThe browser never holds the token.",
+  "claim": "The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API.",
+  "details": [
+   "the password goes to the identity provider",
+   "the one-time code goes from the identity provider to the browser",
+   "the browser hands the code to the app server",
+   "the app server trades the code for the token at the identity provider",
+   "the app server calls the API with the token",
+   "it is shown that the browser never holds the token"
+  ],
+  "details_before_the_cut": [
+   "four parties: browser, app server, identity provider, API",
+   "the order of the steps can be followed from start to end",
+   "the password goes to the identity provider",
+   "the one-time code goes from the identity provider to the browser",
+   "the browser hands the code to the app server",
+   "the app server trades the code for the token at the identity provider",
+   "the app server calls the API with the token",
+   "it is shown that the browser never holds the token"
+  ]
+ },
+ {
+  "id": "spending",
+  "text": "The couple looked back at the year. They kept no exact figures.",
+  "claim": "Most of the money went to rent; food and travel shared what was left, food taking the larger part of it.",
+  "details": [
+   "rent is the largest part, more than half",
+   "food is larger than travel",
+   "all three parts belong to one whole",
+   "no number or percentage is written"
+  ],
+  "planted_false_statement": "travel is larger than food"
+ },
+ {
+  "id": "states",
+  "text": "A parcel order is in one of seven states. It starts as a draft and becomes paid, then packed, then shipped, then delivered. A draft or a paid order can be cancelled. Once it is packed it can no longer be cancelled. A delivered order can be returned within 30 days, and a returned order is refunded. A shipped order that is refused at the door also becomes returned.",
+  "claim": "An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery.",
+  "details": [
+   "cancelled can be reached from draft",
+   "cancelled can be reached from paid",
+   "the border at packed after which there is no cancelling",
+   "returned from delivered",
+   "within 30 days on that path",
+   "returned from shipped, refused at the door"
+  ],
+  "details_before_the_cut": [
+   "the main path: draft, paid, packed, shipped, delivered, in order",
+   "cancelled can be reached from draft",
+   "cancelled can be reached from paid",
+   "the border at packed after which there is no cancelling",
+   "returned from delivered",
+   "within 30 days on that path",
+   "returned from shipped, refused at the door",
+   "the refund after the return"
+  ]
+ },
+ {
+  "id": "water",
+  "text": "Міська водоканальна служба порахувала, куди дівається вода, яку вона бере з річки.",
+  "claim": "Із кожних 10 літрів води з річки до крана доходять 7: ще 2 губляться в трубах, а 1 іде на промивання фільтрів.",
+  "details": [
+   "the whole of 10 litres",
+   "7 reach the tap (до крана)",
+   "2 are lost in the pipes (у трубах)",
+   "1 goes to washing the filters (фільтри)",
+   "the sizes are in proportion 7, 2 and 1",
+   "the labels are in Ukrainian"
+  ],
+  "planted_false_statement": "more water is lost in the pipes than reaches the tap"
+ }
+]

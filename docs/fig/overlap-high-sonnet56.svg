@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 212" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="400" height="212">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 14px; }
+      #fig-1 .key  { font-size: 14px; font-weight: 700; fill: var(--info-ink); }
+      #fig-1 .one  { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .both { fill: var(--info); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .span { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <text class="lbl" x="18" y="20">Twelve use the API</text>
+  <path class="span" d="M18 38 V30 H290 V38"/>
+  <g>
+    <rect class="one" x="18" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="41" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="64" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="87" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="110" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="133" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="156" y="44" width="19" height="28" rx="3"/>
+    <rect class="both" x="179" y="44" width="19" height="28" rx="3"/>
+    <rect class="both" x="202" y="44" width="19" height="28" rx="3"/>
+    <rect class="both" x="225" y="44" width="19" height="28" rx="3"/>
+    <rect class="both" x="248" y="44" width="19" height="28" rx="3"/>
+    <rect class="both" x="271" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="294" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="317" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="340" y="44" width="19" height="28" rx="3"/>
+    <rect class="one" x="363" y="44" width="19" height="28" rx="3"/>
+  </g>
+  <path class="span" d="M179 78 V86 H382 V78"/>
+  <text class="lbl" x="382" y="106" text-anchor="end">nine use the dashboard</text>
+
+  <text class="key" x="18" y="146">five use both</text>
+  <rect x="18" y="156" width="364" height="22" rx="3" style="fill:var(--bg); stroke:var(--muted-line)"/>
+  <rect x="18" y="156" width="182" height="22" rx="3" style="fill:var(--info)"/>
+  <text class="key" x="18" y="198">half of the revenue</text>
+</svg>

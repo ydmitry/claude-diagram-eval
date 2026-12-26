@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 360 196" role="img"
+     aria-label="Echo rose from fifth to first, and each of the other four, Alba, Boreas, Corvus and Delta, fell one place." width="360" height="196">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text { font-size: 12px; }
+      #fig-1 .head { font-weight: 700; fill: var(--text-dim); }
+      #fig-1 .rank { fill: var(--text-dim); }
+      #fig-1 .rest { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .rest-d { fill: var(--muted); }
+      #fig-1 .rest-t { fill: var(--muted-ink); }
+      #fig-1 .lead { stroke: var(--info); stroke-width: 3; stroke-linecap: round; }
+      #fig-1 .lead-d { fill: var(--info); }
+      #fig-1 .lead-t { fill: var(--info-ink); font-weight: 700; }
+    </style>
+  </defs>
+  <!-- columns x 132 and 252; rows y = 52 + 30*i, i = 0..4; H = 172 + 24 -->
+  <text class="head" x="132" y="24" text-anchor="end">Last season</text>
+  <text class="head" x="252" y="24">this season</text>
+  <text class="rank" x="16" y="52" dy=".35em">first</text>
+  <text class="rank" x="16" y="172" dy=".35em">fifth</text>
+
+  <!-- the other four: each one row down -->
+  <line class="rest" x1="132" y1="52" x2="252" y2="82"/>
+  <line class="rest" x1="132" y1="82" x2="252" y2="112"/>
+  <line class="rest" x1="132" y1="112" x2="252" y2="142"/>
+  <line class="rest" x1="132" y1="142" x2="252" y2="172"/>
+  <circle class="rest-d" cx="132" cy="52" r="3"/><circle class="rest-d" cx="252" cy="82" r="3"/>
+  <circle class="rest-d" cx="132" cy="82" r="3"/><circle class="rest-d" cx="252" cy="112" r="3"/>
+  <circle class="rest-d" cx="132" cy="112" r="3"/><circle class="rest-d" cx="252" cy="142" r="3"/>
+  <circle class="rest-d" cx="132" cy="142" r="3"/><circle class="rest-d" cx="252" cy="172" r="3"/>
+  <text class="rest-t" x="120" y="52" dy=".35em" text-anchor="end">Alba</text>
+  <text class="rest-t" x="120" y="82" dy=".35em" text-anchor="end">Boreas</text>
+  <text class="rest-t" x="120" y="112" dy=".35em" text-anchor="end">Corvus</text>
+  <text class="rest-t" x="120" y="142" dy=".35em" text-anchor="end">Delta</text>
+  <text class="rest-t" x="264" y="82" dy=".35em">Alba</text>
+  <text class="rest-t" x="264" y="112" dy=".35em">Boreas</text>
+  <text class="rest-t" x="264" y="142" dy=".35em">Corvus</text>
+  <text class="rest-t" x="264" y="172" dy=".35em">Delta</text>
+
+  <!-- Echo: fifth to first, the one marked line, drawn last so it crosses on top -->
+  <line class="lead" x1="132" y1="172" x2="252" y2="52"/>
+  <circle class="lead-d" cx="132" cy="172" r="4.5"/><circle class="lead-d" cx="252" cy="52" r="4.5"/>
+  <text class="lead-t" x="120" y="172" dy=".35em" text-anchor="end">Echo</text>
+  <text class="lead-t" x="264" y="52" dy=".35em">Echo</text>
+</svg>

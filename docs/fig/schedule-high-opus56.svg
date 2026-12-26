@@ -1,0 +1,96 @@
+<!-- scale: 60 units a week from x=20, so week 1 is 20 to 80, week 3 ends at 200, week 6 ends at 380 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 204" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="400" height="204">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: design.R → frontend.T -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .name  { font-size: 13px; font-weight: 700; fill: var(--bg); }
+      #fig-1 .dim   { fill: var(--muted-ink); }
+      #fig-1 .chain { fill: var(--info); }
+      #fig-1 .side  { fill: var(--muted); }
+      #fig-1 .guide { stroke: var(--muted-line); stroke-width: 1.5; }
+      #fig-1 .slot  { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- the weeks: one axis, a tick at each boundary; start, end of design and end of all run down to their bars -->
+  <path class="guide" fill="none" d="M20 36 H380 M80 36 V42 M140 36 V42 M260 36 V42 M320 36 V42"/>
+  <line class="guide" x1="20" y1="36" x2="20" y2="128"/>
+  <line class="guide" x1="200" y1="36" x2="200" y2="104"/>
+  <line class="guide" x1="380" y1="36" x2="380" y2="188"/>
+  <text class="lbl dim" x="50" y="26" text-anchor="middle">week 1</text>
+  <text class="lbl dim" x="170" y="26" text-anchor="middle">week 3</text>
+  <text class="lbl dim" x="350" y="26" text-anchor="middle">week 6</text>
+
+  <rect class="side" data-name="backend" x="20" y="54" width="360" height="32" rx="4"/>
+  <text class="name" x="32" y="70" dy=".35em">backend</text>
+
+  <rect class="chain" data-name="design" x="20" y="98" width="180" height="32" rx="4"/>
+  <text class="name" x="32" y="114" dy=".35em">design</text>
+  <text class="lbl" x="226" y="114" dy=".35em">done</text>
+
+  <!-- the start that is ruled out: an empty slot with a cross -->
+  <rect class="slot" x="20" y="156" width="172" height="32" rx="4"/>
+  <path d="M33 167 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--muted)" stroke-width="2.2" stroke-linecap="round"/>
+  <text class="lbl dim" x="54" y="172" dy=".35em">cannot start</text>
+
+  <rect class="chain" data-name="frontend" x="200" y="156" width="180" height="32" rx="4"/>
+  <text class="name" x="212" y="172" dy=".35em">frontend</text>
+
+  <path d="M200 114 H216 V153" fill="none" style="stroke:var(--info)" stroke-width="2" marker-end="url(#fig-1-arrow)"/>
+</svg>

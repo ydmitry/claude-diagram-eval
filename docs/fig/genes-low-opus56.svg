@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 322" role="img"
+     aria-label="When both parents carry the gene, each child has one chance in four of being ill, two in four of being a healthy carrier and one in four of not having the gene." width="400" height="322">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .link { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .well { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .ill { fill: var(--error-zone); stroke: var(--error); stroke-width: 2.5; }
+      #fig-1 .gene { fill: var(--text); stroke: var(--text); stroke-width: 1.5; }
+      #fig-1 .none { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .lbl { font-size: 13px; text-anchor: middle; }
+      #fig-1 .num { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      #fig-1 .err { fill: var(--error-ink); }
+    </style>
+  </defs>
+
+  <!-- descent lines: parents joined, then one drop to each child -->
+  <path class="link" d="M178 90 H222 M200 90 V140 M62 152 V140 H338 V152 M154 140 V152 M246 140 V152"/>
+
+  <!-- a person: head 24 wide, body 48 x 52, two copies inside; a filled copy has the gene -->
+  <text class="lbl" x="200" y="24">parents</text>
+  <g>
+    <circle class="well" cx="154" cy="48" r="12"/>
+    <rect class="well" x="130" y="64" width="48" height="52" rx="14"/>
+    <rect class="gene" x="140" y="74" width="10" height="32" rx="5"/>
+    <rect class="none" x="158" y="74" width="10" height="32" rx="5"/>
+  </g>
+  <g>
+    <circle class="well" cx="246" cy="48" r="12"/>
+    <rect class="well" x="222" y="64" width="48" height="52" rx="14"/>
+    <rect class="none" x="232" y="74" width="10" height="32" rx="5"/>
+    <rect class="gene" x="250" y="74" width="10" height="32" rx="5"/>
+  </g>
+
+  <!-- pointer from the word to the filled copy -->
+  <line class="link" x1="102" y1="90" x2="139" y2="90"/>
+  <text class="lbl" x="82" y="94">gene</text>
+  <text class="lbl" x="338" y="130">each child</text>
+
+  <!-- the four equally likely children, 92 apart -->
+  <g>
+    <circle class="ill" cx="62" cy="168" r="12"/>
+    <rect class="ill" x="38" y="184" width="48" height="52" rx="14"/>
+    <rect class="gene" x="48" y="194" width="10" height="32" rx="5"/>
+    <rect class="gene" x="66" y="194" width="10" height="32" rx="5"/>
+  </g>
+  <g>
+    <circle class="well" cx="154" cy="168" r="12"/>
+    <rect class="well" x="130" y="184" width="48" height="52" rx="14"/>
+    <rect class="gene" x="140" y="194" width="10" height="32" rx="5"/>
+    <rect class="none" x="158" y="194" width="10" height="32" rx="5"/>
+  </g>
+  <g>
+    <circle class="well" cx="246" cy="168" r="12"/>
+    <rect class="well" x="222" y="184" width="48" height="52" rx="14"/>
+    <rect class="none" x="232" y="194" width="10" height="32" rx="5"/>
+    <rect class="gene" x="250" y="194" width="10" height="32" rx="5"/>
+  </g>
+  <g>
+    <circle class="well" cx="338" cy="168" r="12"/>
+    <rect class="well" x="314" y="184" width="48" height="52" rx="14"/>
+    <rect class="none" x="324" y="194" width="10" height="32" rx="5"/>
+    <rect class="none" x="342" y="194" width="10" height="32" rx="5"/>
+  </g>
+
+  <!-- brackets: one, two and one of the four -->
+  <path class="link" d="M32 246 V252 H92 V246 M124 246 V252 H276 V246 M308 246 V252 H368 V246"/>
+  <text class="lbl err" x="62" y="274"><tspan class="num">one in four</tspan> <tspan x="62" dy="18">ill</tspan></text>
+  <text class="lbl" x="200" y="274"><tspan class="num">two in four</tspan> <tspan x="200" dy="18">healthy carrier</tspan></text>
+  <text class="lbl" x="338" y="274"><tspan class="num">one in four</tspan> <tspan x="338" dy="18">not having</tspan> <tspan x="338" dy="16">the gene</tspan></text>
+</svg>

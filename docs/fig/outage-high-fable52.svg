@@ -1,0 +1,94 @@
+<!-- 50 minutes on a 320-wide track from x=40: 6.4 units a minute.
+     09:00 at 40, 09:20 at 40 + 128 = 168, 09:41 at 40 + 262.4 = 302.4, 09:50 at 360.
+     The band of 21 minutes is 134.4 wide, its middle at 235.2.
+     Bands: span labels y 22, track y 34 to 50, ticks to 58, date labels y 74 and 91, H = 104 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 104" role="img"
+     aria-label="Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41." width="400" height="104">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text    { font-size: 13px; }
+      #fig-1 .frame  { fill: var(--muted-ink); }
+      #fig-1 .lost   { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .track  { fill: var(--error); fill-opacity: .18; stroke: var(--error-line); }
+      #fig-1 .tick   { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .bound  { stroke: var(--error); stroke-width: 2.5; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="1.5" y1="0" x2="1.5" y2="6" style="stroke:var(--error); stroke-width:3"/>
+    </pattern>
+  </defs>
+
+  <!-- the spans: the whole above its start, the lost part above its band -->
+  <text class="frame" x="40" y="22">50 minutes</text>
+  <text class="lost" x="235.2" y="22" text-anchor="middle">21 minutes</text>
+
+  <!-- the track is the 50 minutes with errors; the hatched band is the 21 of them -->
+  <rect class="track" x="40" y="34" width="320" height="16" rx="3" data-value="50"/>
+  <rect x="168" y="34" width="134.4" height="16" data-value="21" style="fill:url(#fig-1-hatch)"/>
+
+  <!-- the start and the end: small ticks -->
+  <line class="tick" x1="40" y1="50" x2="40" y2="58"/>
+  <line class="tick" x1="360" y1="50" x2="360" y2="58"/>
+  <!-- the two dates of the claim: one heavier line each, across the track -->
+  <line class="bound" x1="168" y1="28" x2="168" y2="58" data-value="20"/>
+  <line class="bound" x1="302.4" y1="28" x2="302.4" y2="58" data-value="41"/>
+
+  <text class="frame" x="40" y="74" text-anchor="middle">09:00
+    <tspan x="40" dy="17">release</tspan></text>
+  <text class="lost" x="168" y="74" text-anchor="middle">09:20
+    <tspan x="168" dy="17">wrong service</tspan></text>
+  <text class="lost" x="302.4" y="74" text-anchor="middle">09:41
+    <tspan x="302.4" dy="17">config flag</tspan></text>
+  <text class="frame" x="360" y="74" text-anchor="middle">09:50</text>
+</svg>

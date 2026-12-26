@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 240" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="400" height="240">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- no arrows. Sets: circle API (cx 140, cy 110, r 80), circle dashboard (cx 260, cy 110, r 80).
+       Overlap lens: top (200, 57.1), bottom (200, 162.9), the two arcs of r 80. -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-family: var(--font-body); font-size: 12px; fill: var(--text); }
+      #fig-1 .big  { font-family: var(--font-body); font-size: 14px; font-weight: 700; fill: var(--text); }
+      #fig-1 .set  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .both { fill: var(--info); fill-opacity: 0.35; stroke: none; }
+    </style>
+  </defs>
+
+  <!-- the two sets: outlines only, so the overlap is the one filled region -->
+  <circle class="set" cx="140" cy="110" r="80"/>
+  <circle class="set" cx="260" cy="110" r="80"/>
+
+  <!-- the overlap: the 5 who use both -->
+  <path class="both" d="M200 57.1 A80 80 0 0 1 200 162.9 A80 80 0 0 1 200 57.1 Z"/>
+
+  <text class="lbl" x="140" y="22" text-anchor="middle">API 12</text>
+  <text class="lbl" x="260" y="22" text-anchor="middle">dashboard 9</text>
+  <text class="big" x="200" y="115" text-anchor="middle">5</text>
+
+  <!-- pointer from the lens to the sentence under it (no arrow: it marks, it does not flow) -->
+  <line x1="200" y1="164" x2="200" y2="206" style="stroke:var(--muted)" stroke-width="1"/>
+  <text class="lbl" x="200" y="226" text-anchor="middle">those five bring half of the revenue</text>
+</svg>

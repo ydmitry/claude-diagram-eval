@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 204" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="204">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .card  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .group { fill: none; stroke: var(--muted-line); stroke-dasharray: 4 4; }
+      #fig-1 .rep   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .solo  { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .solo-l { fill: none; stroke: var(--info); stroke-width: 2; }
+      #fig-1 .solo-i { fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .dim   { fill: var(--text-dim); }
+    </style>
+  </defs>
+
+  <!-- reporting lines first, under the boxes. An org chart: lines, no arrows -->
+  <g>
+    <rect class="group" x="16" y="96" width="264" height="92" rx="10"/>
+    <!-- head.B (200,52) down to the bus at y 74, then a drop to each team's top -->
+    <path class="rep" d="M200 52 V74 M60 74 H236 M60 74 V112 M148 74 V112 M236 74 V112"/>
+    <!-- the direct line: head.R (280,34) across, past the group, down to the engineer's top -->
+    <path class="solo-l" d="M280 34 H344 V112"/>
+  </g>
+
+  <g>
+    <rect class="card" data-name="head" x="120" y="16" width="160" height="36" rx="8"/>
+    <text class="lbl" x="200" y="34" dy=".35em" text-anchor="middle" font-weight="700">head of engineering</text>
+
+    <rect class="card" x="28"  y="112" width="64" height="40" rx="8"/>
+    <rect class="card" x="116" y="112" width="64" height="40" rx="8"/>
+    <rect class="card" x="204" y="112" width="64" height="40" rx="8"/>
+    <text class="lbl dim" x="148" y="174" text-anchor="middle">Three teams</text>
+
+    <rect class="solo" data-name="security" x="304" y="112" width="80" height="40" rx="8"/>
+    <text class="lbl solo-i" x="344" y="129" text-anchor="middle">security<tspan x="344" dy="15">engineer</tspan></text>
+  </g>
+</svg>

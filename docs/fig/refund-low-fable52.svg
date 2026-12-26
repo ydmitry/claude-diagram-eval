@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 248" role="img"
+     aria-label="An unopened item gets the money back within 14 days and a voucher after that; an opened one gets a repair if it is faulty and nothing if it is not." width="400" height="248">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: unopened.R → money.L | unopened.R → voucher.L | opened.R → repair.L | opened.R → nothing.L -->
+  <defs>
+    <style>
+      #fig-1 .node { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .out  { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+      #fig-1 .none { fill: var(--error-zone); stroke: var(--error-line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      #fig-1 .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .name { font-size: 13px; font-weight: 600; text-anchor: middle; }
+      #fig-1 .res  { font-size: 13px; text-anchor: middle; }
+      #fig-1 .cond { font-size: 12px; fill: var(--text-dim); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration: the divider between the two answers to the first question -->
+  <line x1="16" y1="124" x2="384" y2="124" style="stroke:var(--muted-line)" stroke-dasharray="4 4"/>
+
+  <!-- each fork leaves the right port, turns at x 130 and stops 3 short of the outcome -->
+  <path class="edge" d="M106 64 H130 V34 H281" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M106 64 H130 V94 H281" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M106 184 H130 V154 H281" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M106 184 H130 V214 H281" marker-end="url(#fig-1-arrow)"/>
+
+  <text class="cond" x="142" y="27">within 14 days</text>
+  <text class="cond" x="142" y="87">after that</text>
+  <text class="cond" x="142" y="147">faulty</text>
+  <text class="cond" x="142" y="207">not faulty</text>
+
+  <!-- first question -->
+  <rect class="node" data-name="unopened" x="16" y="46" width="90" height="36" rx="8"/>
+  <text class="name" x="61" y="64" dy=".35em">unopened</text>
+  <rect class="node" data-name="opened" x="16" y="166" width="90" height="36" rx="8"/>
+  <text class="name" x="61" y="184" dy=".35em">opened</text>
+
+  <!-- outcomes -->
+  <rect class="out" data-name="money" x="284" y="16" width="100" height="36" rx="8"/>
+  <text class="res" x="334" y="34" dy=".35em">money back</text>
+  <rect class="out" data-name="voucher" x="284" y="76" width="100" height="36" rx="8"/>
+  <text class="res" x="334" y="94" dy=".35em">voucher</text>
+  <rect class="out" data-name="repair" x="284" y="136" width="100" height="36" rx="8"/>
+  <text class="res" x="334" y="154" dy=".35em">repair</text>
+  <rect class="none" data-name="nothing" x="284" y="196" width="100" height="36" rx="8"/>
+  <path d="M302 209 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--error)" stroke-width="2.2" stroke-linecap="round"/>
+  <text class="res err-i" x="344" y="214" dy=".35em">nothing</text>
+</svg>

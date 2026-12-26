@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 320" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="400" height="320">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .head { font-size: 13px; font-weight: 700; }
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .set  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .lens { fill: var(--info); fill-opacity: .14; }
+      #fig-1 .one  { fill: var(--muted); }
+      #fig-1 .both { fill: var(--info); }
+      #fig-1 .ink  { fill: var(--info-ink); }
+      #fig-1 .lead { stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+    </style>
+  </defs>
+  <!-- two sets: r 84, centres 142 and 258 at y 130; they cross at x 200, y 69.2 and 190.8 -->
+  <path class="lens" d="M200 69.2 A84 84 0 0 1 200 190.8 A84 84 0 0 1 200 69.2 z"/>
+  <circle class="set" cx="142" cy="130" r="84"/>
+  <circle class="set" cx="258" cy="130" r="84"/>
+  <text class="head" x="142" y="32" text-anchor="middle">API</text>
+  <text class="head" x="258" y="32" text-anchor="middle">dashboard</text>
+
+  <!-- API: twelve dots, five of them in the overlap -->
+  <g>
+    <circle class="one" cx="101" cy="104" r="7"/>
+    <circle class="one" cx="127" cy="104" r="7"/>
+    <circle class="one" cx="88" cy="130" r="7"/>
+    <circle class="one" cx="114" cy="130" r="7"/>
+    <circle class="one" cx="140" cy="130" r="7"/>
+    <circle class="one" cx="101" cy="156" r="7"/>
+    <circle class="one" cx="127" cy="156" r="7"/>
+    <circle class="both" cx="189" cy="108" r="7"/>
+    <circle class="both" cx="211" cy="108" r="7"/>
+    <circle class="both" cx="200" cy="130" r="7"/>
+    <circle class="both" cx="189" cy="152" r="7"/>
+    <circle class="both" cx="211" cy="152" r="7"/>
+  </g>
+  <!-- dashboard only: the four that with the five make nine -->
+  <g>
+    <circle class="one" cx="286" cy="117" r="7"/>
+    <circle class="one" cx="312" cy="117" r="7"/>
+    <circle class="one" cx="286" cy="143" r="7"/>
+    <circle class="one" cx="312" cy="143" r="7"/>
+  </g>
+
+  <line class="lead" x1="200" y1="196" x2="200" y2="222"/>
+  <text class="lbl ink" x="200" y="240" text-anchor="middle">five use both</text>
+
+  <text class="lbl ink" x="40" y="274">those five bring half of the revenue</text>
+  <rect class="track" x="40" y="284" width="320" height="16" rx="3"/>
+  <rect class="both" x="40" y="284" width="160" height="16" rx="3"/>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 272" role="img"
+     aria-label="Two paths lead from outside to the database: users pass the load balancer and the web app, and an administrator passes the bastion; the load balancer itself cannot reach the data zone." width="720" height="272">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: users.R → lb.L | lb.R → webapp.L | webapp.R → database.T | administrator.R → bastion.L | bastion.R → database.B -->
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; text-anchor: middle; }
+      #fig-1 .zl    { font-size: 12px; font-weight: 700; letter-spacing: .04em; fill: var(--muted-ink); }
+      #fig-1 .zl-d  { fill: var(--info-ink); }
+      #fig-1 .node  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .actor { fill: none; stroke: var(--muted); }
+      #fig-1 .zone  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .path  { fill: none; stroke: var(--info); stroke-width: 2; }
+      #fig-1 .bar   { fill: none; stroke: var(--error); stroke-width: 2; }
+      #fig-1 .err-i { fill: var(--error-ink); font-size: 12px; font-weight: 700; text-anchor: middle; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- zones: public 148..308, private 332..492, data 516..708 -->
+  <g>
+    <rect class="zone" x="148" y="16" width="160" height="240" rx="10"/>
+    <rect class="zone" x="332" y="16" width="160" height="240" rx="10"/>
+    <rect x="516" y="16" width="192" height="240" rx="10" fill-opacity="0.10"
+          style="fill:var(--info); stroke:var(--info-line)" stroke-width="2"/>
+    <text class="zl" x="162" y="38">public zone</text>
+    <text class="zl" x="346" y="38">private zone</text>
+    <text class="zl zl-d" x="530" y="38">data zone</text>
+  </g>
+
+  <!-- the barred line: load balancer toward the data zone, stopped at its edge -->
+  <path class="bar" d="M228 96 V146 H498" stroke-dasharray="5 4"/>
+  <path class="bar" d="M498 138 l14 16 m0 -16 l-14 16" stroke-width="2.6" stroke-linecap="round"/>
+  <text class="err-i" x="412" y="136">cannot reach</text>
+
+  <!-- the two paths -->
+  <line class="path" x1="120" y1="76" x2="165" y2="76" marker-end="url(#fig-1-arrow)"/>
+  <line class="path" x1="288" y1="76" x2="349" y2="76" marker-end="url(#fig-1-arrow)"/>
+  <path class="path" d="M472 76 H612 V123" marker-end="url(#fig-1-arrow)"/>
+  <line class="path" x1="120" y1="216" x2="165" y2="216" marker-end="url(#fig-1-arrow)"/>
+  <path class="path" d="M288 216 H612 V169" marker-end="url(#fig-1-arrow)"/>
+
+  <!-- nodes -->
+  <rect class="actor" data-name="users" x="12" y="56" width="108" height="40" rx="20"/>
+  <text class="lbl" x="66" y="76" dy=".35em">users</text>
+  <rect class="actor" data-name="administrator" x="12" y="196" width="108" height="40" rx="20"/>
+  <text class="lbl" x="66" y="216" dy=".35em">administrator</text>
+
+  <rect class="node" data-name="lb" x="168" y="56" width="120" height="40" rx="8"/>
+  <text class="lbl" x="228" y="76" dy=".35em">load balancer</text>
+  <rect class="node" data-name="bastion" x="168" y="196" width="120" height="40" rx="8"/>
+  <text class="lbl" x="228" y="216" dy=".35em">bastion</text>
+  <rect class="node" data-name="webapp" x="352" y="56" width="120" height="40" rx="8"/>
+  <text class="lbl" x="412" y="76" dy=".35em">web app</text>
+  <rect class="node" data-name="database" x="552" y="126" width="120" height="40" rx="8"/>
+  <text class="lbl" x="612" y="146" dy=".35em">database</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 276" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="276">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 12px; }
+      #fig-1 .panel  { fill: none; stroke: var(--muted-line); stroke-dasharray: 4 4; }
+      #fig-1 .box    { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .head   { fill: var(--bg); stroke: var(--text); }
+      #fig-1 .sec    { fill: var(--bg); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .line   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .secln  { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- decoration first: the group boundary and the reporting lines sit under the boxes -->
+  <!-- the group panel: x 16, y 80, w 336, h 100 (contains the three team boxes; the security box is outside) -->
+  <rect class="panel" x="16" y="80" width="336" height="100" rx="10"/>
+  <!-- head stem to the bus at y 68, bus across the three team centres (72, 184, 296), drops to each team top at y 96 -->
+  <path class="line" d="M200 56 V68 M72 68 H296 M72 68 V96 M184 68 V96 M296 68 V96"/>
+  <!-- direct line: head right port (284, 36) out to x 376, down to y 240, into the security box's right port (352, 240) -->
+  <path class="secln" d="M284 36 H376 V240 H352"/>
+
+  <!-- items second: boxes and text paint on top -->
+  <!-- head: x 116, y 16, w 168, h 40; centre (200, 36) -->
+  <rect class="head" x="116" y="16" width="168" height="40" rx="6"/>
+  <text class="lbl" x="200" y="36" dy=".35em" text-anchor="middle" style="fill:var(--text)">Head of engineering</text>
+
+  <!-- team boxes: x 24, 136, 248; y 96; w 96; h 40 -->
+  <rect class="box" x="24"  y="96" width="96" height="40" rx="6"/>
+  <text class="lbl" x="72"  y="116" dy=".35em" text-anchor="middle" style="fill:var(--text)">Team</text>
+  <rect class="box" x="136" y="96" width="96" height="40" rx="6"/>
+  <text class="lbl" x="184" y="116" dy=".35em" text-anchor="middle" style="fill:var(--text)">Team</text>
+  <rect class="box" x="248" y="96" width="96" height="40" rx="6"/>
+  <text class="lbl" x="296" y="116" dy=".35em" text-anchor="middle" style="fill:var(--text)">Team</text>
+  <text class="lbl" x="200" y="164" text-anchor="middle" style="fill:var(--muted-ink)">Three teams</text>
+
+  <!-- security engineer: outside the panel, x 190, y 220, w 162, h 40; centre (271, 240) -->
+  <rect class="sec" x="190" y="220" width="162" height="40" rx="6"/>
+  <text class="lbl" x="271" y="240" dy=".35em" text-anchor="middle" style="fill:var(--text)">Security engineer</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 280" role="img"
+     aria-label="A read asks the cache first; the database is asked only on a miss, and the answer is then written to the cache." width="400" height="280">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: read.T → cache.B | read.B → database.T | read.T → cache.B -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .name { font-size: 14px; font-weight: 700; }
+      #fig-1 .miss { fill: var(--info-ink); }
+      #fig-1 .node { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .rare { stroke: var(--info); }
+      #fig-1 .edge { stroke: var(--muted); stroke-width: 1.75; }
+      #fig-1 .edge-miss { stroke: var(--info); stroke-width: 1.75; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-arrow-miss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- the zone of a miss: x 184 to 384, everything in it is conditional -->
+  <rect x="184" y="8" width="200" height="264" rx="8" fill-opacity="0.10" stroke-dasharray="4 4"
+        style="fill:var(--info); stroke:var(--info)"/>
+  <text class="lbl miss" x="200" y="29" font-weight="700">only on a miss</text>
+
+  <!-- rows of 36, 56 apart: 40, 132, 224 -->
+  <rect class="node" data-name="cache" x="16" y="40" width="352" height="36" rx="6"/>
+  <text class="name" x="32" y="63">cache</text>
+  <rect class="node" data-name="read" x="16" y="132" width="352" height="36" rx="6"/>
+  <text class="name" x="32" y="155">read</text>
+  <rect class="node rare" data-name="database" x="200" y="224" width="168" height="36" rx="6"/>
+  <text class="name" x="216" y="247">database</text>
+
+  <!-- arrows in order of time, each 3 short of its port -->
+  <line class="edge" x1="48" y1="132" x2="48" y2="79" marker-end="url(#fig-1-arrow)"/>
+  <text class="lbl" x="58" y="109">asks first</text>
+  <line class="edge-miss" x1="224" y1="168" x2="224" y2="221" marker-end="url(#fig-1-arrow-miss)"/>
+  <text class="lbl miss" x="234" y="201">asks</text>
+  <line class="edge-miss" x1="268" y1="132" x2="268" y2="79" marker-end="url(#fig-1-arrow-miss)"/>
+  <text class="lbl miss" x="278" y="109">answer written</text>
+</svg>

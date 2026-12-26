@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 432" role="img"
+     aria-label="A failed step undoes the steps before it in reverse order: no courier means refund and then release, a declined card means release only, and both end as cancelled." width="400" height="432">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: a-reserved.R → a-charged.T | a-charged.R → a-failed.T | a-failed.R → a-refunded.B | a-refunded.R → a-released.B | a-released.T → a-cancelled.B | b-reserved.R → b-failed.T | b-failed.R → b-released.B | b-released.T → b-cancelled.B -->
+  <!-- per run: end pill 28 high, lanes 44 high with a gap of 8, boxes 30 high centred in a lane;
+       the lower run is the upper one moved down by 220 -->
+  <defs>
+    <style>
+      #fig-1 text { font-size: 13px; }
+      #fig-1 .mid { text-anchor: middle; }
+      #fig-1 .name { font-weight: 700; }
+      #fig-1 .lane { fill: none; stroke: var(--muted-line); }
+      #fig-1 .did { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .undo { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      #fig-1 .undo-i { fill: var(--info-ink); }
+      #fig-1 .bad { fill: var(--error-zone); stroke: var(--error); stroke-width: 1.5; }
+      #fig-1 .bad-i { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .cross { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+      #fig-1 .end { fill: var(--muted-zone); stroke: var(--muted); }
+      #fig-1 .go { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .back { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <line x1="8" y1="216" x2="392" y2="216" style="stroke:var(--muted-line)" stroke-dasharray="4 4"/>
+
+  <!-- upper run: no courier -->
+  <rect class="lane" x="8" y="56" width="384" height="44" rx="6"/>
+  <rect class="lane" x="8" y="108" width="384" height="44" rx="6"/>
+  <rect class="lane" x="8" y="160" width="384" height="44" rx="6"/>
+  <text class="name" x="16" y="78" dy=".35em">stock</text>
+  <text class="name" x="16" y="130" dy=".35em">card</text>
+  <text class="name" x="16" y="182" dy=".35em">courier</text>
+
+  <path class="go" d="M142 78 H162 V112" marker-end="url(#fig-1-go)"/>
+  <path class="go" d="M197 130 H221 V164" marker-end="url(#fig-1-go)"/>
+  <path class="back" d="M269 182 H293 V148" marker-end="url(#fig-1-back)"/>
+  <path class="back" d="M328 130 H350 V96" marker-end="url(#fig-1-back)"/>
+  <path class="go" d="M350 63 V39" marker-end="url(#fig-1-go)"/>
+
+  <rect class="did" data-name="a-reserved" x="72" y="63" width="70" height="30" rx="6"/>
+  <text class="mid" x="107" y="78" dy=".35em">reserved</text>
+  <rect class="did" data-name="a-charged" x="127" y="115" width="70" height="30" rx="6"/>
+  <text class="mid" x="162" y="130" dy=".35em">charged</text>
+  <rect class="bad" data-name="a-failed" x="173" y="167" width="96" height="30" rx="6"/>
+  <path class="cross" d="M181 178 l8 8 m0 -8 l-8 8"/>
+  <text class="mid bad-i" x="229" y="182" dy=".35em">no courier</text>
+  <rect class="undo" data-name="a-refunded" x="258" y="115" width="70" height="30" rx="6"/>
+  <text class="mid undo-i" x="293" y="130" dy=".35em">refunded</text>
+  <rect class="undo" data-name="a-released" x="315" y="63" width="70" height="30" rx="6"/>
+  <text class="mid undo-i" x="350" y="78" dy=".35em">released</text>
+  <rect class="end" data-name="a-cancelled" x="308" y="8" width="84" height="28" rx="14"/>
+  <text class="mid name" x="350" y="22" dy=".35em">cancelled</text>
+
+  <!-- lower run: the card is declined -->
+  <rect class="lane" x="8" y="276" width="384" height="44" rx="6"/>
+  <rect class="lane" x="8" y="328" width="384" height="44" rx="6"/>
+  <rect class="lane" x="8" y="380" width="384" height="44" rx="6"/>
+  <text class="name" x="16" y="298" dy=".35em">stock</text>
+  <text class="name" x="16" y="350" dy=".35em">card</text>
+  <text class="name" x="16" y="402" dy=".35em">courier</text>
+
+  <path class="go" d="M142 298 H162 V332" marker-end="url(#fig-1-go)"/>
+  <path class="back" d="M204 350 H228 V316" marker-end="url(#fig-1-back)"/>
+  <path class="go" d="M228 283 V259" marker-end="url(#fig-1-go)"/>
+
+  <rect class="did" data-name="b-reserved" x="72" y="283" width="70" height="30" rx="6"/>
+  <text class="mid" x="107" y="298" dy=".35em">reserved</text>
+  <rect class="bad" data-name="b-failed" x="120" y="335" width="84" height="30" rx="6"/>
+  <path class="cross" d="M128 346 l8 8 m0 -8 l-8 8"/>
+  <text class="mid bad-i" x="170" y="350" dy=".35em">declined</text>
+  <rect class="undo" data-name="b-released" x="193" y="283" width="70" height="30" rx="6"/>
+  <text class="mid undo-i" x="228" y="298" dy=".35em">released</text>
+  <rect class="end" data-name="b-cancelled" x="186" y="228" width="84" height="28" rx="14"/>
+  <text class="mid name" x="228" y="242" dy=".35em">cancelled</text>
+</svg>

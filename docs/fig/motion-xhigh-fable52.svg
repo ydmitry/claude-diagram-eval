@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 116" role="img"
+     aria-label="The motion needed two thirds of the 90 votes, which is 60; it got 58 and failed by two." width="400" height="116">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- constants: W 400, PAD 20, X0 20, TRACK 360, so one vote is 4 units:
+       58 → 20 + 232 = 252, the limit 60 → 20 + 240 = 260, the whole 90 → 380.
+       bands: label 20..30, bracket 34..40, track 44..68, rule 40..78, labels 82..96, H = 96 + 20 = 116 -->
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 13px; }
+      #fig-1 .num    { font-weight: 700; font-variant-numeric: tabular-nums; }
+      #fig-1 .track  { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .got    { fill: var(--error); }
+      #fig-1 .on-got { fill: var(--bg); }
+      #fig-1 .rule   { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      #fig-1 .short  { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .err-i  { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .dim-i  { fill: var(--muted-ink); }
+    </style>
+    <!-- the two votes that were not there: a hatch, so the gap is not told by colour alone -->
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--error)" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+
+  <!-- the whole: 90 votes on a 360-wide track -->
+  <rect class="track" x="20" y="44" width="360" height="24" rx="2"/>
+  <!-- what the motion got: 58 / 90 × 360 = 232 -->
+  <rect class="got" x="20" y="44" width="232" height="24" rx="2" data-value="58" data-of="90"/>
+  <text class="lbl on-got" x="242" y="56" dy=".35em" text-anchor="end">got <tspan class="num">58</tspan></text>
+
+  <!-- the gap: from the bar's end at 252 to the limit at 260, two votes wide -->
+  <rect x="252" y="44" width="8" height="24" fill="url(#fig-1-hatch)"/>
+  <path class="short" d="M252 40 V35 H260 V40"/>
+  <text class="lbl err-i" x="256" y="28" text-anchor="middle">failed by two</text>
+
+  <!-- the limit: 60 / 90 × 360 = 240 from the track's start -->
+  <line class="rule" x1="260" y1="44" x2="260" y2="78" data-value="60"/>
+  <text class="lbl" x="260" y="94" text-anchor="middle">needed <tspan class="num">60</tspan></text>
+
+  <text class="lbl dim-i" x="380" y="94" text-anchor="end">90 votes</text>
+</svg>

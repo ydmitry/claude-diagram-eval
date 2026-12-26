@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 398 330" role="img"
+     aria-label="Of the 98 people the test flags, only 9 are ill; the other 89 are healthy." width="398" height="330">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .ill  { fill: var(--info); stroke: var(--info); }
+      #fig-1 .well { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .n    { font-size: 18px; font-weight: 700; }
+      #fig-1 .ill-i  { fill: var(--info-ink); }
+      #fig-1 .well-i { fill: var(--muted-ink); }
+    </style>
+  </defs>
+  <!-- the outline holds everyone the test flags; one mark is one person -->
+  <rect x="16" y="40" width="366" height="274" rx="10" fill="none" style="stroke:var(--muted-line)"/>
+  <text x="16" y="28" font-size="14"><tspan class="n">98</tspan> people the test flags</text>
+  <g data-value="9" data-of="98">
+    <path class="ill" data-on="" d="M39 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M63 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M87 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M111 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M135 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M159 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M183 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M207 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="ill" data-on="" d="M231 62 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 78 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 110 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 126 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 138 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 154 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 166 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 182 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 194 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 210 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 222 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 238 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M159 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M156 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M183 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M180 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M207 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M204 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M231 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M228 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M255 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M252 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M279 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M276 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M303 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M300 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M327 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M324 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M351 250 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M348 266 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M39 278 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M36 294 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M63 278 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M60 294 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M87 278 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M84 294 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M111 278 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M108 294 v-4 a7 6 0 0 1 14 0 v4 z"/>
+    <path class="well" d="M135 278 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0 z M132 294 v-4 a7 6 0 0 1 14 0 v4 z"/>
+  </g>
+  <text class="ill-i" x="256" y="75" font-size="14"><tspan class="n">9</tspan> ill</text>
+  <text class="well-i" x="160" y="291" font-size="14"><tspan class="n">89</tspan> healthy</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 300" role="img"
+     aria-label="The hall opens to the living room, the bedroom and the bathroom, but the kitchen can be reached only through the living room." width="400" height="300">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- plan x 20 to 380, y 20 to 280; hall band y 130 to 180; upper and lower rooms split at x 230; doors 40 wide -->
+  <defs>
+    <style>
+      #fig-1 .floor { fill: var(--bg); }
+      #fig-1 .goal  { fill: var(--info); fill-opacity: .16; }
+      #fig-1 .wall  { fill: none; stroke: var(--text-dim); stroke-width: 4; stroke-linecap: square; }
+      #fig-1 .leaf  { fill: none; stroke: var(--text-dim); stroke-width: 2; }
+      #fig-1 .swing { fill: none; stroke: var(--muted-line); stroke-width: 1.5; }
+      #fig-1 .route { fill: none; stroke: var(--info); stroke-width: 3; stroke-dasharray: 7 5; }
+      #fig-1 .dot   { fill: var(--info); }
+      #fig-1 .lbl   { font-size: 14px; text-anchor: middle; }
+      #fig-1 .key   { fill: var(--info-ink); font-weight: 700; }
+    </style>
+  </defs>
+  <rect class="floor" x="20" y="20" width="360" height="260"/>
+  <rect class="goal" x="230" y="20" width="150" height="110"/>
+  <g id="fig-1-doors">
+    <path class="swing" d="M150 90 A40 40 0 0 1 190 130"/>
+    <path class="swing" d="M270 45 A40 40 0 0 1 230 85"/>
+    <path class="swing" d="M60 220 A40 40 0 0 0 100 180"/>
+    <path class="swing" d="M260 220 A40 40 0 0 0 300 180"/>
+    <path class="leaf" d="M150 130 V90 M230 45 H270 M60 180 V220 M260 180 V220"/>
+  </g>
+  <g id="fig-1-walls">
+    <path class="wall" d="M20 20 H380 V280 H20 Z"/>
+    <path class="wall" d="M20 130 H148 M192 130 H380"/>
+    <path class="wall" d="M230 20 V43 M230 87 V130"/>
+    <path class="wall" d="M20 180 H58 M102 180 H258 M302 180 H380"/>
+    <path class="wall" d="M230 180 V280"/>
+  </g>
+  <!-- the one way to the kitchen -->
+  <path class="route" d="M170 155 V65 H292"/>
+  <circle class="dot" cx="170" cy="155" r="6"/>
+  <circle class="dot" cx="296" cy="65" r="6"/>
+  <text class="lbl" x="85" y="75" dy=".35em">living room</text>
+  <text class="lbl key" x="305" y="105" dy=".35em">kitchen</text>
+  <text class="lbl" x="85" y="155" dy=".35em">hall</text>
+  <text class="lbl" x="150" y="240" dy=".35em">bedroom</text>
+  <text class="lbl" x="325" y="240" dy=".35em">bathroom</text>
+</svg>

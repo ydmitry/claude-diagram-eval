@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 172" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="400" height="172">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: design.R → frontend.T -->
+  <!-- constants: W 400; label anchor LBL_X 86; track TX 96, one week WK 48, six weeks 288, track end 384
+       bands: top pad 14 | week labels to y 36 | three lanes of 40 from y 38 (bar 22 high, 9 below the lane top) | bottom pad 14
+       bars: backend y 47, design y 87, frontend y 127; week n ends at x = 96 + 48 n -->
+  <defs>
+    <style>
+      #fig-1 .lane { font-size: 13px; font-weight: 600; }
+      #fig-1 .week { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .wait { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .grid { stroke: var(--border); stroke-width: 1; }
+      #fig-1 .run  { fill: var(--muted); }
+      #fig-1 .gated { fill: var(--info); }
+      #fig-1 .slot { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+      #fig-1 .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration first: the seven edges of the six weeks -->
+  <g class="grid">
+    <line x1="96"  y1="38" x2="96"  y2="158"/>
+    <line x1="144" y1="38" x2="144" y2="158"/>
+    <line x1="192" y1="38" x2="192" y2="158"/>
+    <line x1="240" y1="38" x2="240" y2="158"/>
+    <line x1="288" y1="38" x2="288" y2="158"/>
+    <line x1="336" y1="38" x2="336" y2="158"/>
+    <line x1="384" y1="38" x2="384" y2="158"/>
+  </g>
+
+  <!-- the weeks the text names, each centred on its column: 96 + 48 n - 24 -->
+  <text class="week" x="120" y="28" text-anchor="middle">week 1</text>
+  <text class="week" x="216" y="28" text-anchor="middle">week 3</text>
+  <text class="week" x="360" y="28" text-anchor="middle">week 6</text>
+
+  <!-- backend: week 1 to the end of week 6 = 6 x 48 = 288 -->
+  <text class="lane" x="86" y="58" dy=".35em" text-anchor="end">backend</text>
+  <rect class="run" data-name="backend" data-value="6" x="96" y="47" width="288" height="22" rx="4"/>
+
+  <!-- design: week 1 to the end of week 3 = 3 x 48 = 144 -->
+  <text class="lane" x="86" y="98" dy=".35em" text-anchor="end">design</text>
+  <rect class="run" data-name="design" data-value="3" x="96" y="87" width="144" height="22" rx="4"/>
+
+  <!-- frontend: an empty slot while design runs, then the bar from the end of week 3 to the end of week 6 -->
+  <text class="lane" x="86" y="138" dy=".35em" text-anchor="end">frontend</text>
+  <rect class="slot" x="96.5" y="127.5" width="143" height="21" rx="4"/>
+  <text class="wait" x="168" y="138" dy=".35em" text-anchor="middle">cannot start</text>
+  <rect class="gated" data-name="frontend" x="240" y="127" width="144" height="22" rx="4"/>
+
+  <!-- design done, frontend starts: from design's right port (240, 98), down into frontend's top, 3 short of y 127 -->
+  <path class="edge" d="M240 98 H250 Q256 98 256 104 V124" marker-end="url(#fig-1-arrow)"/>
+</svg>

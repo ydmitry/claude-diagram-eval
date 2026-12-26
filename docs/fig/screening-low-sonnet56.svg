@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 252" role="img" aria-label="Of the 98 people the test flags, only 9 are ill; the other 89 are healthy." width="400" height="252">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <style>
+    #fig-1 .ill { fill: var(--info); }
+    #fig-1 .well { fill: var(--bg); stroke: var(--muted); }
+    #fig-1 .head { font-size: 14px; font-weight: 700; }
+    #fig-1 .a { fill: var(--info-ink); }
+    #fig-1 .b { fill: var(--muted-ink); }
+  </style>
+  <text class="head a" x="21" y="28">9 are ill</text>
+  <text class="head b" x="379" y="28" text-anchor="end">89 are healthy</text>
+  <text x="200" y="240" text-anchor="middle">98 people the test flags</text>
+  <g data-value="9" data-of="98">
+    <rect x="21" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="47" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="73" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="99" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="125" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="151" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="177" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="203" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="229" y="44" width="20" height="20" rx="4" class="ill" data-on=""/>
+    <rect x="255" y="44" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="44" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="44" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="44" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="44" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="70" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="96" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="122" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="148" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="174" width="20" height="20" rx="4" class="well"/>
+    <rect x="21" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="47" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="73" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="99" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="125" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="151" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="177" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="203" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="229" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="255" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="281" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="307" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="333" y="200" width="20" height="20" rx="4" class="well"/>
+    <rect x="359" y="200" width="20" height="20" rx="4" class="well"/>
+  </g>
+</svg>

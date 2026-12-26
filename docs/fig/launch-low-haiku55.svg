@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 236" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="236">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .wk     { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .row    { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .crit   { font-size: 12px; font-weight: 700; fill: var(--text); }
+      #fig-1 .crit-bar { fill: var(--info); }
+      #fig-1 .slk-bar  { fill: var(--muted); }
+      #fig-1 .grid   { stroke: var(--border); stroke-width: 1; }
+      #fig-1 .slack  { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--muted)" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+
+  <!-- week grid, drawn first so the bars sit on top: column i spans x = 132 + (i-1) * 22 -->
+  <g class="decor">
+    <line class="grid" x1="132" y1="34" x2="132" y2="228"/>
+    <line class="grid" x1="154" y1="34" x2="154" y2="228"/>
+    <line class="grid" x1="176" y1="34" x2="176" y2="228"/>
+    <line class="grid" x1="198" y1="34" x2="198" y2="228"/>
+    <line class="grid" x1="220" y1="34" x2="220" y2="228"/>
+    <line class="grid" x1="242" y1="34" x2="242" y2="228"/>
+    <line class="grid" x1="264" y1="34" x2="264" y2="228"/>
+    <line class="grid" x1="286" y1="34" x2="286" y2="228"/>
+    <line class="grid" x1="308" y1="34" x2="308" y2="228"/>
+    <line class="grid" x1="330" y1="34" x2="330" y2="228"/>
+    <line class="grid" x1="352" y1="34" x2="352" y2="228"/>
+    <line class="grid" x1="374" y1="34" x2="374" y2="228"/>
+    <line class="grid" x1="396" y1="34" x2="396" y2="228"/>
+  </g>
+
+  <!-- the first and last week of the plan -->
+  <text class="wk" x="143" y="24" text-anchor="middle">1</text>
+  <text class="wk" x="385" y="24" text-anchor="middle">12</text>
+
+  <!-- Design: weeks 1-2, critical -->
+  <text class="row crit" x="12" y="56" dy=".35em">Design</text>
+  <rect class="crit-bar" x="132" y="46" width="44" height="20" rx="3"/>
+
+  <!-- API: weeks 3-6, critical -->
+  <text class="row crit" x="12" y="88" dy=".35em">API</text>
+  <rect class="crit-bar" x="176" y="78" width="88" height="20" rx="3"/>
+
+  <!-- Mobile app: weeks 3-5, then one week of slack in week 6 -->
+  <text class="row" x="12" y="120" dy=".35em">Mobile app</text>
+  <rect class="slk-bar" x="176" y="110" width="66" height="20" rx="3"/>
+  <rect x="242" y="110" width="22" height="20" fill="url(#fig-1-hatch)"/>
+  <rect class="slack" x="242.5" y="110.5" width="21" height="19"/>
+
+  <!-- Security review: weeks 7-8, then one week of slack in week 9 -->
+  <text class="row" x="12" y="152" dy=".35em">Security review</text>
+  <rect class="slk-bar" x="264" y="142" width="44" height="20" rx="3"/>
+  <rect x="308" y="142" width="22" height="20" fill="url(#fig-1-hatch)"/>
+  <rect class="slack" x="308.5" y="142.5" width="21" height="19"/>
+
+  <!-- Integration: weeks 7-9, critical -->
+  <text class="row crit" x="12" y="184" dy=".35em">Integration</text>
+  <rect class="crit-bar" x="264" y="174" width="66" height="20" rx="3"/>
+
+  <!-- Launch preparation: weeks 10-12, critical -->
+  <text class="row crit" x="12" y="216" dy=".35em">Launch preparation</text>
+  <rect class="crit-bar" x="330" y="206" width="66" height="20" rx="3"/>
+</svg>

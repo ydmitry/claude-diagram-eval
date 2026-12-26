@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 264" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="720" height="264">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: issue.T → browser-code.B | browser-code.R → server-code.T | server-code.R → idp-token.T | idp-token.R → server-token.B | server-token.R → api-token.T -->
+  <defs>
+    <style>
+      #fig-1 text    { font-size: 13px; }
+      #fig-1 .name   { font-weight: 700; }
+      #fig-1 .lane   { fill: none; stroke: var(--muted-line); }
+      #fig-1 .pass   { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
+      #fig-1 .code   { fill: var(--muted-zone); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .token  { fill: var(--info); }
+      #fig-1 .on-t   { fill: var(--bg); font-weight: 700; }
+      #fig-1 .c-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .t-edge { fill: none; stroke: var(--info); stroke-width: 3; }
+      #fig-1 .never  { fill: none; stroke: var(--info); stroke-width: 2; stroke-dasharray: 5 4; }
+      #fig-1 .cross  { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+    </style>
+    <marker id="fig-1-code-head" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-token-head" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- lanes: top to bottom in the order the text names the parts -->
+  <rect class="lane" x="8" y="8"   width="704" height="56" rx="6"/>
+  <rect class="lane" x="8" y="72"  width="704" height="56" rx="6"/>
+  <rect class="lane" x="8" y="136" width="704" height="56" rx="6"/>
+  <rect class="lane" x="8" y="200" width="704" height="56" rx="6"/>
+  <text class="name" x="20" y="36"  dy=".35em">browser</text>
+  <text class="name" x="20" y="100" dy=".35em">app server</text>
+  <text class="name" x="20" y="164" dy=".35em">identity provider</text>
+  <text class="name" x="20" y="228" dy=".35em">API</text>
+
+  <!-- what the code travels, then what the token travels -->
+  <path class="c-edge" d="M312 159 V53"       marker-end="url(#fig-1-code-head)"/>
+  <path class="c-edge" d="M368 36 H420 V83"   marker-end="url(#fig-1-code-head)"/>
+  <path class="c-edge" d="M450 100 H500 V147" marker-end="url(#fig-1-code-head)"/>
+  <path class="t-edge" d="M530 164 H580 V120" marker-end="url(#fig-1-token-head)"/>
+  <path class="t-edge" d="M610 100 H664 V208" marker-end="url(#fig-1-token-head)"/>
+
+  <!-- the password: in one lane, with no edge -->
+  <rect class="pass" data-name="password" x="166" y="150" width="84" height="28" rx="6"/>
+  <text x="208" y="164" dy=".35em" text-anchor="middle">password</text>
+
+  <!-- where the identity provider sends the code from: box 307,159 10 by 10 -->
+  <circle data-name="issue" cx="312" cy="164" r="5" style="fill:var(--muted)"/>
+
+  <rect class="code" data-name="browser-code" x="256" y="22" width="112" height="28" rx="14"/>
+  <text x="312" y="36" dy=".35em" text-anchor="middle">one-time code</text>
+  <rect class="code" data-name="server-code" x="390" y="86" width="60" height="28" rx="14"/>
+  <text x="420" y="100" dy=".35em" text-anchor="middle">code</text>
+
+  <rect class="token" data-name="idp-token" x="470" y="150" width="60" height="28" rx="6"/>
+  <text class="on-t" x="500" y="164" dy=".35em" text-anchor="middle">token</text>
+  <rect class="token" data-name="server-token" x="550" y="86" width="60" height="28" rx="6"/>
+  <text class="on-t" x="580" y="100" dy=".35em" text-anchor="middle">token</text>
+  <rect class="token" data-name="api-token" x="634" y="214" width="60" height="28" rx="6"/>
+  <text class="on-t" x="664" y="228" dy=".35em" text-anchor="middle">token</text>
+
+  <!-- ruled out: the token going up to the browser -->
+  <path class="never" d="M580 86 V46"/>
+  <path class="cross" d="M575 31 l10 10 m0 -10 l-10 10"/>
+  <text x="594" y="33">never holds<tspan x="594" dy="16">the token</tspan></text>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 222" role="img"
+     aria-label="A read asks the cache first; the database is asked only on a miss, and the answer is then written to the cache." width="400" height="222">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: read.B → first.T | read.B → asked.T | read.B → written.T -->
+  <!-- geometry: W 400, PAD 8. Columns: lane labels at x 12; first 88 to 184; zone 196 to 392;
+       asked 208 to 272; written 264 to 380; the read bar 88 to 380.
+       Bands: zone label 8 to 34; read lane to 70; cache lane 70 to 142; database lane 142 to 214; H = 214 + 8 -->
+  <defs>
+    <style>
+      #fig-1 .lane  { font-size: 13px; font-weight: 700; }
+      #fig-1 .step  { font-size: 13px; }
+      #fig-1 .rule  { stroke: var(--muted-line); }
+      #fig-1 .zone  { fill: var(--info); fill-opacity: 0.1; stroke: var(--info-line); stroke-dasharray: 5 4; }
+      #fig-1 .when  { font-size: 12px; font-weight: 700; fill: var(--info-ink); }
+      #fig-1 .actor { fill: var(--muted); }
+      #fig-1 .node  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .edge  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration first: the zone of what happens only on a miss, then the two rules between the lanes -->
+  <rect class="zone" x="196" y="8" width="196" height="206" rx="8"/>
+  <line class="rule" x1="8" y1="70" x2="392" y2="70"/>
+  <line class="rule" x1="8" y1="142" x2="392" y2="142"/>
+  <text class="when" x="208" y="27">only on a miss</text>
+
+  <!-- lane labels: one anchor line, each on the centre of its lane's marks -->
+  <text class="lane" x="12" y="48" dy=".35em">read</text>
+  <text class="lane" x="12" y="106" dy=".35em">cache</text>
+  <text class="lane" x="12" y="178" dy=".35em">database</text>
+
+  <!-- the three arrows: each starts on the bottom of the read bar and ends 3 short of the top of its step -->
+  <g class="edge">
+    <path d="M136 54 V85" marker-end="url(#fig-1-arrow)"/>
+    <path d="M240 54 V157" marker-end="url(#fig-1-arrow)"/>
+    <path d="M322 54 V85" marker-end="url(#fig-1-arrow)"/>
+  </g>
+
+  <!-- the read: one bar over the whole time, from the first step's left edge to the last step's right edge -->
+  <rect class="actor" data-name="read" x="88" y="42" width="292" height="12" rx="6"/>
+
+  <!-- steps, each in the lane of the part the read touches; centre x = x + width / 2 -->
+  <rect class="node" data-name="first" x="88" y="88" width="96" height="36" rx="6"/>
+  <text class="step" x="136" y="106" dy=".35em" text-anchor="middle">asked first</text>
+  <rect class="node" data-name="asked" x="208" y="160" width="64" height="36" rx="6"/>
+  <text class="step" x="240" y="178" dy=".35em" text-anchor="middle">asked</text>
+  <rect class="node" data-name="written" x="264" y="88" width="116" height="36" rx="6"/>
+  <text class="step" x="322" y="106" dy=".35em" text-anchor="middle">answer written</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 224" role="img"
+     aria-label="يمر الطلب بثلاث مراحل: يستلمه المتجر، ثم يجهزه المخزن، ثم يوصله السائق." width="400" height="224">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: step1.R → step2.L | step2.R → step3.L -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .head { font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- lanes: decoration, drawn first -->
+  <rect x="8" y="8"   width="384" height="64" rx="6" style="fill:none; stroke:var(--muted-line)"/>
+  <rect x="8" y="80"  width="384" height="64" rx="6" style="fill:none; stroke:var(--muted-line)"/>
+  <rect x="8" y="152" width="384" height="64" rx="6" style="fill:none; stroke:var(--muted-line)"/>
+  <text class="head" x="20" y="20"  dy=".35em">المتجر</text>
+  <text class="head" x="20" y="92"  dy=".35em">المخزن</text>
+  <text class="head" x="20" y="164" dy=".35em">السائق</text>
+
+  <g style="fill:none; stroke:var(--muted); stroke-width:1.5">
+    <path d="M130 48 H135 V120 H137" marker-end="url(#fig-1-arrow)"/>
+    <path d="M250 120 H255 V192 H257" marker-end="url(#fig-1-arrow)"/>
+  </g>
+
+  <!-- steps: each in the lane of the part that acts; further right when later -->
+  <g class="items">
+    <rect data-name="step1" x="20"  y="32"  width="110" height="32" rx="6" style="fill:var(--bg); stroke:var(--muted)"/>
+    <text class="lbl" x="75"  y="48"  text-anchor="middle" dy=".35em">يستلمه المتجر</text>
+    <rect data-name="step2" x="140" y="104" width="110" height="32" rx="6" style="fill:var(--bg); stroke:var(--muted)"/>
+    <text class="lbl" x="195" y="120" text-anchor="middle" dy=".35em">يجهزه المخزن</text>
+    <rect data-name="step3" x="260" y="176" width="110" height="32" rx="6" style="fill:var(--bg); stroke:var(--muted)"/>
+    <text class="lbl" x="315" y="192" text-anchor="middle" dy=".35em">يوصله السائق</text>
+  </g>
+</svg>

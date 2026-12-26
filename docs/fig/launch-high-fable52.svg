@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 188" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="188">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- constants: W=400, X0=20, WK=30 (12 weeks = 360, track 20..380); week n spans X0+(n-1)*WK .. X0+n*WK
+       bands: scale labels baseline 28 | chain row 40..84 | slack-row labels baseline 104 | slack row 112..132
+              | slip labels baseline 149 | launch label baseline 174 | H = 174 + 14 = 188 -->
+  <defs>
+    <style>
+      #fig-1 .scale { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .chain { fill: var(--info); stroke: var(--surface); stroke-width: 2; }
+      #fig-1 .on    { font-size: 12px; font-weight: 600; fill: var(--bg); text-anchor: middle; }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .cell  { stroke: var(--border); }
+      #fig-1 .task  { fill: var(--muted); }
+      #fig-1 .slip  { fill: url(#fig-1-hatch); stroke: var(--muted); stroke-dasharray: 4 3; }
+      #fig-1 .name  { font-size: 13px; fill: var(--muted-ink); }
+      #fig-1 .slipl { font-size: 12px; fill: var(--muted-ink); text-anchor: middle; }
+      #fig-1 .go    { stroke: var(--info); stroke-width: 2.5; }
+      #fig-1 .gol   { font-size: 13px; font-weight: 700; fill: var(--info-ink); text-anchor: end; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill:var(--muted-zone)"/>
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--muted); stroke-width:1.6"/>
+    </pattern>
+  </defs>
+
+  <!-- the scale: its two ends -->
+  <text class="scale" x="20" y="28">week 1</text>
+  <text class="scale" x="380" y="28" text-anchor="end">week 12</text>
+
+  <!-- the chain with no slack: four bars end to end, 20..380 -->
+  <rect class="chain" x="20"  y="40" width="60"  height="44" rx="3"/>
+  <text class="on" x="50" y="62" dy=".35em">Design</text>
+  <rect class="chain" x="80"  y="40" width="120" height="44" rx="3"/>
+  <text class="on" x="140" y="62" dy=".35em">API</text>
+  <rect class="chain" x="200" y="40" width="90"  height="44" rx="3"/>
+  <text class="on" x="245" y="62" dy=".35em">integration</text>
+  <rect class="chain" x="290" y="40" width="90"  height="44" rx="3"/>
+  <text class="on" x="335" y="58">launch<tspan x="335" dy="15">preparation</tspan></text>
+
+  <!-- the row with slack: a track of 12 week cells -->
+  <rect class="track" x="20" y="112" width="360" height="20" rx="3"/>
+  <g class="cell">
+    <line class="cell" x1="50"  y1="112" x2="50"  y2="132"/>
+    <line class="cell" x1="80"  y1="112" x2="80"  y2="132"/>
+    <line class="cell" x1="110" y1="112" x2="110" y2="132"/>
+    <line class="cell" x1="140" y1="112" x2="140" y2="132"/>
+    <line class="cell" x1="170" y1="112" x2="170" y2="132"/>
+    <line class="cell" x1="200" y1="112" x2="200" y2="132"/>
+    <line class="cell" x1="230" y1="112" x2="230" y2="132"/>
+    <line class="cell" x1="260" y1="112" x2="260" y2="132"/>
+    <line class="cell" x1="290" y1="112" x2="290" y2="132"/>
+    <line class="cell" x1="320" y1="112" x2="320" y2="132"/>
+    <line class="cell" x1="350" y1="112" x2="350" y2="132"/>
+  </g>
+  <!-- mobile 80..170, its free week 170..200 -->
+  <text class="name" x="80" y="104">mobile</text>
+  <rect class="task" x="80"  y="112" width="90" height="20"/>
+  <rect class="slip" x="170" y="112" width="30" height="20"/>
+  <text class="slipl" x="185" y="149">one week</text>
+  <!-- security review 200..260, its free week 260..290 -->
+  <text class="name" x="200" y="104">security review</text>
+  <rect class="task" x="200" y="112" width="60" height="20"/>
+  <rect class="slip" x="260" y="112" width="30" height="20"/>
+  <text class="slipl" x="275" y="149">one week</text>
+
+  <!-- the launch: the end of the last week -->
+  <line class="go" x1="380" y1="34" x2="380" y2="158"/>
+  <text class="gol" x="382" y="174">launch</text>
+</svg>

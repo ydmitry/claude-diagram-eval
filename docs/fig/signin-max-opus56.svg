@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 252" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="400" height="252">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: code-issued.T → code-carried.B | code-carried.B → code-handed.T | code-handed.T → trade.B | trade.B → token-held.T | token-held.B → token-used.T -->
+  <defs>
+    <style>
+      #fig-1 .lane  { font-size: 13px; font-weight: 700; }
+      #fig-1 .lbl   { font-size: 13px; font-weight: 600; text-anchor: middle; }
+      #fig-1 .on    { fill: var(--bg); }
+      #fig-1 .rule  { stroke: var(--muted-line); }
+      #fig-1 .paper { fill: var(--bg); }
+      #fig-1 .code  { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+      #fig-1 .pass  { fill: var(--muted); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+      #fig-1 .token { fill: var(--info); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .go-code  { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .go-token { stroke: var(--info); stroke-width: 2; }
+      #fig-1 .no-pass  { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+      #fig-1 .no-token { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    </style>
+    <marker id="fig-1-code" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-token" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+    <symbol id="fig-1-never" viewBox="0 0 14 14">
+      <path d="M2 2 L12 12 M12 2 L2 12" style="fill:none; stroke:var(--error); stroke-width:2.6; stroke-linecap:round"/>
+    </symbol>
+  </defs>
+
+  <!-- the borders between the lanes, under everything -->
+  <g class="rule">
+    <line x1="0" y1="66.5" x2="400" y2="66.5"/>
+    <line x1="0" y1="126.5" x2="400" y2="126.5"/>
+    <line x1="0" y1="186.5" x2="400" y2="186.5"/>
+  </g>
+  <text class="lane" x="12" y="36" dy=".35em">browser</text>
+  <text class="lane" x="12" y="88" dy=".35em">identity
+    <tspan x="12" dy="16">provider</tspan></text>
+  <text class="lane" x="12" y="148" dy=".35em">app
+    <tspan x="12" dy="16">server</tspan></text>
+  <text class="lane" x="12" y="216" dy=".35em">API</text>
+
+  <!-- never happens: the password at the app server, the token at the browser -->
+  <line class="no-pass" x1="115" y1="110" x2="115" y2="142"/>
+  <rect class="no-pass" x="79" y="142" width="72" height="28" rx="2"/>
+  <use href="#fig-1-never" x="108" y="149" width="14" height="14"/>
+  <line class="no-token" x1="326" y1="82" x2="326" y2="50"/>
+  <rect class="no-token" x="297" y="22" width="58" height="28" rx="14"/>
+  <use href="#fig-1-never" x="319" y="29" width="14" height="14"/>
+
+  <!-- the hand-overs, left to right; each shaft ends 6 short of the shape it enters, inside its own head -->
+  <line class="go-code" x1="178" y1="82" x2="178" y2="56" marker-end="url(#fig-1-code)"/>
+  <line class="go-code" x1="225" y1="50" x2="225" y2="136" marker-end="url(#fig-1-code)"/>
+  <line class="go-code" x1="275" y1="142" x2="275" y2="116" marker-end="url(#fig-1-code)"/>
+  <line class="go-token" x1="326" y1="110" x2="326" y2="136" marker-end="url(#fig-1-token)"/>
+  <line class="go-token" x1="358" y1="170" x2="358" y2="196" marker-end="url(#fig-1-token)"/>
+
+  <!-- a ticket is a notched outline on a plain rect (class paper) that runs from notch to notch: its label
+       and its arrows are measured against that rect -->
+
+  <!-- identity provider: the password comes in, a code goes out -->
+  <g data-name="code-issued">
+    <rect class="paper" x="151" y="82" width="48" height="28"/>
+    <path class="code" d="M151 82 H199 Q203 82 203 86 V92 A4 4 0 0 0 203 100 V106 Q203 110 199 110 H151 Z"/>
+    <rect class="pass" x="79" y="82" width="72" height="28"/>
+    <path class="pass" d="M151 82 L157 96 L151 110 Z"/>
+    <text class="lbl on" x="116" y="96" dy=".35em">password</text>
+    <text class="lbl" x="178" y="96" dy=".35em">code</text>
+  </g>
+  <!-- browser: carries the code from one arrow to the next -->
+  <rect class="paper" data-name="code-carried" x="149" y="22" width="104" height="28"/>
+  <path class="code" d="M149 22 H253 Q257 22 257 26 V32 A4 4 0 0 0 257 40 V46 Q257 50 253 50 H149 Q145 50 145 46 V40 A4 4 0 0 0 145 32 V26 Q145 22 149 22 Z"/>
+  <text class="lbl" x="201" y="36" dy=".35em">one-time code</text>
+  <!-- app server: takes the code -->
+  <rect class="paper" data-name="code-handed" x="212" y="142" width="72" height="28"/>
+  <path class="code" d="M212 142 H284 Q288 142 288 146 V152 A4 4 0 0 0 288 160 V166 Q288 170 284 170 H212 Q208 170 208 166 V160 A4 4 0 0 0 208 152 V146 Q208 142 212 142 Z"/>
+  <text class="lbl" x="248" y="156" dy=".35em">code</text>
+  <!-- identity provider: the code comes in, the token goes out -->
+  <g data-name="trade">
+    <path class="token" d="M293 82 H339 A14 14 0 0 1 339 110 H293 Z"/>
+    <rect class="paper" x="251" y="82" width="42" height="28"/>
+    <path class="code" d="M251 82 H293 L299 96 L293 110 H251 Q247 110 247 106 V100 A4 4 0 0 0 247 92 V86 Q247 82 251 82 Z"/>
+    <text class="lbl" x="275" y="96" dy=".35em">code</text>
+    <text class="lbl on" x="326" y="96" dy=".35em">token</text>
+  </g>
+  <!-- app server, then the API: the token -->
+  <rect class="token" data-name="token-held" x="309" y="142" width="66" height="28" rx="14"/>
+  <text class="lbl on" x="342" y="156" dy=".35em">token</text>
+  <rect class="token" data-name="token-used" x="329" y="202" width="58" height="28" rx="14"/>
+  <text class="lbl on" x="358" y="216" dy=".35em">token</text>
+</svg>

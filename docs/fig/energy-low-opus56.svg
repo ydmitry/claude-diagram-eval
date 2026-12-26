@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 332" role="img"
+     aria-label="Of every 100 units of fuel, 28 do useful work at home: 62 are lost at the plant, 3 on the grid and 7 on standby." width="400" height="332">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl { font-size: 13px; }
+      #fig-1 .loss { fill: var(--muted); fill-opacity: .35; }
+      #fig-1 .loss-end { fill: var(--muted); }
+      #fig-1 .use { fill: var(--info); }
+      #fig-1 .key { fill: var(--info-ink); font-weight: 700; font-size: 13px; }
+    </style>
+  </defs>
+  <!-- 2 units of height for each unit of fuel, in every band -->
+  <path class="loss" d="M28 124 H40 C95 124 95 188 150 188 V312 C95 312 95 248 40 248 H28 Z"/>
+  <rect class="loss-end" x="150" y="188" width="4" height="124" data-value="62"/>
+  <path class="loss" d="M28 118 H130 C170 118 170 166 210 166 V172 C170 172 170 124 130 124 H28 Z"/>
+  <rect class="loss-end" x="210" y="166" width="4" height="6" data-value="3"/>
+  <path class="loss" d="M28 104 H200 C240 104 240 130 280 130 V144 C240 144 240 118 200 118 H28 Z"/>
+  <rect class="loss-end" x="280" y="130" width="4" height="14" data-value="7"/>
+  <rect class="use" x="28" y="48" width="256" height="56"/>
+  <rect class="use" x="280" y="48" width="4" height="56" data-value="28"/>
+  <rect class="loss-end" x="24" y="48" width="4" height="200" data-value="100"/>
+  <text class="lbl" x="24" y="34">100 units of fuel</text>
+  <text class="key" x="294" y="74"><tspan font-size="24">28</tspan><tspan x="294" dy="18">useful work</tspan></text>
+  <text class="lbl" x="294" y="137" dy=".35em">7 on standby</text>
+  <text class="lbl" x="224" y="169" dy=".35em">3 on the grid</text>
+  <text class="lbl" x="164" y="250" dy=".35em">62 lost at the plant</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 226" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="226">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- One scale: x = 12 + 29 for each week that is over.
+       End of week 0: 12, 2: 70, 5: 157, 6: 186, 8: 244, 9: 273, 12: 360. A week's number stands over the middle of its week.
+       Bands: axis 14 to 37, bar 40 to 80, mobile 92 to 132 and its label to 148, security review 158 to 198, labels to 214. -->
+  <defs>
+    <style>
+      #fig-1 text   { font-size: 13px; }
+      #fig-1 .axis  { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .tick  { stroke: var(--muted-line); stroke-width: 1; }
+      #fig-1 .chain { fill: var(--info); }
+      #fig-1 .joint { stroke: var(--surface); stroke-width: 1.5; }
+      #fig-1 .on    { fill: var(--bg); font-weight: 500; }
+      #fig-1 .side  { fill: var(--bg); stroke: var(--muted); stroke-width: 1.25; }
+      #fig-1 .free  { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 4 3; }
+      #fig-1 .wall  { stroke: var(--info); stroke-width: 2; }
+      #fig-1 .slip  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .slip-head { fill: var(--muted); }
+      #fig-1 .push  { fill: none; stroke: var(--text); stroke-width: 1.5; }
+      #fig-1 .push-head { fill: var(--text); }
+      #fig-1 .launch { stroke: var(--text); stroke-width: 3; }
+      #fig-1 .moved { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; }
+      #fig-1 .launch-label { font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- axis: one tick for each week's edge, a number over every third week -->
+  <g class="tick">
+    <line x1="12" y1="31" x2="12" y2="37"/>
+    <line x1="41" y1="31" x2="41" y2="37"/>
+    <line x1="70" y1="31" x2="70" y2="37"/>
+    <line x1="99" y1="31" x2="99" y2="37"/>
+    <line x1="128" y1="31" x2="128" y2="37"/>
+    <line x1="157" y1="31" x2="157" y2="37"/>
+    <line x1="186" y1="31" x2="186" y2="37"/>
+    <line x1="215" y1="31" x2="215" y2="37"/>
+    <line x1="244" y1="31" x2="244" y2="37"/>
+    <line x1="273" y1="31" x2="273" y2="37"/>
+    <line x1="302" y1="31" x2="302" y2="37"/>
+    <line x1="331" y1="31" x2="331" y2="37"/>
+  </g>
+  <text class="axis" x="12" y="24">week</text>
+  <text class="axis" x="84.5" y="24" text-anchor="middle">3</text>
+  <text class="axis" x="171.5" y="24" text-anchor="middle">6</text>
+  <text class="axis" x="258.5" y="24" text-anchor="middle">9</text>
+  <text class="axis" x="345.5" y="24" text-anchor="middle">12</text>
+
+  <!-- the bar: four tasks end to end, 12 of 12 weeks -->
+  <rect class="chain" x="12" y="40" width="348" height="40" data-value="12"/>
+  <line class="joint" x1="70" y1="40" x2="70" y2="80" data-value="2"/>
+  <line class="joint" x1="186" y1="40" x2="186" y2="80" data-value="6"/>
+  <line class="joint" x1="273" y1="40" x2="273" y2="80" data-value="9"/>
+  <text class="on" x="41" y="60" dy=".35em" text-anchor="middle">Design</text>
+  <text class="on" x="128" y="60" dy=".35em" text-anchor="middle">API</text>
+  <text class="on" x="229.5" y="60" dy=".35em" text-anchor="middle">Integration</text>
+  <text class="on" x="316.5" y="52" dy=".35em" text-anchor="middle">Launch<tspan x="316.5" dy="16">preparation</tspan></text>
+
+  <!-- mobile: weeks 3 to 5, free in week 6, up to the start of integration -->
+  <rect class="free" x="157" y="92" width="29" height="40" data-value="1"/>
+  <rect class="side" x="70" y="92" width="87" height="40" data-value="3"/>
+  <line class="wall" x1="186" y1="80" x2="186" y2="132" data-value="6"/>
+  <path class="slip" d="M163 112 H175"/>
+  <path class="slip-head" d="M181 112 L174 108 L174 116 Z"/>
+  <text x="113.5" y="112" dy=".35em" text-anchor="middle">Mobile app</text>
+  <text x="171.5" y="148" text-anchor="middle">one week</text>
+
+  <!-- security review: weeks 7 and 8, free in week 9, up to the start of launch preparation -->
+  <rect class="free" x="244" y="158" width="29" height="40" data-value="1"/>
+  <rect class="side" x="186" y="158" width="58" height="40" data-value="2"/>
+  <line class="wall" x1="273" y1="80" x2="273" y2="198" data-value="9"/>
+  <path class="slip" d="M250 178 H262"/>
+  <path class="slip-head" d="M268 178 L261 174 L261 182 Z"/>
+  <text x="215" y="170" dy=".35em" text-anchor="middle">Security<tspan x="215" dy="16">review</tspan></text>
+  <text x="258.5" y="214" text-anchor="middle">one week</text>
+
+  <!-- the launch, at the end of week 12, and the dashed line it moves to when the bar is late -->
+  <line class="launch" x1="360" y1="31" x2="360" y2="200" data-value="12"/>
+  <line class="moved" x1="389" y1="31" x2="389" y2="200"/>
+  <path class="push" d="M361 60 H380"/>
+  <path class="push-head" d="M386 60 L379 56 L379 64 Z"/>
+  <text class="launch-label" x="360" y="214" text-anchor="middle">launch</text>
+</svg>

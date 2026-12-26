@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 260" role="img"
+     aria-label="A read asks the cache first; the database is asked only on a miss, and the answer is then written to the cache." width="400" height="260">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: read.B → ask-cache.T | read.B → ask-database.T | read.B → write-cache.T -->
+  <!-- constants: W 400, PAD 8, head band y 8 to 32, lanes 64 high with 12 between (y 36, 112, 188), H = 252 + 8;
+       lane centres y 68, 144, 220; columns centred on x 116, 200, 317; divider x 158; nodes 36 high, 24 apart -->
+  <defs>
+    <style>
+      #fig-1 .lane  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .part  { font-size: 13px; font-weight: 700; }
+      #fig-1 .head  { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+      #fig-1 .step  { font-size: 13px; }
+      #fig-1 .all-i { fill: var(--muted-ink); }
+      #fig-1 .mis-i { fill: var(--info-ink); }
+      #fig-1 .all-n { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .mis-n { fill: var(--bg); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .all-e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .mis-e { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    </style>
+    <marker id="fig-1-all" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-mis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- decoration first: the lanes, then the divider between every read and a miss -->
+  <g>
+    <rect class="lane" x="8" y="36"  width="384" height="64" rx="6"/>
+    <rect class="lane" x="8" y="112" width="384" height="64" rx="6"/>
+    <rect class="lane" x="8" y="188" width="384" height="64" rx="6"/>
+    <line x1="158" y1="12" x2="158" y2="252" style="stroke:var(--muted-line)" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- the head band: both labels start at the left edge of their first node -->
+  <text class="head all-i" x="86" y="24">first</text>
+  <text class="head mis-i" x="170" y="24">only on a miss</text>
+
+  <!-- lane labels, centred on each lane: y = lane centre, dy corrects the baseline -->
+  <text class="part" x="16" y="68"  dy=".35em">read</text>
+  <text class="part" x="16" y="144" dy=".35em">cache</text>
+  <text class="part" x="16" y="220" dy=".35em">database</text>
+
+  <!-- the read: one bar over the whole time, solid up to the divider, dashed where it goes on only on a miss -->
+  <g data-name="read">
+    <rect x="158" y="62" width="222" height="12" rx="3" stroke-dasharray="5 4" style="fill:var(--bg); stroke:var(--info); stroke-width:1.5"/>
+    <rect x="86" y="62" width="72" height="12" rx="3" style="fill:var(--muted); stroke:var(--muted); stroke-width:1.5"/>
+  </g>
+
+  <!-- the three arrows: each starts at the bottom of the read bar (y 74) and ends 3 short of the top of its node -->
+  <path class="all-e" d="M116 74 V123" marker-end="url(#fig-1-all)"/>
+  <path class="mis-e" d="M200 74 V199" marker-end="url(#fig-1-mis)"/>
+  <path class="mis-e" d="M317 74 V123" marker-end="url(#fig-1-mis)"/>
+
+  <!-- steps, each in the lane of the part it reaches, further right when later -->
+  <rect class="all-n" data-name="ask-cache" x="86" y="126" width="60" height="36" rx="6"/>
+  <text class="step" x="116" y="144" dy=".35em" text-anchor="middle">asked</text>
+  <rect class="mis-n" data-name="ask-database" x="170" y="202" width="60" height="36" rx="6"/>
+  <text class="step" x="200" y="220" dy=".35em" text-anchor="middle">asked</text>
+  <rect class="mis-n" data-name="write-cache" x="254" y="126" width="126" height="36" rx="6"/>
+  <text class="step" x="317" y="144" dy=".35em" text-anchor="middle">answer written</text>
+</svg>

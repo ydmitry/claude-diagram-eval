@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 300" role="img"
+     aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="400" height="300">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .num   { font-size: 13px; font-weight: 700; }
+      #fig-1 .tick  { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .now   { font-size: 12px; font-weight: 700; }
+      #fig-1 .mute  { fill: var(--muted-ink); }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .loss  { fill: var(--error); fill-opacity: .28; }
+      #fig-1 .gain  { fill: var(--ok); fill-opacity: .28; }
+      #fig-1 .rev   { fill: none; stroke: var(--text); stroke-width: 2.5; }
+      #fig-1 .cost  { fill: none; stroke: var(--muted); stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- x: quarter i (0 to 7) starts at 20 + 45i. y: 220 - 2.4 * value, so zero is at 220 -->
+  <!-- gap between the two lines: its area is the sum of the quarterly differences -->
+  <path class="loss" d="M20 112 H65 V104.8 H110 V95.2 H155 V90.4 H200 V88 H245 V109.6 H200 V131.2 H155 V148 H110 V162.4 H65 V172 H20 Z"/>
+  <path class="gain" d="M245 80.8 H290 V52 H335 V16 H380 V66.4 H335 V76 H290 V85.6 H245 Z"/>
+
+  <line x1="20" y1="220" x2="380" y2="220" style="stroke:var(--muted-line)"/>
+  <!-- divider where Q6 starts: before that, and from then on -->
+  <line x1="245" y1="36" x2="245" y2="220" style="stroke:var(--muted-line)" stroke-dasharray="4 4"/>
+
+  <path class="cost" d="M20 112 H65 V104.8 H110 V95.2 H155 V90.4 H200 V88 H245 V85.6 H290 V76 H335 V66.4 H380"/>
+  <path class="rev"  d="M20 172 H65 V162.4 H110 V148 H155 V131.2 H200 V109.6 H245 V80.8 H290 V52 H335 V16 H380"/>
+
+  <text class="lbl mute" x="20" y="104">Costs</text>
+  <text class="lbl" x="20" y="189">Revenue</text>
+
+  <text class="num err-i" x="110" y="126.4" dy=".35em" text-anchor="middle">97</text>
+  <text class="num ok-i" x="357.5" y="41" dy=".35em" text-anchor="middle">33</text>
+
+  <text class="num" x="267.5" y="74" text-anchor="middle">58</text>
+  <text class="num mute" x="267.5" y="101" text-anchor="middle">56</text>
+
+  <text class="tick" x="42.5" y="236" text-anchor="middle">Q1</text>
+  <text class="now" x="267.5" y="236" text-anchor="middle">Q6</text>
+  <text class="tick" x="357.5" y="236" text-anchor="middle">Q8</text>
+
+  <!-- the whole track is the 97 lost; the fill is 33 / 97 * 360 = 122.47 -->
+  <rect x="20" y="252" width="360" height="18" rx="3" style="fill:var(--error-zone); stroke:var(--error-line)"/>
+  <rect x="20" y="252" width="122.47" height="18" rx="3" data-value="33" data-of="97" style="fill:var(--ok)"/>
+  <text class="num ok-i" x="20" y="290">33 earned back</text>
+  <text class="num err-i" x="380" y="290" text-anchor="end">of the 97 lost</text>
+</svg>

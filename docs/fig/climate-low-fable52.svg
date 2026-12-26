@@ -1,0 +1,84 @@
+<!-- scale: x = 88 + (t + 39) * 4, one unit of 4 per degree, for both rows -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 144" role="img"
+     aria-label="Yakutsk swings from −39 degrees in January to 20 in July, while Singapore stays between 26 and 28 all year." width="400" height="144">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .city  { font-size: 13px; font-weight: 700; }
+      #fig-1 .num   { font-size: 13px; font-variant-numeric: tabular-nums; fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .dim   { font-size: 12px; fill: var(--text-dim); }
+      #fig-1 .rail  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .span  { fill: var(--info); }
+    </style>
+  </defs>
+
+  <!-- the shared scale, from the lowest value to the highest: x 88 to 356 -->
+  <g>
+    <rect class="rail" x="88" y="40" width="268" height="16" rx="3"/>
+    <rect class="rail" x="88" y="104" width="268" height="16" rx="3"/>
+  </g>
+
+  <!-- Yakutsk: x(-39) = 88, x(20) = 324 -->
+  <text class="city" x="76" y="48" dy=".35em" text-anchor="end">Yakutsk</text>
+  <rect class="span" x="88" y="40" width="236" height="16" rx="3"/>
+  <text class="num" x="88" y="32">−39</text>
+  <text class="num" x="324" y="32" text-anchor="end">20</text>
+  <text class="dim" x="88" y="72">January</text>
+  <text class="dim" x="324" y="72" text-anchor="end">July</text>
+
+  <!-- Singapore: x(26) = 348, x(28) = 356 -->
+  <text class="city" x="76" y="112" dy=".35em" text-anchor="end">Singapore</text>
+  <rect class="span" x="348" y="104" width="8" height="16" rx="3"/>
+  <text class="num" x="344" y="96" text-anchor="end">26</text>
+  <text class="num" x="360" y="96">28</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 340 310" role="img"
+     aria-label="Twelve customers use the API and nine use the dashboard; five use both, and those five bring half of the revenue." width="340" height="310">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- Geometry, derived. One dot is one customer.
+       Circle areas keep 12 to 9: RA = 76, RB = 76 x sqrt(9/12) = 65.8.
+       Overlap area is 5/12 of the API circle: centre distance D = 59.5.
+       API centre (96.1, 134), dashboard centre (155.6, 134); the circles cross at x = 138, y = 134 -/+ 63.4.
+       Track = the whole revenue, 240 wide from x = 78; its fill = 120, centred under the crossing at x = 138.
+       Bands: labels 20 to 52, Venn 58 to 210, fan 197.4 to 254, track 254 to 270, label to 294, H = 310. -->
+  <defs>
+    <style>
+      #fig-1 .set   { font-size: 13px; font-weight: 700; }
+      #fig-1 .count { font-size: 12px; font-weight: 400; fill: var(--text-dim); }
+      #fig-1 .both  { font-size: 13px; font-weight: 600; fill: var(--info-ink); }
+      #fig-1 .disc  { fill: var(--bg); }
+      #fig-1 .ring  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .lens  { fill: var(--info); fill-opacity: .14; }
+      #fig-1 .fan   { fill: var(--info); fill-opacity: .14; }
+      #fig-1 .edge  { stroke: var(--info-line); stroke-width: 1; }
+      #fig-1 .one   { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+      #fig-1 .one[data-on] { fill: var(--info); stroke: var(--info); }
+      #fig-1 .track { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .share { fill: var(--info); }
+    </style>
+  </defs>
+
+  <!-- the fan: from the point where the circles cross down to the two ends of the fill; drawn first, under the discs -->
+  <polygon class="fan" points="138,197.4 198,254 78,254"/>
+  <line class="edge" x1="138" y1="197.4" x2="78" y2="254"/>
+  <line class="edge" x1="138" y1="197.4" x2="198" y2="254"/>
+
+  <!-- the two sets: discs, the tinted overlap, then the outlines on top -->
+  <circle class="disc" cx="96.1" cy="134" r="76"/>
+  <circle class="disc" cx="155.6" cy="134" r="65.8"/>
+  <path class="lens" d="M138 70.6 A65.8 65.8 0 0 0 138 197.4 A76 76 0 0 0 138 70.6 Z"/>
+  <circle class="ring" cx="96.1" cy="134" r="76"/>
+  <circle class="ring" cx="155.6" cy="134" r="65.8"/>
+
+  <!-- the API circle: twelve customers, the five in the overlap marked -->
+  <g data-value="5" data-of="12">
+    <circle class="one" cx="40" cy="116" r="5"/>
+    <circle class="one" cx="40" cy="152" r="5"/>
+    <circle class="one" cx="66" cy="92" r="5"/>
+    <circle class="one" cx="66" cy="176" r="5"/>
+    <circle class="one" cx="71" cy="134" r="5"/>
+    <circle class="one" cx="96" cy="76" r="5"/>
+    <circle class="one" cx="96" cy="192" r="5"/>
+    <circle class="one" data-on="" cx="111" cy="116" r="5"/>
+    <circle class="one" data-on="" cx="111" cy="152" r="5"/>
+    <circle class="one" data-on="" cx="143" cy="99" r="5"/>
+    <circle class="one" data-on="" cx="143" cy="169" r="5"/>
+    <circle class="one" data-on="" cx="151" cy="134" r="5"/>
+  </g>
+  <!-- the customers who use the dashboard only: with the five above, nine -->
+  <g>
+    <circle class="one" cx="179" cy="91" r="5"/>
+    <circle class="one" cx="179" cy="177" r="5"/>
+    <circle class="one" cx="201" cy="117" r="5"/>
+    <circle class="one" cx="201" cy="151" r="5"/>
+  </g>
+
+  <!-- the whole revenue, and the half the five bring: 1 / 2 x 240 = 120 -->
+  <rect class="track" x="78" y="254" width="240" height="16" rx="3"/>
+  <rect class="share" x="78" y="254" width="120" height="16" rx="3" data-value="1" data-of="2"/>
+
+  <!-- labels: every word stands in the text -->
+  <text class="set" x="20" y="32">API<tspan class="count" x="20" dy="16">twelve customers</tspan></text>
+  <text class="set" x="221.4" y="32" text-anchor="end">dashboard<tspan class="count" x="221.4" dy="16">nine</tspan></text>
+  <text class="both" x="186" y="229">five use both</text>
+  <text class="both" x="138" y="289" text-anchor="middle">half of the revenue</text>
+</svg>

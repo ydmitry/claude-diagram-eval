@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 212" role="img"
+     aria-label="The Earth's axis keeps the same tilt all year: in June the north leans toward the Sun, in December, on the other side of the orbit, it leans away." width="400" height="212">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- Sun centre 200,108; orbit rx 130, ry 56; Earth centres 70 and 330, r 28;
+       both axes run from -19,44 to 19,-44 (23.4 degrees off the upright) -->
+  <defs>
+    <style>
+      #fig-1 text { font-size: 12px; text-anchor: middle; }
+      #fig-1 .head { font-size: 14px; font-weight: 700; }
+      #fig-1 .ink { fill: var(--info-ink); }
+      #fig-1 .orbit { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .chev { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      #fig-1 .sun { fill: none; stroke: var(--text); stroke-width: 2.5; }
+      #fig-1 .rays { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+      #fig-1 .globe { fill: var(--bg); }
+      #fig-1 .north { fill: var(--info-line); }
+      #fig-1 .rim { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .up { stroke: var(--muted); stroke-dasharray: 3 3; }
+      #fig-1 .axis { stroke: var(--info); stroke-width: 3; stroke-linecap: round; }
+      #fig-1 .tip { fill: var(--info); }
+      #fig-1 .link { fill: none; stroke: var(--info-line); stroke-width: 1.5; }
+    </style>
+  </defs>
+  <ellipse class="orbit" cx="200" cy="108" rx="130" ry="56"/>
+  <path class="chev" d="M197 159 l5 5 -5 5 M203 47 l-5 5 5 5"/>
+  <path class="link" d="M89 40 V24 H182 M256 24 H349 V40"/>
+  <path class="rays" d="M225.0 108.0 L231.0 108.0 M217.7 125.7 L221.9 129.9 M200.0 133.0 L200.0 139.0 M182.3 125.7 L178.1 129.9 M175.0 108.0 L169.0 108.0 M182.3 90.3 L178.1 86.1 M200.0 83.0 L200.0 77.0 M217.7 90.3 L221.9 86.1"/>
+  <circle class="sun" cx="200" cy="108" r="20"/>
+  <g transform="translate(70,108)">
+    <circle class="globe" r="28"/>
+    <path class="north" d="M-25.7 -11.1 A28 28 0 0 1 25.7 11.1 Z"/>
+    <circle class="rim" r="28"/>
+    <line class="up" x1="0" y1="44" x2="0" y2="-48"/>
+    <line class="axis" x1="-19" y1="44" x2="19" y2="-44"/>
+    <circle class="tip" cx="19" cy="-44" r="3.5"/>
+  </g>
+  <g transform="translate(330,108)">
+    <circle class="globe" r="28"/>
+    <path class="north" d="M-25.7 -11.1 A28 28 0 0 1 25.7 11.1 Z"/>
+    <circle class="rim" r="28"/>
+    <line class="up" x1="0" y1="44" x2="0" y2="-48"/>
+    <line class="axis" x1="-19" y1="44" x2="19" y2="-44"/>
+    <circle class="tip" cx="19" cy="-44" r="3.5"/>
+  </g>
+  <text class="ink" x="219" y="28">same tilt</text>
+  <text class="ink" x="89" y="55">north</text>
+  <text class="ink" x="349" y="55">north</text>
+  <text x="200" y="153">Sun</text>
+  <text x="70" y="178"><tspan class="head">June</tspan><tspan x="70" dy="18">leans toward the Sun</tspan></text>
+  <text x="330" y="178"><tspan class="head">December</tspan><tspan x="330" dy="18">leans away</tspan></text>
+</svg>

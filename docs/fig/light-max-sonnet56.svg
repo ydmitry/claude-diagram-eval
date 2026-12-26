@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 196" role="img"
+     aria-label="Sunlight reaches Earth in 8 minutes and Neptune in 4 hours, but the nearest star is 4 years away." width="400" height="196">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- both lines run from x=43 to x=372 (329 units). Lower line: Neptune at its end, Earth at 8/240 of it, x=54.
+       Upper line: the whole lower line is under 0.04 units of it, so it is one dot. -->
+  <defs>
+    <style>
+      #fig-1 .name  { font-size: 13px; fill: var(--muted-ink); }
+      #fig-1 .time  { font-size: 16px; font-weight: 700; fill: var(--text); }
+      #fig-1 .zoom  { fill: none; stroke: var(--muted-line); stroke-width: 1.5; }
+      #fig-1 .way   { stroke: var(--muted); stroke-width: 2; }
+      #fig-1 .light { stroke: var(--info); stroke-width: 3; }
+      #fig-1 .ray   { stroke: var(--info); stroke-width: 2; stroke-linecap: round; }
+      #fig-1 .sun   { fill: var(--info); }
+      #fig-1 .body  { fill: var(--text); }
+    </style>
+  </defs>
+
+  <!-- zoom frame: the dot above, opened up -->
+  <path class="zoom" d="M43 69 L22 100 M43 69 L378 100" stroke-dasharray="4 4"/>
+  <rect class="zoom" x="16" y="100" width="368" height="82" rx="6"/>
+
+  <!-- upper line: all the way to the nearest star -->
+  <line class="way" x1="43" y1="64" x2="372" y2="64"/>
+  <circle class="sun" cx="43" cy="64" r="4.5"/>
+  <path class="body" d="M372 54.5 L374.4 60.7 L381 61.1 L375.8 65.2 L377.6 71.7 L372 68 L366.4 71.7 L368.2 65.2 L363 61.1 L369.6 60.7 Z"/>
+  <text class="name" x="382" y="26" text-anchor="end">nearest star<tspan class="time" x="382" dy="20">4 years</tspan></text>
+
+  <!-- lower line: the Sun, its light to Neptune, Earth on the way -->
+  <line class="light" x1="43" y1="126" x2="372" y2="126"/>
+  <circle class="sun" cx="36" cy="126" r="7"/>
+  <path class="ray" d="M36 116.5 V113 M36 135.5 V139 M26.5 126 H23 M42.7 132.7 L45.2 135.2 M29.3 132.7 L26.8 135.2 M29.3 119.3 L26.8 116.8 M42.7 119.3 L45.2 116.8"/>
+  <circle class="body" cx="54" cy="126" r="4"/>
+  <circle class="body" cx="372" cy="126" r="6"/>
+  <text class="name" x="49" y="152">Earth<tspan class="time" x="49" dy="20">8 minutes</tspan></text>
+  <text class="name" x="378" y="152" text-anchor="end">Neptune<tspan class="time" x="378" dy="20">4 hours</tspan></text>
+</svg>

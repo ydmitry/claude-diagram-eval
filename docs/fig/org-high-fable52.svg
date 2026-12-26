@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 222" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="222">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- constants: W 400, PAD 16, GAP 24; head box 168x40 at (68,16), centred on the middle team (x 152);
+       team boxes 64x56 on the row y 116, x 32 / 120 / 208 (centres 64, 152, 240);
+       group outline = team row + 16 each side: x 16..288, y 100..206;
+       engineer node 72x56 at (312,116), centre x 348; H = 206 + PAD = 222 -->
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 12px; }
+      #fig-1 .head   { font-size: 13px; font-weight: 600; }
+      #fig-1 .card   { fill: var(--bg); stroke: var(--border); }
+      #fig-1 .group  { fill: none; stroke: var(--muted-line); }
+      #fig-1 .dim    { fill: var(--text-dim); }
+      #fig-1 .line   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .direct { fill: none; stroke: var(--info); stroke-width: 2; }
+      #fig-1 .solo   { fill: var(--info-zone); stroke: var(--info-line); }
+      #fig-1 .solo-i { fill: var(--info-ink); font-weight: 600; }
+    </style>
+    <!-- a team: one person in front of two more -->
+    <symbol id="fig-1-team" viewBox="0 0 48 32">
+      <g style="fill:var(--muted-line)">
+        <circle cx="11" cy="9" r="5"/>
+        <path d="M2 30 a9 9 0 0 1 18 0 z"/>
+        <circle cx="37" cy="9" r="5"/>
+        <path d="M28 30 a9 9 0 0 1 18 0 z"/>
+      </g>
+      <g style="fill:var(--muted); stroke:var(--bg)" stroke-width="2">
+        <circle cx="24" cy="10" r="6"/>
+        <path d="M12 32 a12 12 0 0 1 24 0 z"/>
+      </g>
+    </symbol>
+    <!-- one person -->
+    <symbol id="fig-1-person" viewBox="0 0 24 32">
+      <g style="fill:var(--info)">
+        <circle cx="12" cy="9" r="6"/>
+        <path d="M1 32 a11 12 0 0 1 22 0 z"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- decoration first: the outline of the group, then the reporting lines -->
+  <rect class="group" x="16" y="100" width="272" height="106" rx="12" stroke-dasharray="4 4"/>
+  <!-- the teams: head bottom (152,56) down to the bus at y 80, then to each team's top (y 116) -->
+  <path class="line" d="M152 56 V116"/>
+  <path class="line" d="M152 80 H64 V116"/>
+  <path class="line" d="M152 80 H240 V116"/>
+  <!-- the engineer: a line of its own from the head's right side (236,36), outside the group -->
+  <path class="direct" d="M236 36 H348 V116"/>
+
+  <!-- head -->
+  <rect class="card" data-name="head" x="68" y="16" width="168" height="40" rx="8"/>
+  <text class="head" x="152" y="36" dy=".35em" text-anchor="middle">Head of engineering</text>
+
+  <!-- three teams inside the outline -->
+  <rect class="card" x="32" y="116" width="64" height="56" rx="8"/>
+  <use href="#fig-1-team" x="40" y="128" width="48" height="32"/>
+  <rect class="card" x="120" y="116" width="64" height="56" rx="8"/>
+  <use href="#fig-1-team" x="128" y="128" width="48" height="32"/>
+  <rect class="card" x="208" y="116" width="64" height="56" rx="8"/>
+  <use href="#fig-1-team" x="216" y="128" width="48" height="32"/>
+  <text class="lbl dim" x="152" y="194" text-anchor="middle">Three teams</text>
+
+  <!-- the security engineer, outside the outline -->
+  <rect class="solo" data-name="engineer" x="312" y="116" width="72" height="56" rx="28"/>
+  <use href="#fig-1-person" x="336" y="128" width="24" height="32"/>
+  <text class="lbl solo-i" x="348" y="190" text-anchor="middle">Security<tspan x="348" dy="16">engineer</tspan></text>
+</svg>

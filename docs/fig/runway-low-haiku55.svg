@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 260" role="img"
+     aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="720" height="260">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .head  { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+      #fig-1 .rev   { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .cost  { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; stroke-linejoin: round; stroke-linecap: round; }
+      #fig-1 .lost  { fill: var(--error); fill-opacity: 0.10; }
+      #fig-1 .earn  { fill: var(--ok); fill-opacity: 0.10; }
+    </style>
+  </defs>
+
+  <!-- decoration first: the two zones, the loss on the left, the earn-back on the right -->
+  <g class="decor">
+    <rect class="lost" x="20"  y="20" width="390" height="200" rx="6"/>
+    <rect class="earn" x="410" y="20" width="290" height="200" rx="6"/>
+  </g>
+
+  <!-- zone labels -->
+  <text class="head" x="32"  y="40" style="fill:var(--error-ink)">lost 97</text>
+  <text class="head" x="422" y="40" style="fill:var(--ok-ink)">earned 33</text>
+
+  <!-- costs first (under), revenue on top -->
+  <polyline id="fig-1-costs" class="cost" points="50,130 130,124 210,116 290,112 370,110 450,108 530,100 610,92"/>
+  <polyline id="fig-1-revenue" class="rev" points="50,180 130,172 210,160 290,146 370,128 450,104 530,80 610,50"/>
+
+  <!-- direct line labels at the right-hand end -->
+  <text class="lbl" x="622" y="54"  style="fill:var(--text)">revenue</text>
+  <text class="lbl" x="622" y="96"  style="fill:var(--muted-ink)">costs</text>
+
+  <!-- quarter labels along the bottom -->
+  <text class="lbl" x="50"  y="244" text-anchor="middle" style="fill:var(--text-dim)">Q1</text>
+  <text class="lbl" x="130" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q2</text>
+  <text class="lbl" x="210" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q3</text>
+  <text class="lbl" x="290" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q4</text>
+  <text class="lbl" x="370" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q5</text>
+  <text class="lbl" x="450" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q6</text>
+  <text class="lbl" x="530" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q7</text>
+  <text class="lbl" x="610" y="244" text-anchor="middle" style="fill:var(--text-dim)">Q8</text>
+</svg>

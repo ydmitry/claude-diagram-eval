@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 290" role="img"
+     aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="400" height="290">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .tick   { font-size: 12px; fill: var(--text-dim); }
+      #fig-1 .lbl    { font-size: 13px; font-weight: 700; }
+      #fig-1 .num    { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+      #fig-1 .base   { stroke: var(--muted-line); }
+      #fig-1 .rev    { fill: none; stroke: var(--info); stroke-width: 2; stroke-linejoin: round; }
+      #fig-1 .cost   { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 5 3; }
+      #fig-1 .rev-d  { fill: var(--info); }
+      #fig-1 .cost-d { fill: var(--muted); }
+      #fig-1 .loss   { fill: url(#fig-1-hatch); stroke: var(--error); }
+      #fig-1 .gain   { fill: var(--ok); stroke: var(--ok); }
+      #fig-1 .hatch  { stroke: var(--error); stroke-width: 1.6; }
+      #fig-1 .rev-i  { fill: var(--info-ink); }
+      #fig-1 .cost-i { fill: var(--muted-ink); }
+      #fig-1 .ok-i   { fill: var(--ok-ink); }
+      #fig-1 .err-i  { fill: var(--error-ink); }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line class="hatch" x1="0" y1="0" x2="0" y2="6"/>
+    </pattern>
+  </defs>
+
+  <!-- scale: y = 210 - 2 * value, from zero at the baseline; quarters every 40 from x = 48 -->
+  <line class="base" x1="28" y1="210" x2="348" y2="210"/>
+  <g>
+    <text class="tick" x="48" y="228" text-anchor="middle">Q1</text>
+    <text class="tick" x="88" y="228" text-anchor="middle">Q2</text>
+    <text class="tick" x="128" y="228" text-anchor="middle">Q3</text>
+    <text class="tick" x="168" y="228" text-anchor="middle">Q4</text>
+    <text class="tick" x="208" y="228" text-anchor="middle">Q5</text>
+    <text class="tick" x="248" y="228" text-anchor="middle">Q6</text>
+    <text class="tick" x="288" y="228" text-anchor="middle">Q7</text>
+    <text class="tick" x="328" y="228" text-anchor="middle">Q8</text>
+  </g>
+  <!-- the gap at each quarter, from costs to revenue -->
+  <g>
+    <rect class="loss" x="40" y="120" width="16" height="50"/>
+    <rect class="loss" x="80" y="114" width="16" height="48"/>
+    <rect class="loss" x="120" y="106" width="16" height="44"/>
+    <rect class="loss" x="160" y="102" width="16" height="34"/>
+    <rect class="loss" x="200" y="100" width="16" height="18"/>
+    <rect class="gain" x="240" y="94" width="16" height="4"/>
+    <rect class="gain" x="280" y="70" width="16" height="20"/>
+    <rect class="gain" x="320" y="40" width="16" height="42"/>
+  </g>
+  <polyline class="cost" points="48,120 88,114 128,106 168,102 208,100 248,98 288,90 328,82"/>
+  <polyline class="rev" points="48,170 88,162 128,150 168,136 208,118 248,94 288,70 328,40"/>
+  <g>
+    <circle class="rev-d" cx="48" cy="170" r="3"/>
+    <circle class="rev-d" cx="88" cy="162" r="3"/>
+    <circle class="rev-d" cx="128" cy="150" r="3"/>
+    <circle class="rev-d" cx="168" cy="136" r="3"/>
+    <circle class="rev-d" cx="208" cy="118" r="3"/>
+    <circle class="rev-d" cx="248" cy="94" r="3"/>
+    <circle class="rev-d" cx="288" cy="70" r="3"/>
+    <circle class="rev-d" cx="328" cy="40" r="3"/>
+    <circle class="cost-d" cx="48" cy="120" r="3"/>
+    <circle class="cost-d" cx="88" cy="114" r="3"/>
+    <circle class="cost-d" cx="128" cy="106" r="3"/>
+    <circle class="cost-d" cx="168" cy="102" r="3"/>
+    <circle class="cost-d" cx="208" cy="100" r="3"/>
+    <circle class="cost-d" cx="248" cy="98" r="3"/>
+    <circle class="cost-d" cx="288" cy="90" r="3"/>
+    <circle class="cost-d" cx="328" cy="82" r="3"/>
+  </g>
+  <text class="lbl rev-i" x="340" y="44">Revenue</text>
+  <text class="lbl cost-i" x="340" y="86">Costs</text>
+  <text class="num rev-i" x="236" y="88" text-anchor="end">58</text>
+  <text class="num cost-i" x="260" y="114">56</text>
+
+  <!-- the share earned back: 33 / 97 x 320 = 108.9 -->
+  <text class="lbl ok-i" x="40" y="256">earned 33</text>
+  <text class="lbl err-i" x="360" y="256" text-anchor="end">lost 97</text>
+  <rect class="loss" x="40" y="264" width="320" height="14" rx="3"/>
+  <rect class="gain" x="40" y="264" width="108.9" height="14" rx="3" data-value="33" data-of="97"/>
+</svg>

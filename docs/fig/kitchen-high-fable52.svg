@@ -1,0 +1,90 @@
+<!-- constants: W 400, X0 32, TRACK 336 for the scale 0..80, so one degree is 4.2 units;
+     5 degrees is X0 + 21 = 53, 63 degrees is X0 + 264.6 = 296.6, the track ends at 368.
+     bands: PAD 16, zone labels (baseline 28), track 42..70, limit labels (baseline 92), PAD 16; H 108 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 108" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="108">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 13px; }
+      #fig-1 .zone   { font-size: 13px; font-weight: 700; }
+      #fig-1 .ok-i   { fill: var(--ok-ink); }
+      #fig-1 .warn-i { fill: var(--warn-ink); }
+      #fig-1 .safe   { fill: var(--ok); }
+      #fig-1 .risk   { stroke: var(--warn-line); }
+      #fig-1 .limit  { stroke: var(--text); stroke-width: 2; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+      <rect width="7" height="7" style="fill:var(--warn-zone)"/>
+      <line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--warn)" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+
+  <!-- the three zones on one scale: safe, limited, safe -->
+  <rect class="safe" x="32" y="42" width="21" height="28" data-value="5"/>
+  <rect class="risk" x="53" y="42" width="243.6" height="28" fill="url(#fig-1-hatch)"/>
+  <rect class="safe" x="296.6" y="42" width="71.4" height="28"/>
+
+  <!-- the two limits: a rule through the track at each -->
+  <line class="limit" x1="53" y1="36" x2="53" y2="76" data-value="5"/>
+  <line class="limit" x1="296.6" y1="36" x2="296.6" y2="76" data-value="63"/>
+
+  <!-- zone labels, each centred over its zone: 42.5, 174.8, 332.3 -->
+  <text class="zone ok-i" x="42.5" y="28" text-anchor="middle">safe</text>
+  <text class="zone warn-i" x="174.8" y="28" text-anchor="middle">not more than two hours</text>
+  <text class="zone ok-i" x="332.3" y="28" text-anchor="middle">safe</text>
+
+  <!-- limit labels, each centred under its rule -->
+  <text class="lbl" x="53" y="92" text-anchor="middle">5 degrees</text>
+  <text class="lbl" x="296.6" y="92" text-anchor="middle">63</text>
+</svg>

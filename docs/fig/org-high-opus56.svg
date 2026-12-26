@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 392 200" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="392" height="200">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- PAD 16; team blocks 48 wide, gutter 24: x 16, 88, 160, centre of the row 112
+       head 176 x 40 centred on 112: x 24 to 200, y 16 to 56
+       security card 112 x 48: x 264 to 376, centre 320; second row y 104 to 152 -->
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 13px; }
+      #fig-1 .strong { font-weight: 600; }
+      #fig-1 .info-i { fill: var(--info-ink); }
+      #fig-1 .person { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .single { fill: var(--bg); stroke: var(--info); stroke-width: 2; }
+      #fig-1 .team   { fill: var(--muted-zone); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .line   { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .own    { fill: none; stroke: var(--info); stroke-width: 2; }
+      #fig-1 .g-mute { fill: var(--muted); }
+      #fig-1 .g-info { fill: var(--info); }
+    </style>
+    <symbol id="fig-1-person" viewBox="0 0 16 20">
+      <circle cx="8" cy="5" r="4.5"/>
+      <path d="M0 20 V18 A8 7 0 0 1 16 18 V20 Z"/>
+    </symbol>
+  </defs>
+
+  <!-- reporting lines, under the nodes -->
+  <path class="line" d="M112 56 V104 M40 104 V80 H184 V104"/>
+  <path class="own" d="M200 36 H320 V104"/>
+
+  <!-- the head -->
+  <rect class="person" data-name="head" x="24" y="16" width="176" height="40" rx="8"/>
+  <use class="g-mute" href="#fig-1-person" x="36" y="26" width="16" height="20"/>
+  <text class="lbl strong" x="60" y="36" dy=".35em">head of engineering</text>
+
+  <!-- the teams -->
+  <rect class="team" x="16" y="104" width="48" height="48" rx="4"/>
+  <rect class="team" x="88" y="104" width="48" height="48" rx="4"/>
+  <rect class="team" x="160" y="104" width="48" height="48" rx="4"/>
+  <path class="line" d="M16 160 V166 H208 V160"/>
+  <text class="lbl" x="112" y="184" text-anchor="middle">Three teams</text>
+
+  <!-- the security engineer: one person, outside the bracket, on a line of its own -->
+  <rect class="single" data-name="security" x="264" y="104" width="112" height="48" rx="8"/>
+  <use class="g-info" href="#fig-1-person" x="278" y="118" width="16" height="20"/>
+  <text class="lbl strong info-i" x="304" y="124">security<tspan x="304" dy="17">engineer</tspan></text>
+</svg>

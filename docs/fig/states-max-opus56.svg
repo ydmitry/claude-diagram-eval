@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 172" role="img"
+     aria-label="An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery." width="400" height="172">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: draft.R → paid.L | paid.R → packed.L | packed.R → shipped.L | shipped.R → delivered.L | draft.B → cancelled.T | paid.B → cancelled.T | shipped.B → returned.T | delivered.B → returned.T -->
+  <!-- W 400, PAD 12. Columns at 40 + 80i: draft 40, paid 120, packed 200, shipped 280, delivered 360.
+       Bands: state names, baseline 27 | track, dots centred on y 48, r 7 | ways back, 55 to 125 | boxes, 128 to 160 | PAD, so H = 172.
+       Each box is 136 wide and centred under its two columns: 12 to 148 (centre 80), 252 to 388 (centre 320).
+       Wall: 4 wide on x 166, between paid and packed, open from 34 to 62 where the track runs. -->
+  <defs>
+    <style>
+      #fig-1 .state { font-size: 13px; font-weight: 600; text-anchor: middle; }
+      #fig-1 .when  { font-size: 12px; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+      #fig-1 .node  { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .zone  { fill: var(--ok); }
+      #fig-1 .wall  { fill: var(--muted); }
+      #fig-1 .step  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .open  { fill: none; stroke: var(--ok); stroke-width: 2; }
+      #fig-1 .shut  { fill: none; stroke: var(--error); stroke-width: 2; stroke-linecap: round; }
+      #fig-1 .badge { fill: var(--surface); stroke: var(--error); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--ok)"/>
+    </marker>
+  </defs>
+
+  <!-- the zone in which an order can still be cancelled, and the wall that ends it -->
+  <rect class="zone" x="0" y="0" width="166" height="172" fill-opacity="0.10"/>
+  <rect class="wall" x="164" y="0" width="4" height="34"/>
+  <rect class="wall" x="164" y="62" width="4" height="110"/>
+
+  <!-- the steps forward: each lands 3 short of the next dot -->
+  <line class="step" x1="47" y1="48" x2="110" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="127" y1="48" x2="190" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="207" y1="48" x2="270" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="287" y1="48" x2="350" y2="48" marker-end="url(#fig-1-step)"/>
+
+  <!-- the ways back that are open: straight down, 3 short of the box; the two with a condition leave a gap for it -->
+  <path class="open" d="M40 55 V125" marker-end="url(#fig-1-open)"/>
+  <path class="open" d="M120 55 V125" marker-end="url(#fig-1-open)"/>
+  <path class="open" d="M280 55 V125" stroke-dasharray="13 36 40" marker-end="url(#fig-1-open)"/>
+  <path class="open" d="M360 55 V125" stroke-dasharray="13 36 40" marker-end="url(#fig-1-open)"/>
+
+  <!-- the way back that is closed: from packed toward cancelled, stopped at the wall -->
+  <path class="shut" d="M200 57 V136 Q200 144 192 144 H179" stroke-dasharray="4 5"/>
+  <circle class="badge" cx="166" cy="144" r="9"/>
+  <path class="shut" d="M162.5 140.5 l7 7 m0 -7 l-7 7"/>
+
+  <!-- the states an order passes through -->
+  <circle class="node" data-name="draft" cx="40" cy="48" r="7"/>
+  <circle class="node" data-name="paid" cx="120" cy="48" r="7"/>
+  <circle class="node" data-name="packed" cx="200" cy="48" r="7"/>
+  <circle class="node" data-name="shipped" cx="280" cy="48" r="7"/>
+  <circle class="node" data-name="delivered" cx="360" cy="48" r="7"/>
+  <text class="state" x="40" y="27">draft</text>
+  <text class="state" x="120" y="27">paid</text>
+  <text class="state" x="200" y="27">packed</text>
+  <text class="state" x="280" y="27">shipped</text>
+  <text class="state" x="360" y="27">delivered</text>
+
+  <!-- the condition of each return -->
+  <text class="when" x="280" y="82">refused<tspan x="280" dy="15">at the door</tspan></text>
+  <text class="when" x="360" y="82">within<tspan x="360" dy="15">30 days</tspan></text>
+
+  <!-- the states a way back ends in -->
+  <g>
+    <rect class="node" data-name="cancelled" x="12" y="128" width="136" height="32" rx="8"/>
+    <text class="state" x="80" y="144" dy=".35em">cancelled</text>
+  </g>
+  <g>
+    <rect class="node" data-name="returned" x="252" y="128" width="136" height="32" rx="8"/>
+    <text class="state" x="320" y="144" dy=".35em">returned</text>
+  </g>
+</svg>

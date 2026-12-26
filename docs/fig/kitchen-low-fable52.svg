@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 124" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="124">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; }
+      #fig-1 .b     { font-weight: 700; }
+      #fig-1 .ok-z  { fill: var(--ok-zone); stroke: var(--ok-line); }
+      #fig-1 .warn-z{ fill: var(--warn-zone); stroke: var(--warn-line); }
+      #fig-1 .ok-i  { fill: var(--ok-ink); }
+      #fig-1 .warn-i{ fill: var(--warn-ink); }
+      #fig-1 .wall  { stroke: var(--text-dim); stroke-width: 2; }
+      #fig-1 .tick  { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <!-- rail x 24..376, zone band y 24..80; walls at 5 (x=84) and 63 (x=308) -->
+  <rect class="ok-z"   x="24"  y="24" width="60"  height="56"/>
+  <rect class="warn-z" x="84"  y="24" width="224" height="56" stroke-dasharray="4 3"/>
+  <rect class="ok-z"   x="308" y="24" width="68"  height="56"/>
+  <line class="wall" x1="84"  y1="14" x2="84"  y2="90"/>
+  <line class="wall" x1="308" y1="14" x2="308" y2="90"/>
+
+  <path class="tick" d="M46 40 l5 6 9 -11"/>
+  <text class="lbl b ok-i" x="54" y="68" text-anchor="middle">safe</text>
+  <path class="tick" d="M334 40 l5 6 9 -11"/>
+  <text class="lbl b ok-i" x="342" y="68" text-anchor="middle">safe</text>
+  <text class="lbl b warn-i" x="196" y="52" dy=".35em" text-anchor="middle">not more than two hours</text>
+
+  <text class="lbl" x="78" y="106" text-anchor="end">below</text>
+  <text class="lbl b" x="90" y="106">5 degrees</text>
+  <text class="lbl" x="314" y="106">above <tspan class="b">63</tspan></text>
+</svg>

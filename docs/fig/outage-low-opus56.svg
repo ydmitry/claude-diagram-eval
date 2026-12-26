@@ -1,0 +1,85 @@
+<!-- scale: x = 30 + minute * 6.8; minute 20 at 166, minute 41 at 308.8, minute 50 at 370 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 144" role="img"
+     aria-label="Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41." width="400" height="144">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text { font-size: 13px; text-anchor: middle; }
+      #fig-1 .dim { fill: var(--muted-ink); }
+      #fig-1 .key { fill: var(--error-ink); font-weight: 700; }
+      #fig-1 .rule { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+      #fig-1 .edge { stroke: var(--error-ink); stroke-width: 2.5; }
+      #fig-1 .run { fill: var(--error-zone); stroke: var(--error-line); }
+      #fig-1 .lost { fill: var(--error); }
+      #fig-1 .glyph { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <!-- the whole span -->
+  <path class="rule" d="M30 36 V29 H370 V36"/>
+  <text class="dim" x="200" y="21">50 minutes</text>
+  <!-- the track, and the span lost on it -->
+  <rect class="run" x="30" y="68" width="340" height="22" data-value="50"/>
+  <rect class="lost" x="166" y="68" width="142.8" height="22" data-value="21"/>
+  <text class="key" x="237.4" y="58">21 minutes</text>
+  <path class="glyph" style="stroke:var(--error)" d="M161.5 48 l9 9 m0 -9 l-9 9"/>
+  <path class="glyph" style="stroke:var(--ok)" d="M303.3 53 l4 4.5 7 -9"/>
+  <!-- times -->
+  <line class="rule" x1="30" y1="90" x2="30" y2="98"/>
+  <line class="edge" x1="166" y1="63" x2="166" y2="98"/>
+  <line class="edge" x1="308.8" y1="63" x2="308.8" y2="98"/>
+  <line class="rule" x1="370" y1="90" x2="370" y2="98"/>
+  <text class="dim" x="30" y="114">09:00<tspan x="30" dy="17">release</tspan></text>
+  <text x="166" y="114" font-weight="700">09:20<tspan x="166" dy="17">wrong service</tspan></text>
+  <text x="308.8" y="114" font-weight="700">09:41<tspan x="308.8" dy="17">config flag</tspan></text>
+  <text class="dim" x="370" y="114">09:50</text>
+</svg>

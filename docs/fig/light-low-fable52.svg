@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 204" role="img"
+     aria-label="Sunlight reaches Earth in 8 minutes and Neptune in 4 hours, but the nearest star is 4 years away." width="400" height="204">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 13px; }
+      #fig-1 .dim   { fill: var(--text-dim); }
+      #fig-1 .star-i { fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .rail  { stroke: var(--muted-line); stroke-width: 2; }
+      #fig-1 .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+      #fig-1 .planet { fill: var(--muted); }
+      #fig-1 .sun   { fill: var(--text); }
+      #fig-1 .ray   { stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; }
+      #fig-1 .star  { fill: var(--info); }
+    </style>
+  </defs>
+  <!-- rails: x 30 to 370 = 340 units. Upper = 4 hours, so Earth sits at 8/240 * 340 = 11 from the origin.
+       Lower = 4 years: the whole upper rail is far below one unit, drawn as the dot at x 30. -->
+  <g>
+    <line class="guide" x1="30" y1="76" x2="30" y2="143"/>
+    <line class="guide" x1="370" y1="67" x2="35" y2="148"/>
+    <line class="rail" x1="30" y1="60" x2="370" y2="60"/>
+    <line class="rail" x1="30" y1="150" x2="370" y2="150"/>
+  </g>
+  <g>
+    <!-- origin of the sunlight -->
+    <path class="ray" d="M30 49 V46 M30 71 V74 M19 60 H16 M22 52 L20 50 M38 52 L40 50 M22 68 L20 70 M38 68 L40 70"/>
+    <circle class="sun" cx="30" cy="60" r="6"/>
+    <text class="lbl" x="16" y="34">Sunlight</text>
+    <circle class="planet" cx="41" cy="60" r="3"/>
+    <text class="lbl" x="38" y="90">Earth<tspan class="dim" x="38" dy="16">8 minutes</tspan></text>
+    <circle class="planet" cx="370" cy="60" r="6"/>
+    <text class="lbl" x="380" y="22" text-anchor="end">Neptune<tspan class="dim" x="380" dy="16">4 hours</tspan></text>
+  </g>
+  <g>
+    <circle class="sun" cx="30" cy="150" r="3"/>
+    <path class="star" d="M370 138 L373 147 L382 150 L373 153 L370 162 L367 153 L358 150 L367 147 Z"/>
+    <text class="lbl star-i" x="382" y="180" text-anchor="end">nearest star<tspan x="382" dy="16">4 years</tspan></text>
+  </g>
+</svg>

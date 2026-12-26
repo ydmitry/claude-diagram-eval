@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 232" role="img"
+     aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="232">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-family: var(--font-body); font-size: 12px; }
+      #fig-1 .card  { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .wall  { fill: none; stroke: var(--muted-line); stroke-dasharray: 4 4; }
+      #fig-1 .line  { stroke: var(--muted); fill: none; }
+      #fig-1 .hot   { fill: var(--bg); stroke: var(--info); stroke-width: 2; }
+      #fig-1 .ink-i { fill: var(--info-ink); }
+    </style>
+  </defs>
+
+  <!-- decoration first: the wall around the teams -->
+  <rect class="wall" x="16" y="84" width="240" height="110" rx="8"/>
+  <text class="lbl" x="28" y="186" style="fill:var(--muted-ink)">three teams</text>
+
+  <!-- lines: head to the teams, and head straight to security -->
+  <line class="line" x1="200" y1="56" x2="200" y2="70"/>
+  <line class="line" x1="60" y1="70" x2="212" y2="70"/>
+  <line class="line" x1="60" y1="70" x2="60" y2="130"/>
+  <line class="line" x1="136" y1="70" x2="136" y2="130"/>
+  <line class="line" x1="212" y1="70" x2="212" y2="130"/>
+  <path class="line" d="M280 36 H328 V130"/>
+
+  <!-- head of engineering -->
+  <rect class="card" x="120" y="16" width="160" height="40" rx="6"/>
+  <text class="lbl" x="200" y="36" dy=".35em" text-anchor="middle" style="fill:var(--text)">head of engineering</text>
+
+  <!-- the three teams, inside the wall -->
+  <rect class="card" x="28"  y="130" width="64" height="40" rx="6"/>
+  <text class="lbl" x="60"  y="150" dy=".35em" text-anchor="middle" style="fill:var(--text)">team</text>
+  <rect class="card" x="104" y="130" width="64" height="40" rx="6"/>
+  <text class="lbl" x="136" y="150" dy=".35em" text-anchor="middle" style="fill:var(--text)">team</text>
+  <rect class="card" x="180" y="130" width="64" height="40" rx="6"/>
+  <text class="lbl" x="212" y="150" dy=".35em" text-anchor="middle" style="fill:var(--text)">team</text>
+
+  <!-- the security engineer, outside the wall -->
+  <rect class="hot" x="268" y="130" width="120" height="48" rx="6"/>
+  <text class="lbl ink-i" x="328" y="150" text-anchor="middle">security<tspan x="328" dy="16">engineer</tspan></text>
+  <text class="lbl" x="328" y="200" text-anchor="middle" style="fill:var(--muted-ink)">belongs to none<tspan x="328" dy="16">of the teams</tspan></text>
+</svg>

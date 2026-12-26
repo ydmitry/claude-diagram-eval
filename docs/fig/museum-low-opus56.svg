@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 372 294" role="img"
+     aria-label="The museum was closed on 8 of the month's 30 days: the five Mondays, and the 10th to the 12th because of the flood." width="372" height="294">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .open  { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .mon   { fill: var(--muted); stroke: var(--muted); }
+      #fig-1 .flood { fill: var(--info); stroke: var(--info); }
+      #fig-1 .num   { fill: var(--bg); font-size: 13px; font-weight: 700; }
+      #fig-1 .on    { fill: var(--bg); font-size: 12px; font-weight: 700; }
+      #fig-1 .head  { fill: var(--muted-ink); font-size: 12px; font-weight: 700; }
+      #fig-1 .sum   { font-size: 14px; }
+      #fig-1 .big   { font-size: 30px; font-weight: 700; }
+    </style>
+  </defs>
+  <!-- a month sheet: seven columns, the first is Monday -->
+  <g data-value="8" data-of="30">
+    <rect class="mon" x="20" y="38" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="68" y="38" width="44" height="44" rx="5"/>
+    <rect class="open" x="116" y="38" width="44" height="44" rx="5"/>
+    <rect class="open" x="164" y="38" width="44" height="44" rx="5"/>
+    <rect class="open" x="212" y="38" width="44" height="44" rx="5"/>
+    <rect class="open" x="260" y="38" width="44" height="44" rx="5"/>
+    <rect class="open" x="308" y="38" width="44" height="44" rx="5"/>
+    <rect class="mon" x="20" y="86" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="68" y="86" width="44" height="44" rx="5"/>
+    <rect class="flood" x="116" y="86" width="44" height="44" rx="5" data-on=""/>
+    <rect class="flood" x="164" y="86" width="44" height="44" rx="5" data-on=""/>
+    <rect class="flood" x="212" y="86" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="260" y="86" width="44" height="44" rx="5"/>
+    <rect class="open" x="308" y="86" width="44" height="44" rx="5"/>
+    <rect class="mon" x="20" y="134" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="68" y="134" width="44" height="44" rx="5"/>
+    <rect class="open" x="116" y="134" width="44" height="44" rx="5"/>
+    <rect class="open" x="164" y="134" width="44" height="44" rx="5"/>
+    <rect class="open" x="212" y="134" width="44" height="44" rx="5"/>
+    <rect class="open" x="260" y="134" width="44" height="44" rx="5"/>
+    <rect class="open" x="308" y="134" width="44" height="44" rx="5"/>
+    <rect class="mon" x="20" y="182" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="68" y="182" width="44" height="44" rx="5"/>
+    <rect class="open" x="116" y="182" width="44" height="44" rx="5"/>
+    <rect class="open" x="164" y="182" width="44" height="44" rx="5"/>
+    <rect class="open" x="212" y="182" width="44" height="44" rx="5"/>
+    <rect class="open" x="260" y="182" width="44" height="44" rx="5"/>
+    <rect class="open" x="308" y="182" width="44" height="44" rx="5"/>
+    <rect class="mon" x="20" y="230" width="44" height="44" rx="5" data-on=""/>
+    <rect class="open" x="68" y="230" width="44" height="44" rx="5"/>
+  </g>
+  <text class="head" x="20" y="30">Mondays</text>
+  <text class="num" x="27" y="55">1</text>
+  <text class="num" x="27" y="103">8</text>
+  <text class="num" x="123" y="103">10</text>
+  <text class="num" x="171" y="103">11<tspan class="on" x="186" y="122" text-anchor="middle">flood</tspan></text>
+  <text class="num" x="219" y="103">12</text>
+  <text class="num" x="27" y="151">15</text>
+  <text class="num" x="27" y="199">22</text>
+  <text class="num" x="27" y="247">29</text>
+  <text class="sum" x="352" y="264" text-anchor="end">closed on <tspan class="big">8</tspan> of 30 days</text>
+</svg>

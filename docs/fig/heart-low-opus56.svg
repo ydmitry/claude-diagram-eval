@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 430" role="img"
+     aria-label="Blood runs in one closed loop: the right side of the heart sends it to the lungs, it returns to the left side, and the left side sends it round the body and back to the right." width="400" height="430">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: right.T → lungs.L | lungs.R → left.T | left.R → body.R | body.L → right.L -->
+  <defs>
+    <style>
+      #fig-1 .card { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .half { fill: var(--info-zone); stroke: var(--info); stroke-width: 2; stroke-linejoin: round; }
+      #fig-1 .icon { fill: var(--muted); }
+      #fig-1 .pipe { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .flow { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linejoin: round; }
+      #fig-1 .name { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      #fig-1 .sub  { font-size: 13px; font-weight: 400; }
+      #fig-1 .ink  { fill: var(--info-ink); }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- the halves mirror each other about x = 200; the 8 between them is the wall -->
+  <path class="half" data-name="right" d="M196 306 V172 C190 148 164 136 131 136 C90 136 66 164 66 200 C66 244 120 272 196 306 Z"/>
+  <path class="half" data-name="left" d="M204 306 V172 C210 148 236 136 269 136 C310 136 334 164 334 200 C334 244 280 272 204 306 Z"/>
+  <text class="name ink" x="133" y="200">right side<tspan class="sub" x="133" dy="18">of the heart</tspan></text>
+  <text class="name ink" x="267" y="200">left side<tspan class="sub" x="267" dy="18">of the heart</tspan></text>
+
+  <!-- lungs: box 158..242 by 16..100, centre x 200 -->
+  <rect class="card" data-name="lungs" x="158" y="16" width="84" height="84" rx="10"/>
+  <path class="pipe" d="M200 24 V38 M200 38 L190 46 M200 38 L210 46"/>
+  <path class="icon" d="M194 40 C184 24 170 46 170 68 C170 76 180 72 194 66 Z"/>
+  <path class="icon" d="M206 40 C216 24 230 46 230 68 C230 76 220 72 206 66 Z"/>
+  <text class="name" x="200" y="91">lungs</text>
+
+  <!-- body: box 158..242 by 330..414, centre x 200 -->
+  <rect class="card" data-name="body" x="158" y="330" width="84" height="84" rx="10"/>
+  <circle class="icon" cx="200" cy="343" r="6"/>
+  <path class="icon" d="M190 351 H210 Q215 351 215 356 V370 H210 V359 H208 V387 H201.5 V372 H198.5 V387 H192 V359 H190 V370 H185 V356 Q185 351 190 351 Z"/>
+  <text class="name" x="200" y="405">body</text>
+
+  <!-- the loop, clockwise -->
+  <path class="flow" d="M131 136 V58 H155" marker-end="url(#fig-1-arrow)"/>
+  <path class="flow" d="M242 58 H269 V133" marker-end="url(#fig-1-arrow)"/>
+  <path class="flow" d="M332 221 H372 V372 H245" marker-end="url(#fig-1-arrow)"/>
+  <path class="flow" d="M158 372 H28 V221 H64" marker-end="url(#fig-1-arrow)"/>
+</svg>

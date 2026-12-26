@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 196" role="img"
+     aria-label="The Earth's axis keeps the same tilt all year: in June the north leans toward the Sun, in December, on the other side of the orbit, it leans away." width="400" height="196">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl   { font-size: 12px; text-anchor: middle; }
+      #fig-1 .head  { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      #fig-1 .dim   { fill: var(--text-dim); }
+      #fig-1 .axis-i { fill: var(--info-ink); }
+      #fig-1 .orbit { fill: none; stroke: var(--muted-line); stroke-dasharray: 4 4; }
+      #fig-1 .day   { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .night { fill: url(#fig-1-hatch); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .axis  { stroke: var(--info); stroke-width: 2.5; stroke-linecap: round; }
+      #fig-1 .sun   { fill: var(--warn); }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--muted)" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- the orbit: decoration, under everything; centre 200,100, passes through both Earths -->
+  <ellipse class="orbit" cx="200" cy="100" rx="130" ry="50"/>
+
+  <!-- the Sun: centre of the 36 box at 182,82 -->
+  <circle class="sun" cx="200" cy="100" r="18"/>
+  <text class="lbl" x="200" y="136">Sun</text>
+
+  <!-- June: Earth box 48,78 size 44; night half faces away from the Sun (left) -->
+  <circle class="day" cx="70" cy="100" r="22"/>
+  <path class="night" d="M70 78 A22 22 0 0 0 70 122 Z"/>
+  <line class="axis" x1="55" y1="135" x2="85" y2="65"/>
+  <text class="lbl axis-i" x="88" y="56">north</text>
+  <text class="head" x="70" y="162">June<tspan class="lbl dim" x="70" dy="18" font-weight="400">leans toward the Sun</tspan></text>
+
+  <!-- December: Earth box 308,78 size 44; night half is the right one; the axis is the same line moved 260 -->
+  <circle class="day" cx="330" cy="100" r="22"/>
+  <path class="night" d="M330 78 A22 22 0 0 1 330 122 Z"/>
+  <line class="axis" x1="315" y1="135" x2="345" y2="65"/>
+  <text class="lbl axis-i" x="348" y="56">north</text>
+  <text class="head" x="330" y="162">December<tspan class="lbl dim" x="330" dy="18" font-weight="400">leans away</tspan></text>
+</svg>

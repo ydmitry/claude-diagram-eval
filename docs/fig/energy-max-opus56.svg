@@ -1,0 +1,92 @@
+<!-- Scale: 1 unit of fuel = 1.5. Thickness: 100 = 150, 62 = 93, 3 = 4.5, 7 = 10.5, 28 = 42.
+     The stream enters at x 16, y 48 to 198. Its top edge is straight; its lower edge steps up where a loss leaves:
+     y 198 to 105 at x 72 (plant), 105 to 100.5 at x 222 (grid), 100.5 to 90 at x 308 (standby).
+     A loss runs straight for 12, then bends down: two arcs round one centre, inner radius 10, outer 10 + thickness.
+     A head stands 5 out on each side. The three losses end on one line, y 252, labels centred under the tips.
+     The stream runs on 2 under each loss, so no ground shows through where the two colours meet. -->
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 308" role="img"
+     aria-label="Of every 100 units of fuel, 28 do useful work at home: 62 are lost at the plant, 3 on the grid and 7 on standby." width="400" height="308">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .flow { fill: var(--info); }
+      #fig-1 .lost { fill: color-mix(in srgb, var(--muted) 70%, var(--surface)); }
+      #fig-1 .num  { font-size: 22px; font-weight: 700; }
+      #fig-1 .lbl  { font-size: 13px; fill: var(--muted-ink); }
+      #fig-1 .mark { fill: var(--info-ink); }
+    </style>
+  </defs>
+
+  <!-- the stream that goes on, thinner after each loss -->
+  <path class="flow" d="M16 48 H368 V43 L384 69 L368 95 V90 H310 V100.5 H224 V105 H74 V198 H16 Z"/>
+  <!-- what is lost on the way: plant, grid, standby -->
+  <path class="lost" d="M72 105 H84 A103 103 0 0 1 187 208 V221 H192 L140.5 252 L89 221 H94 V208 A10 10 0 0 0 84 198 H72 Z"/>
+  <path class="lost" d="M222 100.5 H234 A14.5 14.5 0 0 1 248.5 115 V244 H253.5 L246.25 252 L239 244 H244 V115 A10 10 0 0 0 234 105 H222 Z"/>
+  <path class="lost" d="M308 90 H320 A20.5 20.5 0 0 1 340.5 110.5 V244 H345.5 L335.25 252 L325 244 H330 V110.5 A10 10 0 0 0 320 100.5 H308 Z"/>
+
+  <!-- the thickness of each stream where it starts or ends, with its number -->
+  <g>
+    <rect class="flow" x="16" y="48" width="12" height="150" data-value="100"/>
+    <rect class="lost" x="72" y="105" width="12" height="93" data-value="62"/>
+    <rect class="lost" x="222" y="100.5" width="12" height="4.5" data-value="3"/>
+    <rect class="lost" x="308" y="90" width="12" height="10.5" data-value="7"/>
+    <rect class="flow" x="356" y="48" width="12" height="42" data-value="28"/>
+  </g>
+
+  <!-- in and out on one line above, the losses on one line below -->
+  <text x="16" y="32"><tspan class="num">100</tspan> <tspan class="lbl">units of fuel</tspan></text>
+  <text x="384" y="32" text-anchor="end"><tspan class="num mark">28</tspan> <tspan class="lbl mark">do useful work</tspan></text>
+  <text x="140.5" y="275" text-anchor="middle"><tspan class="num">62</tspan><tspan class="lbl" x="140.5" dy="17">lost at the plant</tspan></text>
+  <text x="246.25" y="275" text-anchor="middle"><tspan class="num">3</tspan><tspan class="lbl" x="246.25" dy="17">on the grid</tspan></text>
+  <text x="335.25" y="275" text-anchor="middle"><tspan class="num">7</tspan><tspan class="lbl" x="335.25" dy="17">on standby</tspan></text>
+</svg>

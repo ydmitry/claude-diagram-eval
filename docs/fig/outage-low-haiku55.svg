@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 130" role="img"
+     aria-label="Errors ran for 50 minutes after the 09:00 release, and 21 of them passed between rolling back the wrong service at 09:20 and finding the config flag at 09:41." width="720" height="130">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill:var(--error-zone)"/>
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--error); stroke-width:2"/>
+    </pattern>
+  </defs>
+  <style>
+    #fig-1 .lab  { font-size: 13px; }
+    #fig-1 .bold { font-size: 13px; font-weight: 700; }
+  </style>
+
+  <!-- the whole period of errors: the track, 09:00 to 09:50, 12 units per minute from x=60 -->
+  <rect x="60" y="44" width="600" height="18" rx="3" style="fill:var(--error-zone); stroke:var(--error-line)"/>
+  <!-- the span that matters: 09:20 (x=300) to 09:41 (x=552), 21 minutes -->
+  <rect x="300" y="44" width="252" height="18" style="fill:url(#fig-1-hatch); stroke:var(--error)"/>
+  <text class="lab" x="426" y="30" text-anchor="middle" style="fill:var(--error-ink)">rate stayed at 15%</text>
+
+  <!-- small ticks at the ends of the period -->
+  <line x1="60"  y1="44" x2="60"  y2="66" style="stroke:var(--muted)" stroke-width="1.5"/>
+  <line x1="660" y1="44" x2="660" y2="66" style="stroke:var(--muted)" stroke-width="1.5"/>
+  <!-- heavier date lines: the two dates the claim is about -->
+  <line x1="300" y1="36" x2="300" y2="70" style="stroke:var(--text)" stroke-width="2.5"/>
+  <line x1="552" y1="36" x2="552" y2="70" style="stroke:var(--text)" stroke-width="2.5"/>
+
+  <text class="lab" x="60" y="86" style="fill:var(--muted-ink)">09:00 release</text>
+  <text class="bold" x="552" y="86" text-anchor="middle">09:41 config flag found</text>
+  <text class="bold" x="300" y="114" text-anchor="middle">09:20 wrong service rolled back</text>
+  <text class="lab" x="660" y="114" text-anchor="end" style="fill:var(--muted-ink)">09:50 back at 1%</text>
+</svg>

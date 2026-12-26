@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 336" role="img" aria-label="An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery." width="400" height="336">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: draft.B → paid.T | paid.B → packed.T | packed.B → shipped.T | shipped.B → delivered.T | draft.R → cancelled.T | paid.R → cancelled.B | shipped.R → returned.T | delivered.R → returned.B -->
+  <defs>
+    <style>
+      #fig-1 text { font-size: 13px; }
+      #fig-1 .card { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .err { fill: var(--error-zone); stroke: var(--error); }
+      #fig-1 .inf { fill: var(--info-zone); stroke: var(--info); }
+      #fig-1 .e { fill: none; stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+    <marker id="fig-1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--error)"/></marker>
+    <marker id="fig-1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/></marker>
+  </defs>
+
+  <line x1="16" y1="128" x2="384" y2="128" style="stroke:var(--error)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <path class="e" d="M68 48 V69" style="stroke:var(--muted)" marker-end="url(#fig-1-n)"/>
+  <path class="e" d="M68 104 V149" style="stroke:var(--muted)" marker-end="url(#fig-1-n)"/>
+  <path class="e" d="M68 184 V205" style="stroke:var(--muted)" marker-end="url(#fig-1-n)"/>
+  <path class="e" d="M68 240 V285" style="stroke:var(--muted)" marker-end="url(#fig-1-n)"/>
+  <path class="e" d="M120 32 H332 V41" style="stroke:var(--error)" marker-end="url(#fig-1-e)"/>
+  <path class="e" d="M120 88 H332 V79" style="stroke:var(--error)" marker-end="url(#fig-1-e)"/>
+  <path class="e" d="M120 224 H332 V245" style="stroke:var(--info)" marker-end="url(#fig-1-i)"/>
+  <path class="e" d="M120 304 H332 V283" style="stroke:var(--info)" marker-end="url(#fig-1-i)"/>
+
+  <rect class="card" data-name="draft" x="16" y="16" width="104" height="32" rx="6"/>
+  <text x="68" y="37" text-anchor="middle">draft</text>
+  <rect class="card" data-name="paid" x="16" y="72" width="104" height="32" rx="6"/>
+  <text x="68" y="93" text-anchor="middle">paid</text>
+  <rect class="card" data-name="packed" x="16" y="152" width="104" height="32" rx="6"/>
+  <text x="68" y="173" text-anchor="middle">packed</text>
+  <rect class="card" data-name="shipped" x="16" y="208" width="104" height="32" rx="6"/>
+  <text x="68" y="229" text-anchor="middle">shipped</text>
+  <rect class="card" data-name="delivered" x="16" y="288" width="104" height="32" rx="6"/>
+  <text x="68" y="309" text-anchor="middle">delivered</text>
+  <rect class="err" data-name="cancelled" x="280" y="44" width="104" height="32" rx="6"/>
+  <text x="332" y="65" text-anchor="middle">cancelled</text>
+  <rect class="inf" data-name="returned" x="280" y="248" width="104" height="32" rx="6"/>
+  <text x="332" y="269" text-anchor="middle">returned</text>
+
+  <text x="132" y="216">refused at the door</text>
+  <text x="132" y="296">within 30 days</text>
+</svg>

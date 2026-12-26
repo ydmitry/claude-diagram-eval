@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 228" role="img"
+     aria-label="The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it." width="400" height="228">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- time scale: 13 units a minute, so the full wait is 130 wide.
+       spike above the limit x 64..90; long crossing x 214..344; limit y 96.
+       bands: labels 16..48, trace 40..130, tracks 164..184, verdicts 194..212, pad 16 -->
+  <defs>
+    <style>
+      #fig-1 .lbl    { font-size: 13px; }
+      #fig-1 .strong { font-size: 13px; font-weight: 700; }
+      #fig-1 .mute   { fill: var(--muted-ink); }
+      #fig-1 .err    { fill: var(--error-ink); }
+      #fig-1 .onbar  { fill: var(--bg); }
+      #fig-1 .limit  { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+      #fig-1 .drop   { stroke: var(--muted-line); stroke-dasharray: 2 3; }
+      #fig-1 .track  { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .trace  { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- time above the limit -->
+  <path d="M64 96 L77 40 L90 96 Z" fill-opacity="0.25" style="fill:var(--muted)"/>
+  <path d="M214 96 L223 64 L240 68 L258 60 L280 66 L300 58 L322 64 L344 60 V96 Z" fill-opacity="0.22" style="fill:var(--error)"/>
+
+  <!-- each crossing carried down to its track -->
+  <line class="drop" x1="64" y1="96" x2="64" y2="164"/>
+  <line class="drop" x1="90" y1="96" x2="90" y2="164"/>
+  <line class="drop" x1="214" y1="96" x2="214" y2="164"/>
+  <line class="drop" x1="344" y1="60" x2="344" y2="164"/>
+
+  <line class="limit" x1="48" y1="96" x2="384" y2="96"/>
+  <text class="strong" x="40" y="96" dy=".35em" text-anchor="end">5%</text>
+
+  <polyline class="trace" points="48,126 56.6,128 77,40 97.4,128 120,124 145,130 170,125 190,130 205,128 223,64 240,68 258,60 280,66 300,58 322,64 344,60 366,63 384,60"/>
+  <circle cx="344" cy="60" r="4.5" style="fill:var(--error)"/>
+
+  <text class="lbl mute" x="77" y="28" text-anchor="middle">shorter spike</text>
+  <text class="lbl" x="279" y="44" text-anchor="middle">stays above 5%</text>
+  <text class="lbl mute" x="150" y="148" text-anchor="middle">error rate</text>
+
+  <!-- the wait: two tracks of one length -->
+  <rect class="track" x="64" y="164" width="130" height="20" rx="3"/>
+  <rect x="64" y="164" width="26" height="20" rx="3" style="fill:var(--muted)"/>
+  <rect class="track" x="214" y="164" width="130" height="20" rx="3"/>
+  <rect x="214" y="164" width="130" height="20" rx="3" style="fill:var(--error)"/>
+  <text class="strong onbar" x="279" y="174" dy=".35em" text-anchor="middle">ten minutes</text>
+
+  <!-- verdicts: a bell at the end of each track -->
+  <text class="lbl mute" x="180" y="203" dy=".35em" text-anchor="end">does not fire</text>
+  <g transform="translate(186,195)">
+    <path d="M8 1.5 C5 1.5 3.5 3.8 3.5 6.5 V10 L2 12 H14 L12.5 10 V6.5 C12.5 3.8 11 1.5 8 1.5 Z M6.3 13.2 a1.7 1.7 0 0 0 3.4 0 Z" style="fill:var(--muted)"/>
+    <line x1="1" y1="15" x2="15" y2="1" stroke-width="5" style="stroke:var(--surface)"/>
+    <line x1="1" y1="15" x2="15" y2="1" stroke-width="2" stroke-linecap="round" style="stroke:var(--muted)"/>
+  </g>
+  <text class="strong err" x="330" y="203" dy=".35em" text-anchor="end">alert fires</text>
+  <g transform="translate(336,195)">
+    <path d="M8 1.5 C5 1.5 3.5 3.8 3.5 6.5 V10 L2 12 H14 L12.5 10 V6.5 C12.5 3.8 11 1.5 8 1.5 Z M6.3 13.2 a1.7 1.7 0 0 0 3.4 0 Z" style="fill:var(--error)"/>
+  </g>
+</svg>

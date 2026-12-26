@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 308" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="400" height="308">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: password.R → browser-code.B | browser-code.R → server-code.T | server-code.R → trade.B | trade.R → server-token.T | server-token.B → api-token.T -->
+  <defs>
+    <style>
+      #fig-1 .lane { fill: none; stroke: var(--muted-line); }
+      #fig-1 .part { font-size: 12px; font-weight: 700; }
+      #fig-1 .lbl { font-size: 12px; }
+      #fig-1 .held { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .tok { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .tok-i { fill: var(--info-ink); font-weight: 700; }
+      #fig-1 .way { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .tok-way { fill: none; stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .cross { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+      #fig-1 .never { fill: var(--error-ink); font-size: 12px; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-token" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- lanes: 64 high, 12 apart -->
+  <rect class="lane" x="8" y="8" width="384" height="64" rx="6"/>
+  <rect class="lane" x="8" y="84" width="384" height="64" rx="6"/>
+  <rect class="lane" x="8" y="160" width="384" height="64" rx="6"/>
+  <rect class="lane" x="8" y="236" width="384" height="64" rx="6"/>
+  <text class="part" x="20" y="26">browser</text>
+  <text class="part" x="20" y="102">identity provider</text>
+  <text class="part" x="20" y="178">app server</text>
+  <text class="part" x="20" y="254">API</text>
+
+  <!-- handoffs, left to right in time -->
+  <path class="way" d="M94 126 H140 V67" marker-end="url(#fig-1-arrow)"/>
+  <path class="way" d="M187 50 H213 V185" marker-end="url(#fig-1-arrow)"/>
+  <path class="way" d="M239 202 H287 V143" marker-end="url(#fig-1-arrow)"/>
+  <path class="tok-way" d="M334 126 H360 V185" marker-end="url(#fig-1-token)"/>
+  <path class="tok-way" d="M360 216 V261" marker-end="url(#fig-1-token)"/>
+
+  <!-- the way the token never takes: it stops at the edge of the browser lane -->
+  <path class="tok-way" d="M287 112 V86" stroke-dasharray="4 4"/>
+  <path class="cross" d="M281 72 l12 12 m0 -12 l-12 12"/>
+  <text class="never" x="287" y="50" dy=".35em" text-anchor="middle">never the token</text>
+
+  <!-- what each part holds -->
+  <rect class="held" data-name="password" x="20" y="112" width="74" height="28" rx="6"/>
+  <text class="lbl" x="57" y="126" dy=".35em" text-anchor="middle">password</text>
+  <rect class="held" data-name="browser-code" x="93" y="36" width="94" height="28" rx="6"/>
+  <text class="lbl" x="140" y="50" dy=".35em" text-anchor="middle">one-time code</text>
+  <rect class="held" data-name="server-code" x="187" y="188" width="52" height="28" rx="6"/>
+  <text class="lbl" x="213" y="202" dy=".35em" text-anchor="middle">code</text>
+  <rect class="held" data-name="trade" x="240" y="112" width="94" height="28" rx="6"/>
+  <text class="lbl" x="287" y="126" dy=".35em" text-anchor="middle">code + secret</text>
+  <rect class="tok" data-name="server-token" x="334" y="188" width="52" height="28" rx="6"/>
+  <text class="lbl tok-i" x="360" y="202" dy=".35em" text-anchor="middle">token</text>
+  <rect class="tok" data-name="api-token" x="334" y="264" width="52" height="28" rx="6"/>
+  <text class="lbl tok-i" x="360" y="278" dy=".35em" text-anchor="middle">token</text>
+</svg>

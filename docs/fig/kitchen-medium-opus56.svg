@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 240" role="img"
+     aria-label="Cooked rice is safe below 5 degrees or above 63; between the two it must not be kept for more than two hours." width="400" height="240">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- x = 32 + (degrees + 20) * 3.2: 5 is 112, 63 is 297.6. Time runs up from y 200; the limit is y 136 -->
+  <defs>
+    <style>
+      #fig-1 .lbl  { font-size: 13px; }
+      #fig-1 .head { font-size: 14px; font-weight: 700; }
+      #fig-1 .ok-z { fill: var(--ok-zone); }
+      #fig-1 .warn-z { fill: var(--warn-zone); }
+      #fig-1 .err-z { fill: var(--error-zone); }
+      #fig-1 .ok-i { fill: var(--ok-ink); }
+      #fig-1 .warn-i { fill: var(--warn-ink); }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .dim  { fill: var(--muted-ink); }
+      #fig-1 .wall { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .axis { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+      #fig-1 .limit { stroke: var(--error); stroke-width: 3; }
+      #fig-1 .glyph { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--error-line)" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- zones -->
+  <rect class="ok-z" x="32" y="40" width="80" height="160"/>
+  <rect class="ok-z" x="297.6" y="40" width="80" height="160"/>
+  <rect class="warn-z" x="112" y="136" width="185.6" height="64"/>
+  <rect class="err-z" x="112" y="40" width="185.6" height="96"/>
+  <!-- hatch above and below the label, never under it -->
+  <rect x="112" y="40" width="185.6" height="16" fill="url(#fig-1-hatch)"/>
+  <rect x="112" y="118" width="185.6" height="16" fill="url(#fig-1-hatch)"/>
+
+  <!-- walls, axes, the time limit -->
+  <line class="wall" x1="112" y1="40" x2="112" y2="206"/>
+  <line class="wall" x1="297.6" y1="40" x2="297.6" y2="206"/>
+  <path class="axis" d="M32 200 V36 M28 42 L32 36 L36 42"/>
+  <path class="axis" d="M32 200 H377.6"/>
+  <line class="limit" x1="112" y1="136" x2="297.6" y2="136"/>
+
+  <!-- labels -->
+  <text class="lbl dim" x="24" y="26">hours kept</text>
+  <path class="glyph" d="M63 104 l6 7 12 -15" style="stroke:var(--ok)"/>
+  <text class="head ok-i" x="72" y="134" text-anchor="middle">safe</text>
+  <path class="glyph" d="M328.6 104 l6 7 12 -15" style="stroke:var(--ok)"/>
+  <text class="head ok-i" x="337.6" y="134" text-anchor="middle">safe</text>
+  <path class="glyph" d="M198.8 66 l12 12 m0 -12 l-12 12" style="stroke:var(--error)"/>
+  <text class="head err-i" x="204.8" y="104" text-anchor="middle">more than two hours</text>
+  <text class="head warn-i" x="204.8" y="173" text-anchor="middle">two hours</text>
+  <text class="lbl" x="112" y="222" text-anchor="middle">5</text>
+  <text class="lbl dim" x="204.8" y="222" text-anchor="middle">degrees</text>
+  <text class="lbl" x="297.6" y="222" text-anchor="middle">63</text>
+</svg>

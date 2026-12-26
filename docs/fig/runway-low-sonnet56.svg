@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 280" role="img" aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="400" height="280">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+<rect x="24" y="142.0" width="44" height="60.0" style="fill:var(--error-zone)"/>
+<rect x="68" y="134.8" width="44" height="57.6" style="fill:var(--error-zone)"/>
+<rect x="112" y="125.2" width="44" height="52.8" style="fill:var(--error-zone)"/>
+<rect x="156" y="120.4" width="44" height="40.8" style="fill:var(--error-zone)"/>
+<rect x="200" y="118.0" width="44" height="21.6" style="fill:var(--error-zone)"/>
+<rect x="244" y="110.8" width="44" height="4.8" style="fill:var(--ok-zone)"/>
+<rect x="288" y="82.0" width="44" height="24.0" style="fill:var(--ok-zone)"/>
+<rect x="332" y="46.0" width="44" height="50.4" style="fill:var(--ok-zone)"/>
+<line x1="24" y1="250" x2="376" y2="250" style="stroke:var(--border)"/>
+<path d="M24 142.0 H68 V134.8 H112 V125.2 H156 V120.4 H200 V118.0 H244 V115.6 H288 V106.0 H332 V96.4 H376" fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="6 3"/>
+<path d="M24 202.0 H68 V192.4 H112 V178.0 H156 V161.2 H200 V139.6 H244 V110.8 H288 V82.0 H332 V46.0 H376" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+<text x="26" y="134.0" font-size="12" style="fill:var(--muted)">Costs</text>
+<text x="26" y="220.0" font-size="12">Revenue</text>
+<text x="112" y="164" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--error-ink)">97 lost</text>
+<text x="376" y="34" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--ok-ink)">33 earned back</text>
+<line x1="266" y1="120" x2="266" y2="148" style="stroke:var(--muted-line)"/>
+<text x="266" y="162" text-anchor="middle" font-size="12">58 against 56</text>
+<text x="46" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q1</text><text x="90" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q2</text><text x="134" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q3</text><text x="178" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q4</text><text x="222" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q5</text><text x="266" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q6</text><text x="310" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q7</text><text x="354" y="268" text-anchor="middle" font-size="12" style="fill:var(--muted)">Q8</text>
+</svg>

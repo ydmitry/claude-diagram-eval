@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 188" role="img"
+     aria-label="The app sends user_id and the server reads userId, so that field is lost; amount and currency agree and arrive." width="400" height="188">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: app-amount.R → server-amount.L | app-currency.R → server-currency.L -->
+  <defs>
+    <style>
+      #fig-1 .mono  { font-family: var(--font-mono); font-size: 13px; }
+      #fig-1 .head  { font-size: 12px; font-weight: 700; letter-spacing: .04em; fill: var(--text-dim); }
+      #fig-1 .card  { fill: var(--bg); stroke: var(--border); }
+      #fig-1 .bad   { fill: var(--error-zone); stroke: var(--error-line); }
+      #fig-1 .miss  { fill: none; stroke: var(--error); stroke-dasharray: 4 3; }
+      #fig-1 .err-i { fill: var(--error-ink); }
+      #fig-1 .lost  { fill: var(--error-ink); font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="fig-1-ok" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--ok)"/>
+    </marker>
+  </defs>
+
+  <!-- columns: left box x 16 to 136, right box x 264 to 384; rows at y 44, 92, 140, each 32 high -->
+  <text class="head" x="76"  y="28" text-anchor="middle">app</text>
+  <text class="head" x="324" y="28" text-anchor="middle">server</text>
+
+  <!-- row of user_id: the line breaks off at a cross, the server's field is never reached -->
+  <line x1="136" y1="60" x2="184" y2="60" style="stroke:var(--error)" stroke-width="1.5"/>
+  <path d="M190 54 l12 12 m0 -12 l-12 12" fill="none" style="stroke:var(--error)" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="lost" x="212" y="60" dy=".35em">lost</text>
+  <rect class="bad" data-name="app-user" x="16" y="44" width="120" height="32" rx="6"/>
+  <text class="mono err-i" x="76" y="60" dy=".35em" text-anchor="middle">user_id</text>
+  <rect class="miss" data-name="server-user" x="264" y="44" width="120" height="32" rx="6"/>
+  <text class="mono err-i" x="324" y="60" dy=".35em" text-anchor="middle">userId</text>
+
+  <!-- row of amount -->
+  <line x1="136" y1="108" x2="261" y2="108" style="stroke:var(--ok)" stroke-width="1.5" marker-end="url(#fig-1-ok)"/>
+  <rect class="card" data-name="app-amount" x="16" y="92" width="120" height="32" rx="6"/>
+  <text class="mono" x="76" y="108" dy=".35em" text-anchor="middle">amount</text>
+  <rect class="card" data-name="server-amount" x="264" y="92" width="120" height="32" rx="6"/>
+  <text class="mono" x="324" y="108" dy=".35em" text-anchor="middle">amount</text>
+
+  <!-- row of currency -->
+  <line x1="136" y1="156" x2="261" y2="156" style="stroke:var(--ok)" stroke-width="1.5" marker-end="url(#fig-1-ok)"/>
+  <rect class="card" data-name="app-currency" x="16" y="140" width="120" height="32" rx="6"/>
+  <text class="mono" x="76" y="156" dy=".35em" text-anchor="middle">currency</text>
+  <rect class="card" data-name="server-currency" x="264" y="140" width="120" height="32" rx="6"/>
+  <text class="mono" x="324" y="156" dy=".35em" text-anchor="middle">currency</text>
+</svg>

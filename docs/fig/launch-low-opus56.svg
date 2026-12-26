@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 206" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="206">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- one week is 31 wide, week 1 starts at x=14 -->
+  <defs>
+    <style>
+      #fig-1 text { font-size: 12px; }
+      #fig-1 .chain { fill: var(--info); stroke: var(--surface); stroke-width: 1.5; }
+      #fig-1 .chain-t { fill: var(--bg); font-weight: 700; }
+      #fig-1 .loose { fill: var(--muted-zone); stroke: var(--muted); }
+      #fig-1 .loose-t { fill: var(--text); }
+      #fig-1 .room { fill: url(#fig-1-hatch); stroke: var(--muted); stroke-dasharray: 4 3; }
+      #fig-1 .slip, #fig-1 .wk { fill: var(--muted-ink); }
+      #fig-1 .guide { stroke: var(--muted); stroke-dasharray: 2 3; }
+      #fig-1 .end { stroke: var(--text); stroke-width: 3; }
+      #fig-1 .launch { font-size: 13px; font-weight: 700; }
+    </style>
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--muted-line)" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line class="guide" x1="200" y1="88" x2="200" y2="140"/>
+  <line class="guide" x1="293" y1="88" x2="293" y2="192"/>
+  <text class="wk" x="14" y="40">week 1</text>
+  <text class="wk" x="76" y="40">3</text>
+  <text class="wk" x="200" y="40">7</text>
+  <text class="wk" x="293" y="40">10</text>
+  <text class="wk" x="380" y="40" text-anchor="end">week 12</text>
+  <rect class="chain" x="14" y="48" width="62" height="40"/>
+  <text class="chain-t" x="45" y="68" dy=".35em" text-anchor="middle">Design</text>
+  <rect class="chain" x="76" y="48" width="124" height="40"/>
+  <text class="chain-t" x="138" y="68" dy=".35em" text-anchor="middle">API</text>
+  <rect class="chain" x="200" y="48" width="93" height="40"/>
+  <text class="chain-t" x="246.5" y="68" dy=".35em" text-anchor="middle">Integration</text>
+  <rect class="chain" x="293" y="48" width="93" height="40"/>
+  <text class="chain-t" x="339.5" y="64" text-anchor="middle">Launch<tspan x="339.5" dy="15">preparation</tspan></text>
+  <rect class="loose" x="76" y="104" width="93" height="36"/>
+  <text class="loose-t" x="122.5" y="122" dy=".35em" text-anchor="middle">Mobile app</text>
+  <rect class="room" x="169" y="104" width="31" height="36"/>
+  <text class="slip" x="208" y="122" dy=".35em">slip one week</text>
+  <rect class="loose" x="200" y="156" width="62" height="36"/>
+  <text class="loose-t" x="231" y="170" text-anchor="middle">Security<tspan x="231" dy="15">review</tspan></text>
+  <rect class="room" x="262" y="156" width="31" height="36"/>
+  <text class="slip" x="301" y="174" dy=".35em">slip one week</text>
+  <line class="end" x1="386" y1="26" x2="386" y2="96"/>
+  <text class="launch" x="387" y="18" text-anchor="end">launch</text>
+</svg>

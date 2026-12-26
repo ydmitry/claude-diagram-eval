@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 174" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="400" height="174">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: design.R → frontend.T -->
+  <!-- scale: week w is the column from 88 + (w - 1) * 50 to 88 + w * 50; the whole is 88 to 388.
+       lanes: bar height 24, pitch 44, first bar at y 42; H = 154 + 8 + 12 -->
+  <defs>
+    <style>
+      #fig-1 .lane  { font-size: 13px; font-weight: 700; }
+      #fig-1 .week  { font-size: 12px; fill: var(--muted-ink); }
+      #fig-1 .grid  { stroke: var(--border); }
+      #fig-1 .edge  { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .path  { fill: var(--info); }
+      #fig-1 .side  { fill: var(--muted); }
+      #fig-1 .wait  { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+      #fig-1 .flow  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- a rule between two weeks, down to the frontend lane so that none runs through its label;
+       the start and the end of the whole are heavier -->
+  <g class="decor">
+    <line class="grid" x1="138" y1="34" x2="138" y2="130"/>
+    <line class="grid" x1="188" y1="34" x2="188" y2="130"/>
+    <line class="grid" x1="238" y1="34" x2="238" y2="130"/>
+    <line class="grid" x1="288" y1="34" x2="288" y2="130"/>
+    <line class="grid" x1="338" y1="34" x2="338" y2="130"/>
+    <line class="edge" x1="88"  y1="34" x2="88"  y2="162"/>
+    <line class="edge" x1="388" y1="34" x2="388" y2="162"/>
+  </g>
+  <text class="week" x="113" y="26" text-anchor="middle">week 1</text>
+  <text class="week" x="213" y="26" text-anchor="middle">week 3</text>
+  <text class="week" x="363" y="26" text-anchor="middle">week 6</text>
+
+  <text class="lane" x="12" y="54" dy=".35em">backend</text>
+  <rect class="side" data-name="backend" x="88" y="42" width="300" height="24" data-value="6"/>
+
+  <text class="lane" x="12" y="98" dy=".35em">design</text>
+  <rect class="path" data-name="design" x="88" y="86" width="150" height="24" data-value="3"/>
+
+  <text class="lane" x="12" y="142" dy=".35em">frontend</text>
+  <rect class="wait" x="88" y="130" width="150" height="24"/>
+  <text class="week" x="163" y="142" dy=".35em" text-anchor="middle">cannot start</text>
+  <rect class="path" data-name="frontend" x="238" y="130" width="150" height="24"/>
+
+  <!-- from the end of design, 18 right, down to 3 short of the frontend bar -->
+  <path class="flow" d="M238 98 H256 V127" marker-end="url(#fig-1-arrow)"/>
+</svg>

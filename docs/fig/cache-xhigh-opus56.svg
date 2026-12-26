@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 262" role="img"
+     aria-label="A read asks the cache first; the database is asked only on a miss, and the answer is then written to the cache." width="400" height="262">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: read.T → cache.B | read.B → database.T | read.T → cache.B -->
+  <!-- W 400, PAD 8. Lanes x 8 to 384, 32 high, corridors of 56: cache 38 to 70, read 126 to 158, database 214 to 246.
+       Zone x 184 to 392, y 8 to 254. Time columns: 100 the first ask, 212 the database, 280 the write. H = 254 + 8 -->
+  <defs>
+    <style>
+      #fig-1 .lane  { font-size: 13px; font-weight: 700; }
+      #fig-1 .step  { font-size: 13px; }
+      #fig-1 .store { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .actor { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .zone  { fill: var(--info); stroke: var(--info); }
+      #fig-1 .zone-i { font-size: 13px; font-weight: 700; fill: var(--info-ink); }
+      #fig-1 .chip  { fill: var(--info); }
+      #fig-1 .chip-i { font-size: 12px; font-weight: 700; fill: var(--bg); }
+      #fig-1 .edge  { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- the zone: what happens only on a miss -->
+  <rect class="zone" x="184" y="8" width="208" height="246" rx="8" fill-opacity="0.10" stroke-dasharray="4 4"/>
+  <text class="zone-i" x="196" y="27">only on a miss</text>
+
+  <!-- the lanes: two stores, and the read that acts between them -->
+  <rect class="store" data-name="cache" x="8" y="38" width="376" height="32" rx="4"/>
+  <text class="lane" x="22" y="54" dy=".35em">cache</text>
+  <rect class="actor" data-name="read" x="8" y="126" width="376" height="32" rx="16"/>
+  <text class="lane" x="22" y="142" dy=".35em">read</text>
+  <rect class="store" data-name="database" x="8" y="214" width="376" height="32" rx="4"/>
+  <text class="lane" x="22" y="230" dy=".35em">database</text>
+
+  <!-- first: the cache is asked, the way to the database is not taken -->
+  <path class="edge" d="M100 126 V73" marker-end="url(#fig-1-arrow)"/>
+  <text class="step" x="110" y="98" dy=".35em">asks first</text>
+  <path class="edge" d="M100 158 V178 M100 194 V214" stroke-dasharray="4 4"/>
+  <path class="edge" d="M94 180 l12 12 m0 -12 l-12 12" style="stroke-width:2.2" stroke-linecap="round"/>
+
+  <!-- on a miss: the database is asked, then the answer lands in the cache -->
+  <path class="edge" d="M212 158 V211" marker-end="url(#fig-1-arrow)"/>
+  <text class="step" x="222" y="186" dy=".35em">asks</text>
+  <path class="edge" d="M280 126 V73" marker-end="url(#fig-1-arrow)"/>
+  <text class="step" x="290" y="98" dy=".35em">written</text>
+  <rect class="chip" x="250" y="43" width="60" height="22" rx="4"/>
+  <text class="chip-i" x="280" y="54" dy=".35em" text-anchor="middle">answer</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 216" role="img"
+     aria-label="Of the 40 hours of the sprint, 22 went to planned work, 12 to incidents and 6 to meetings; incidents took more than twice the 5 hours planned for them." width="400" height="216">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- W=400, PAD=24. Pie: box (216,24) 160x160, centre (296,104), R=80 drawn as r=40 with stroke 80.
+       Slices of 40: 22, 12, 6 are 55%, 30%, 15%; the offsets are 0, -55, -85.
+       Plan: 5 of 40 is 12.5%, an arc at r=88 that starts with the incidents slice (offset -55).
+       Angles in the turned group: 55% is 198 degrees, 67.5% is 243, 85% is 306.
+       H = lowest point of the plan's tick (104 + 93 x 0.951 = 192) + PAD = 216 -->
+  <defs>
+    <style>
+      #fig-1 .head  { font-size: 14px; font-weight: 600; }
+      #fig-1 .lbl   { font-size: 14px; }
+      #fig-1 .num   { font-weight: 700; }
+      #fig-1 .plan-i { fill: var(--muted-ink); }
+      #fig-1 .work  { stroke: var(--info); }
+      #fig-1 .inc   { stroke: var(--error); }
+      #fig-1 .meet  { stroke: var(--muted); }
+      #fig-1 .k-work { fill: var(--info); }
+      #fig-1 .k-inc  { fill: var(--error); }
+      #fig-1 .k-meet { fill: var(--muted); }
+      #fig-1 .sep   { stroke: var(--surface); stroke-width: 2; }
+      #fig-1 .plan  { fill: none; stroke: var(--muted); stroke-width: 4; }
+      #fig-1 .tick  { stroke: var(--muted); stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- the whole and its parts, in the order of the slices -->
+  <text class="head" x="24" y="38">40 hours of the sprint</text>
+  <rect class="k-work" x="24" y="56" width="12" height="12" rx="2"/>
+  <text class="lbl" x="44" y="67"><tspan class="num">22</tspan> planned work</text>
+  <rect class="k-inc" x="24" y="80" width="12" height="12" rx="2"/>
+  <text class="lbl" x="44" y="91"><tspan class="num">12</tspan> incidents</text>
+  <rect class="k-meet" x="24" y="104" width="12" height="12" rx="2"/>
+  <text class="lbl" x="44" y="115"><tspan class="num">6</tspan> meetings</text>
+
+  <!-- the pie: turned so that the first slice starts at the top -->
+  <g transform="translate(296 104) rotate(-90)">
+    <g style="fill:none; stroke-width:80">
+      <circle class="work" r="40" pathLength="100" stroke-dasharray="55 100" stroke-dashoffset="0" data-value="22" data-of="40"/>
+      <circle class="inc" r="40" pathLength="100" stroke-dasharray="30 100" stroke-dashoffset="-55" data-value="12" data-of="40"/>
+      <circle class="meet" r="40" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-85" data-value="6" data-of="40"/>
+    </g>
+    <!-- a hairline of the ground between the slices, so they stay apart without their colours -->
+    <line class="sep" x1="0" y1="0" x2="80" y2="0"/>
+    <line class="sep" x1="0" y1="0" x2="80" y2="0" transform="rotate(198)"/>
+    <line class="sep" x1="0" y1="0" x2="80" y2="0" transform="rotate(306)"/>
+    <!-- the plan: 5 of 40 on the pie's own scale, from the start of the incidents slice -->
+    <circle class="plan" r="88" pathLength="100" stroke-dasharray="12.5 100" stroke-dashoffset="-55" data-value="5" data-of="40"/>
+    <line class="tick" x1="83" y1="0" x2="93" y2="0" transform="rotate(198)"/>
+    <line class="tick" x1="83" y1="0" x2="93" y2="0" transform="rotate(243)"/>
+  </g>
+
+  <!-- the plan's label, beside its arc: the arc's middle is at (239,171) -->
+  <text class="lbl plan-i" x="220" y="176" text-anchor="end"><tspan class="num">5</tspan> hours planned</text>
+</svg>

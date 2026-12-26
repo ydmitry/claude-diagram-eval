@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 228" role="img"
+     aria-label="When both parents carry the gene, each child has one chance in four of being ill, two in four of being a healthy carrier and one in four of not having the gene." width="400" height="228">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- geometry: W 400, PAD 20; the pie has radius R 72 and its box is (128,20) 144x144, so its centre is (200,92);
+       each slice is a circle of r = R/2 = 36 with a stroke of R = 72, which fills the disc;
+       labels: GAP 16 from the pie, so the left one ends at 128 - 16 = 112 and the right one starts at 272 + 16 = 288;
+       bands: PAD 20 + pie 144 + 24 to the first baseline under it (188) + 18 to the second (206) + 22 = H 228 -->
+  <defs>
+    <style>
+      #fig-1 .name      { font-size: 13px; }
+      #fig-1 .num       { font-size: 15px; font-weight: 700; }
+      #fig-1 .ill       { stroke: var(--error); }
+      #fig-1 .carrier   { stroke: var(--muted); }
+      #fig-1 .clear     { stroke: var(--ok); }
+      #fig-1 .ill-i     { fill: var(--error-ink); }
+      #fig-1 .carrier-i { fill: var(--muted-ink); }
+      #fig-1 .clear-i   { fill: var(--ok-ink); }
+      #fig-1 .cut       { stroke: var(--surface); stroke-width: 3; }
+    </style>
+  </defs>
+
+  <!-- the chances of each child: 1, 2 and 1 of 4 are 25%, 50% and 25%; the offsets are 0, -25, -75.
+       rotate(-90) starts the first slice at the top, and the slices run clockwise -->
+  <g transform="translate(200 92) rotate(-90)" style="fill:none; stroke-width:72">
+    <circle class="ill" r="36" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="0" data-value="1" data-of="4"/>
+    <circle class="carrier" r="36" pathLength="100" stroke-dasharray="50 100" stroke-dashoffset="-25" data-value="2" data-of="4"/>
+    <circle class="clear" r="36" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-75" data-value="1" data-of="4"/>
+  </g>
+
+  <!-- the cuts: two diameters in the colour of the ground make four equal quarters, each one chance in four -->
+  <line class="cut" x1="126" y1="92" x2="274" y2="92"/>
+  <line class="cut" x1="200" y1="18" x2="200" y2="166"/>
+
+  <!-- each label beside its own slice; the two at the sides share the baseline 52 -->
+  <text class="name" x="112" y="52" text-anchor="end"><tspan class="num clear-i">one in four</tspan><tspan x="112" dy="18">not having</tspan><tspan x="112" dy="17">the gene</tspan></text>
+  <text class="name" x="288" y="52"><tspan class="num ill-i">one in four</tspan><tspan x="288" dy="18">ill</tspan></text>
+  <text class="name" x="200" y="188" text-anchor="middle"><tspan class="num carrier-i">two in four</tspan><tspan x="200" dy="18">healthy carrier</tspan></text>
+</svg>

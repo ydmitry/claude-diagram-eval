@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 212" role="img" aria-label="Three teams report to the head of engineering; the security engineer belongs to none of the teams and reports to the head directly." width="400" height="212">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs><style>
+    #fig-1 .node { fill: var(--bg); stroke: var(--muted); }
+    #fig-1 .sec  { fill: var(--bg); stroke: var(--info); stroke-width: 2; }
+    #fig-1 .link { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    #fig-1 .grp  { fill: none; stroke: var(--muted-line); stroke-dasharray: 4 4; }
+    #fig-1 text  { font-size: 12px; text-anchor: middle; }
+  </style></defs>
+  <rect class="grp" x="16" y="104" width="240" height="92" rx="10"/>
+  <path class="link" d="M200 56 V80 M60 80 H330 M60 80 V116 M136 80 V116 M212 80 V116"/>
+  <path class="link" style="stroke:var(--info);stroke-width:2" d="M330 80 V116"/>
+  <rect class="node" x="110" y="16" width="180" height="40" rx="8"/>
+  <text x="200" y="40">head of engineering</text>
+  <rect class="node" x="28" y="116" width="64" height="40" rx="8"/>
+  <rect class="node" x="104" y="116" width="64" height="40" rx="8"/>
+  <rect class="node" x="180" y="116" width="64" height="40" rx="8"/>
+  <text x="136" y="182">Three teams</text>
+  <rect class="sec" x="268" y="116" width="124" height="40" rx="8"/>
+  <text x="330" y="140">security engineer</text>
+</svg>

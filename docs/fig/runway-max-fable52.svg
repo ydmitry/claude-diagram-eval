@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 294" role="img"
+     aria-label="Revenue passed costs in Q6, 58 against 56, but by Q8 the business had earned back only 33 of the 97 it lost before that." width="400" height="294">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- one scale for every mark: 2.5 units for 1 of value, zero line at y=260, so y(v) = 260 - 2.5 v.
+       Bars are 24 wide at x = 16 + 34 i. The pair at the right stands on the same zero line, each bar 24 wide:
+       the five hatched gaps stacked are the bar for the 97 lost (242.5), the three solid caps stacked the bar for the 33 earned (82.5). -->
+  <defs>
+    <style>
+      #fig-1 .rail   { stroke: var(--muted-line); }
+      #fig-1 .rev    { fill: var(--muted); }
+      #fig-1 .earned { fill: var(--ok); }
+      #fig-1 .lost   { stroke: var(--error-line); }
+      #fig-1 .cost   { stroke: var(--text); stroke-width: 2; }
+      #fig-1 .series { font-size: 13px; font-weight: 600; }
+      #fig-1 .axis   { font-size: 12px; fill: var(--text-dim); }
+      #fig-1 .mark   { font-weight: 700; fill: var(--text); }
+      #fig-1 .val    { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      #fig-1 .on-bar { fill: var(--bg); }
+      #fig-1 .sum    { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      #fig-1 .word   { font-size: 12px; font-weight: 400; }
+      #fig-1 .lost-i { fill: var(--error-ink); }
+      #fig-1 .earn-i { fill: var(--ok-ink); }
+    </style>
+    <!-- the hatch says "lost" a second time, for a reader who cannot tell the red from the green -->
+    <pattern id="fig-1-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" style="fill:var(--error-zone)"/>
+      <line x1="3" y1="0" x2="3" y2="6" style="stroke:var(--error)" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- the zero line under the quarters and the pair -->
+  <line class="rail" x1="12" y1="260" x2="372" y2="260"/>
+
+  <!-- revenue: one bar a quarter, from zero -->
+  <rect class="rev" x="16"  y="210"   width="24" height="50"    data-value="20"/>
+  <rect class="rev" x="50"  y="200"   width="24" height="60"    data-value="24"/>
+  <rect class="rev" x="84"  y="185"   width="24" height="75"    data-value="30"/>
+  <rect class="rev" x="118" y="167.5" width="24" height="92.5"  data-value="37"/>
+  <rect class="rev" x="152" y="145"   width="24" height="115"   data-value="46"/>
+  <rect class="rev" x="186" y="115"   width="24" height="145"   data-value="58"/>
+  <rect class="rev" x="220" y="85"    width="24" height="175"   data-value="70"/>
+  <rect class="rev" x="254" y="47.5"  width="24" height="212.5" data-value="85"/>
+
+  <!-- lost: the gap from the top of a bar up to its costs line, Q1 to Q5 -->
+  <rect class="lost" x="16"  y="147.5" width="24" height="62.5" fill="url(#fig-1-hatch)"/>
+  <rect class="lost" x="50"  y="140"   width="24" height="60"   fill="url(#fig-1-hatch)"/>
+  <rect class="lost" x="84"  y="130"   width="24" height="55"   fill="url(#fig-1-hatch)"/>
+  <rect class="lost" x="118" y="125"   width="24" height="42.5" fill="url(#fig-1-hatch)"/>
+  <rect class="lost" x="152" y="122.5" width="24" height="22.5" fill="url(#fig-1-hatch)"/>
+
+  <!-- earned: the part of a bar over its costs line, Q6 to Q8 -->
+  <rect class="earned" x="186" y="115"  width="24" height="5"/>
+  <rect class="earned" x="220" y="85"   width="24" height="25"/>
+  <rect class="earned" x="254" y="47.5" width="24" height="52.5"/>
+
+  <!-- costs: the limit across each bar, 3 wider than the bar on each side -->
+  <line class="cost" x1="13"  y1="147.5" x2="43"  y2="147.5" data-value="45"/>
+  <line class="cost" x1="47"  y1="140"   x2="77"  y2="140"   data-value="48"/>
+  <line class="cost" x1="81"  y1="130"   x2="111" y2="130"   data-value="52"/>
+  <line class="cost" x1="115" y1="125"   x2="145" y2="125"   data-value="54"/>
+  <line class="cost" x1="149" y1="122.5" x2="179" y2="122.5" data-value="55"/>
+  <line class="cost" x1="183" y1="120"   x2="213" y2="120"   data-value="56"/>
+  <line class="cost" x1="217" y1="110"   x2="247" y2="110"   data-value="60"/>
+  <line class="cost" x1="251" y1="100"   x2="281" y2="100"   data-value="64"/>
+
+  <!-- in all: the 97 lost beside the 33 earned, two bars on the scale of the quarters -->
+  <rect class="lost"   x="310" y="17.5"  width="24" height="242.5" fill="url(#fig-1-hatch)" data-value="97"/>
+  <rect class="earned" x="344" y="177.5" width="24" height="82.5" data-value="33"/>
+
+  <!-- labels -->
+  <text class="series" x="13" y="132">Costs</text>
+  <text class="series" x="278" y="40" text-anchor="end">Revenue</text>
+  <text class="val" x="198" y="109" text-anchor="middle">58</text>
+  <text class="val on-bar" x="198" y="136" text-anchor="middle">56</text>
+  <g text-anchor="middle">
+    <text class="axis" x="28"  y="277">Q1</text>
+    <text class="axis" x="62"  y="277">Q2</text>
+    <text class="axis" x="96"  y="277">Q3</text>
+    <text class="axis" x="130" y="277">Q4</text>
+    <text class="axis" x="164" y="277">Q5</text>
+    <text class="axis mark" x="198" y="277">Q6</text>
+    <text class="axis" x="232" y="277">Q7</text>
+    <text class="axis" x="266" y="277">Q8</text>
+    <text class="axis" x="339" y="277">in all</text>
+  </g>
+  <text class="sum lost-i" x="344" y="32">97<tspan class="word" x="344" dy="14">lost</tspan></text>
+  <text class="sum earn-i" x="344" y="156">33<tspan class="word" x="344" dy="14">earned</tspan></text>
+</svg>

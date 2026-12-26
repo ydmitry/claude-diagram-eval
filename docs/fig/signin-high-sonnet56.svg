@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 720 264" role="img"
+     aria-label="The password goes only to the identity provider and the token never reaches the browser: the browser carries a one-time code, and the app server trades it for the token that opens the API." width="720" height="264">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: password.R → onetime.B | onetime.R → trade.T | trade.B → issued.L | issued.R → held.B | held.R → calls.T -->
+  <defs>
+    <style>
+      #fig-1 text  { font-size: 13px; text-anchor: middle; }
+      #fig-1 .lane { font-weight: 700; text-anchor: start; }
+      #fig-1 .band { fill: none; stroke: var(--muted-line); }
+      #fig-1 .node { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .key  { fill: var(--info-zone); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    </style>
+    <marker id="fig-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="band" x="8" y="8"   width="704" height="56" rx="6"/>
+  <rect class="band" x="8" y="72"  width="704" height="56" rx="6"/>
+  <rect class="band" x="8" y="136" width="704" height="56" rx="6"/>
+  <rect class="band" x="8" y="200" width="704" height="56" rx="6"/>
+  <text class="lane" x="20" y="41">browser</text>
+  <text class="lane" x="20" y="105">app server</text>
+  <text class="lane" x="20" y="169">identity provider</text>
+  <text class="lane" x="20" y="233">API</text>
+
+  <path class="edge" d="M240 164 H300 V55" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M356 36 H412 V81" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M412 116 V164 H473" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M540 164 H576 V119" marker-end="url(#fig-1-arrow)"/>
+  <path class="edge" d="M608 100 H668 V209" marker-end="url(#fig-1-arrow)"/>
+
+  <!-- ruled out: the token going on to the browser -->
+  <line x1="576" y1="84" x2="576" y2="46" style="stroke:var(--error)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M569 29 L583 43 M583 29 L569 43" fill="none" style="stroke:var(--error)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="614" y="41" style="fill:var(--error-ink); font-weight:700">never</text>
+
+  <rect class="key"  data-name="password" x="152" y="148" width="88"  height="32" rx="6"/>
+  <text x="196" y="169">password</text>
+  <rect class="node" data-name="onetime"  x="244" y="20"  width="112" height="32" rx="6"/>
+  <text x="300" y="41">one-time code</text>
+  <rect class="node" data-name="trade"    x="356" y="84"  width="112" height="32" rx="6"/>
+  <text x="412" y="105">code + secret</text>
+  <rect class="key"  data-name="issued"   x="476" y="148" width="64"  height="32" rx="6"/>
+  <text x="508" y="169">token</text>
+  <rect class="key"  data-name="held"     x="544" y="84"  width="64"  height="32" rx="6"/>
+  <text x="576" y="105">token</text>
+  <rect class="node" data-name="calls"    x="636" y="212" width="64"  height="32" rx="6"/>
+  <text x="668" y="233">calls</text>
+</svg>

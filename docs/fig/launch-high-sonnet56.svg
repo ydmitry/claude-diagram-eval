@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 248" role="img"
+     aria-label="Design, API, integration and launch preparation fill all 12 weeks, so a delay in any of them moves the launch; mobile and the security review can each slip one week without moving it." width="400" height="248">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 text  { font-size: 12px; }
+      #fig-1 .b    { font-weight: 700; }
+      #fig-1 .dim  { fill: var(--muted-ink); }
+      #fig-1 .path { fill: var(--info); }
+      #fig-1 .side { fill: var(--muted); }
+      #fig-1 .slip { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+      #fig-1 .grid { stroke: var(--border); }
+    </style>
+  </defs>
+
+  <!-- week grid: 12 weeks of 20 units from x=140 -->
+  <path class="grid" fill="none" d="M140 34V214 M160 34V214 M180 34V214 M200 34V214 M220 34V214 M240 34V214 M260 34V214 M280 34V214 M300 34V214 M320 34V214 M340 34V214 M360 34V214"/>
+
+  <text class="dim" x="132" y="22" text-anchor="end">weeks</text>
+  <g class="dim" text-anchor="middle">
+    <text x="150" y="22">1</text>
+    <text x="170" y="22">2</text>
+    <text x="190" y="22">3</text>
+    <text x="210" y="22">4</text>
+    <text x="230" y="22">5</text>
+    <text x="250" y="22">6</text>
+    <text x="270" y="22">7</text>
+    <text x="290" y="22">8</text>
+    <text x="310" y="22">9</text>
+    <text x="330" y="22">10</text>
+    <text x="350" y="22">11</text>
+    <text x="370" y="22">12</text>
+  </g>
+
+  <text class="b" x="132" y="53" text-anchor="end">Design</text>
+  <rect class="path" x="141" y="40" width="38" height="18" rx="3"/>
+
+  <text class="b" x="132" y="83" text-anchor="end">API</text>
+  <rect class="path" x="181" y="70" width="78" height="18" rx="3"/>
+
+  <text x="132" y="113" text-anchor="end">Mobile app</text>
+  <rect class="side" x="181" y="100" width="58" height="18" rx="3"/>
+  <rect class="slip" x="241" y="101" width="18" height="16" rx="3"/>
+
+  <text class="b" x="132" y="143" text-anchor="end">Integration</text>
+  <rect class="path" x="261" y="130" width="58" height="18" rx="3"/>
+
+  <text x="132" y="173" text-anchor="end">Security review</text>
+  <rect class="side" x="261" y="160" width="38" height="18" rx="3"/>
+  <rect class="slip" x="301" y="161" width="18" height="16" rx="3"/>
+
+  <text class="b" x="132" y="203" text-anchor="end">Launch preparation</text>
+  <rect class="path" x="321" y="190" width="58" height="18" rx="3"/>
+
+  <!-- the launch: end of week 12 -->
+  <line x1="380" y1="30" x2="380" y2="218" style="stroke:var(--text); stroke-width:2.5"/>
+  <text class="b" x="390" y="234" text-anchor="end">launch</text>
+
+  <rect class="slip" x="141" y="224" width="18" height="12" rx="3"/>
+  <text class="dim" x="166" y="234">can slip one week</text>
+</svg>

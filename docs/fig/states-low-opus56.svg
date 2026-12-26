@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 392" role="img"
+     aria-label="An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery." width="400" height="392">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: draft.B → paid.T | paid.B → packed.T | packed.B → shipped.T | shipped.B → delivered.T | draft.R → cancelled.L | paid.R → cancelled.L | shipped.R → returned.L | delivered.R → returned.L -->
+  <!-- main column x 24..124 (centre 74), exit column x 276..376 (centre 326), wall y 152;
+       rows of 36: draft 28, paid 92, packed 200, shipped 264, delivered 328; an exit spans its two rows -->
+  <defs>
+    <style>
+      #fig-1 .node { fill: var(--bg); stroke: var(--muted); }
+      #fig-1 .open { fill: var(--bg); stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .name { font-size: 14px; font-weight: 600; text-anchor: middle; }
+      #fig-1 .note { font-size: 12px; text-anchor: middle; }
+      #fig-1 .shut { fill: var(--error-ink); font-weight: 600; }
+      #fig-1 .step { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .exit { fill: none; stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .wall { fill: none; stroke: var(--error); stroke-width: 3; }
+      #fig-1 .stop { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .cross { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+    </style>
+    <marker id="fig-1-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-exit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- the stretch where cancelling is open, closed below by the wall; the wall has a gap for the main line -->
+  <rect x="12" y="12" width="376" height="140" fill-opacity="0.10" style="fill:var(--info)"/>
+  <path class="wall" d="M12 152 H60 M88 152 H388"/>
+
+  <path class="step" d="M74 64 V89" marker-end="url(#fig-1-step)"/>
+  <path class="step" d="M74 128 V197" marker-end="url(#fig-1-step)"/>
+  <path class="step" d="M74 236 V261" marker-end="url(#fig-1-step)"/>
+  <path class="step" d="M74 300 V325" marker-end="url(#fig-1-step)"/>
+  <path class="exit" d="M124 46 H273" marker-end="url(#fig-1-exit)"/>
+  <path class="exit" d="M124 110 H273" marker-end="url(#fig-1-exit)"/>
+  <path class="step" d="M124 282 H273" marker-end="url(#fig-1-step)"/>
+  <path class="step" d="M124 346 H273" marker-end="url(#fig-1-step)"/>
+  <!-- the way that is shut: from packed towards cancelled, stopped under the wall -->
+  <path class="stop" d="M124 218 H326 V178"/>
+  <path class="cross" d="M320 162 l12 12 m0 -12 l-12 12"/>
+
+  <rect class="node" data-name="draft" x="24" y="28" width="100" height="36" rx="6"/>
+  <text class="name" x="74" y="46" dy=".35em">draft</text>
+  <rect class="node" data-name="paid" x="24" y="92" width="100" height="36" rx="6"/>
+  <text class="name" x="74" y="110" dy=".35em">paid</text>
+  <rect class="node" data-name="packed" x="24" y="200" width="100" height="36" rx="6"/>
+  <text class="name" x="74" y="218" dy=".35em">packed</text>
+  <rect class="node" data-name="shipped" x="24" y="264" width="100" height="36" rx="6"/>
+  <text class="name" x="74" y="282" dy=".35em">shipped</text>
+  <rect class="node" data-name="delivered" x="24" y="328" width="100" height="36" rx="6"/>
+  <text class="name" x="74" y="346" dy=".35em">delivered</text>
+  <rect class="open" data-name="cancelled" x="276" y="28" width="100" height="100" rx="6"/>
+  <text class="name" x="326" y="78" dy=".35em">cancelled</text>
+  <rect class="node" data-name="returned" x="276" y="264" width="100" height="100" rx="6"/>
+  <text class="name" x="326" y="314" dy=".35em">returned</text>
+
+  <text class="note shut" x="220" y="206">can no longer be cancelled</text>
+  <text class="note" x="198" y="273">refused at the door</text>
+  <text class="note" x="198" y="337">within 30 days</text>
+</svg>

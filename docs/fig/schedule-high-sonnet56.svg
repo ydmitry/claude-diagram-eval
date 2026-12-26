@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 140" role="img"
+     aria-label="Design and backend work start together in week 1; frontend work cannot start until design is done in week 3; everything ends in week 6." width="400" height="140">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: design.R → frontend.T -->
+  <defs>
+    <pattern id="fig-1-wait" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--muted); stroke-width:1.5"/>
+    </pattern>
+    <marker id="fig-1-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- six equal week columns, 50 units each, from x=88 -->
+  <g style="stroke:var(--muted-line)" stroke-dasharray="3 4">
+    <line x1="88" y1="28" x2="88" y2="132"/>
+    <line x1="138" y1="28" x2="138" y2="132"/>
+    <line x1="188" y1="28" x2="188" y2="132"/>
+    <line x1="238" y1="28" x2="238" y2="132"/>
+    <line x1="288" y1="28" x2="288" y2="132"/>
+    <line x1="338" y1="28" x2="338" y2="132"/>
+    <line x1="388" y1="28" x2="388" y2="132"/>
+  </g>
+  <g font-size="12" text-anchor="middle" style="fill:var(--muted-ink)">
+    <text x="113" y="18" style="fill:var(--muted-ink)">week 1</text>
+    <text x="213" y="18" style="fill:var(--muted-ink)">week 3</text>
+    <text x="363" y="18" style="fill:var(--muted-ink)">week 6</text>
+  </g>
+
+  <g font-size="13">
+    <text x="8" y="50">backend</text>
+    <text x="8" y="82">design</text>
+    <text x="8" y="126">frontend</text>
+  </g>
+
+  <rect x="88" y="68" width="300" height="20" rx="3" style="fill:var(--bg); stroke:var(--muted-line)"/>
+  <rect x="88" y="112" width="300" height="20" rx="3" style="fill:var(--bg); stroke:var(--muted-line)"/>
+  <rect data-name="backend" x="88" y="36" width="300" height="20" rx="3" style="fill:var(--muted)"/>
+  <rect data-name="design" x="88" y="68" width="150" height="20" rx="3" data-value="3" data-of="6" style="fill:var(--info)"/>
+  <rect x="88" y="112" width="150" height="20" rx="3" fill="url(#fig-1-wait)" style="stroke:var(--muted)"/>
+  <rect data-name="frontend" x="238" y="112" width="150" height="20" rx="3" style="fill:var(--info)"/>
+
+  <path d="M238 78 H264 V109" fill="none" style="stroke:var(--info)" stroke-width="2" marker-end="url(#fig-1-head)"/>
+</svg>

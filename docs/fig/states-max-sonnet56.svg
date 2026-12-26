@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 148" role="img"
+     aria-label="An order can be cancelled only until it is packed; after that the one way back is a return, from the door or within 30 days of delivery." width="400" height="148">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <!-- edges: draft.R → paid.L | paid.R → packed.L | packed.R → shipped.L | shipped.R → delivered.L | draft.B → cancelled.T | paid.B → cancelled.T | shipped.B → returned.T | delivered.B → returned.T -->
+  <defs>
+    <style>
+      #fig-1 .state   { font-size: 13px; }
+      #fig-1 .why     { font-size: 12px; fill: var(--text-dim); }
+      #fig-1 .dot     { fill: var(--muted); }
+      #fig-1 .step    { stroke: var(--muted); stroke-width: 1.5; }
+      #fig-1 .back    { stroke: var(--info); stroke-width: 1.5; }
+      #fig-1 .box     { fill: var(--info-zone); stroke: var(--info-line); }
+      #fig-1 .box-ink { font-size: 13px; font-weight: 700; fill: var(--info-ink); }
+      #fig-1 .wall    { stroke: var(--error); stroke-width: 4; stroke-linecap: round; }
+      #fig-1 .shut    { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      #fig-1 .cross   { fill: none; stroke: var(--error); stroke-width: 2.4; stroke-linecap: round; }
+    </style>
+    <marker id="fig-1-step" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
+    </marker>
+    <marker id="fig-1-back" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--info)"/>
+    </marker>
+  </defs>
+
+  <!-- the window where cancel is open: left edge of the figure up to the wall -->
+  <rect x="8" y="8" width="144" height="132" rx="8" fill-opacity="0.08" style="fill:var(--info)"/>
+
+  <!-- the wall between paid and packed; the gap at y 48 lets only the forward step through -->
+  <line class="wall" x1="152" y1="10" x2="152" y2="36"/>
+  <line class="wall" x1="152" y1="60" x2="152" y2="138"/>
+
+  <!-- states, left to right -->
+  <text class="state" x="36"  y="28" text-anchor="middle">draft</text>
+  <text class="state" x="108" y="28" text-anchor="middle">paid</text>
+  <text class="state" x="196" y="28" text-anchor="middle">packed</text>
+  <text class="state" x="272" y="28" text-anchor="middle">shipped</text>
+  <text class="state" x="356" y="28" text-anchor="middle">delivered</text>
+  <!-- each dot: a 10-unit box around (station, 48) -->
+  <circle class="dot" data-name="draft"     cx="36"  cy="48" r="5"/>
+  <circle class="dot" data-name="paid"      cx="108" cy="48" r="5"/>
+  <circle class="dot" data-name="packed"    cx="196" cy="48" r="5"/>
+  <circle class="dot" data-name="shipped"   cx="272" cy="48" r="5"/>
+  <circle class="dot" data-name="delivered" cx="356" cy="48" r="5"/>
+
+  <!-- forward steps -->
+  <line class="step" x1="43"  y1="48" x2="100" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="115" y1="48" x2="188" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="203" y1="48" x2="264" y2="48" marker-end="url(#fig-1-step)"/>
+  <line class="step" x1="279" y1="48" x2="348" y2="48" marker-end="url(#fig-1-step)"/>
+
+  <!-- ways back before the wall -->
+  <line class="back" x1="36"  y1="56" x2="36"  y2="101" marker-end="url(#fig-1-back)"/>
+  <line class="back" x1="108" y1="56" x2="108" y2="101" marker-end="url(#fig-1-back)"/>
+  <rect class="box" data-name="cancelled" x="20" y="104" width="104" height="28" rx="6"/>
+  <text class="box-ink" x="72" y="118" dy=".35em" text-anchor="middle">cancelled</text>
+
+  <!-- from packed there is no way to cancelled: the dashed path ends in a cross at the wall -->
+  <path class="shut" d="M196 56 V118 H171"/>
+  <path class="cross" d="M158 113 l10 10 m0 -10 l-10 10"/>
+
+  <!-- ways back after the wall: a return, from shipped or delivered -->
+  <line class="back" x1="272" y1="56" x2="272" y2="101" marker-end="url(#fig-1-back)"/>
+  <line class="back" x1="356" y1="56" x2="356" y2="101" marker-end="url(#fig-1-back)"/>
+  <text class="why" x="266" y="74" text-anchor="end">at the <tspan x="266" dy="15">door</tspan></text>
+  <text class="why" x="350" y="74" text-anchor="end">within <tspan x="350" dy="15">30 days</tspan></text>
+  <rect class="box" data-name="returned" x="248" y="104" width="136" height="28" rx="6"/>
+  <text class="box-ink" x="316" y="118" dy=".35em" text-anchor="middle">returned</text>
+</svg>

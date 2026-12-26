@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-1" viewBox="0 0 400 140" role="img"
+     aria-label="The alert fires when the error rate stays above 5% for ten minutes; a shorter spike above 5% does not fire it." width="400" height="140">
+  <style data-tokens="1">
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --border: #e2e5ec;
+  --text: #161920;
+  --text-dim: #5f6675;
+  --muted: #5b6471;
+  --accent: #2f5fd0;
+  --accent-fg: #ffffff;
+  --ok: #3f7d5c;
+  --warn: #a9791b;
+  --error: #b4483c;
+  --info: #2f5fd0;
+  --font-body: "Space Grotesk", "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ok-zone: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --ok-line: color-mix(in srgb, var(--ok) 42%, var(--surface));
+  --ok-ink: color-mix(in srgb, var(--ok) 38%, var(--text));
+  --error-zone: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --error-line: color-mix(in srgb, var(--error) 42%, var(--surface));
+  --error-ink: color-mix(in srgb, var(--error) 38%, var(--text));
+  --warn-zone: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --warn-line: color-mix(in srgb, var(--warn) 42%, var(--surface));
+  --warn-ink: color-mix(in srgb, var(--warn) 38%, var(--text));
+  --muted-zone: color-mix(in srgb, var(--muted) 12%, var(--surface));
+  --muted-line: color-mix(in srgb, var(--muted) 42%, var(--surface));
+  --muted-ink: color-mix(in srgb, var(--muted) 38%, var(--text));
+  --info-zone: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --info-line: color-mix(in srgb, var(--info) 42%, var(--surface));
+  --info-ink: color-mix(in srgb, var(--info) 38%, var(--text));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161920;
+    --border: #2a2f3a;
+    --text: #f7f8fa;
+    --text-dim: #9aa2b1;
+    --muted: #8b949e;
+    --accent: #5b8def;
+    --accent-fg: #0e1116;
+    --ok: #5b9d78;
+    --warn: #c99a3a;
+    --error: #d0685b;
+    --info: #5b8def;
+  }
+}
+:root { background: var(--surface); font-family: var(--font-body); }
+text { fill: var(--text); }
+</style>
+  <defs>
+    <style>
+      #fig-1 .lbl     { font-size: 12px; }
+      #fig-1 .verdict { font-size: 12px; font-weight: 700; }
+      #fig-1 .track   { fill: var(--bg); stroke: var(--muted-line); }
+      #fig-1 .rule    { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      #fig-1 .ink-err { fill: var(--error-ink); }
+      #fig-1 .ink-ok  { fill: var(--ok-ink); }
+      #fig-1 .ink-mute { fill: var(--muted-ink); }
+    </style>
+  </defs>
+
+  <!-- the ten-minute limit, drawn first so it sits under the bars and labels; one dashed rule per track -->
+  <line class="rule" x1="324" y1="28" x2="324" y2="52"/>
+  <line class="rule" x1="324" y1="84" x2="324" y2="108"/>
+  <text class="lbl ink-mute" x="324" y="128" text-anchor="middle">ten minutes</text>
+
+  <!-- top track: the sustained case, a full bar that reaches the rule; fires -->
+  <text class="lbl" x="24" y="24">error rate above 5% for ten minutes</text>
+  <rect class="track" x="24" y="32" width="300" height="16" rx="3"/>
+  <rect x="24" y="32" width="300" height="16" rx="3" style="fill:var(--error)"/>
+  <path d="M316 16 l9 9 m0 -9 l-9 9" fill="none" style="stroke:var(--error)" stroke-width="2.2" stroke-linecap="round"/>
+  <text class="verdict ink-err" x="376" y="24" text-anchor="end">fires</text>
+
+  <!-- bottom track: the spike, a shorter bar that stops before the rule; does not fire -->
+  <text class="lbl" x="24" y="80">a shorter spike above 5%</text>
+  <rect class="track" x="24" y="88" width="300" height="16" rx="3"/>
+  <rect x="24" y="88" width="108" height="16" rx="3" style="fill:var(--ok)"/>
+  <path d="M262 76 l4 5 7 -9" fill="none" style="stroke:var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="verdict ink-ok" x="376" y="80" text-anchor="end">does not fire</text>
+</svg>
